@@ -1,0 +1,26 @@
+{
+  "name": "rcds-website-network",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": "^26.15.0"
+  },
+  "scripts": {
+    "dev:website": "pnpm --filter @rcds/website dev",
+    "dev:admin": "pnpm --filter @rcds/admin dev",
+    "dev:api": "cargo run -p rcds-api",
+    "build:website": "pnpm --filter @rcds/website build",
+    "build:admin": "pnpm --filter @rcds/admin build",
+    "typecheck": "pnpm -r typecheck",
+    "format": "prettier --write . && cargo fmt --all",
+    "format:check": "prettier --check . && cargo fmt --all --check",
+    "test:website": "node --test apps/website/test/static-build.test.mjs"
+  },
+  "devDependencies": {
+    "@rcds/components": "workspace:*",
+    "@rcds/contracts": "workspace:*",
+    "prettier": "^3.10.2",
+    "prettier-plugin-astro": "^1.1.2"
+  }
+}

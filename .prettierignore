@@ -1,0 +1,4 @@
+**/dist/
+**/.astro/
+target/
+pnpm-lock.yaml
