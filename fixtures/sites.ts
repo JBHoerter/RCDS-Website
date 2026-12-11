@@ -17,7 +17,7 @@ export const fixtureSites: readonly SiteSnapshot<DemoPageData>[] = [
               props: {
                 id: "bayern-text",
                 heading: "Demo für den Landesverband",
-                text: "Dieser Text stammt aus den lokalen Beispieldaten für Bayern.",
+                text: "Dieser Text stammt aus den lokalen Beispieldaten\nfür Bayern.",
               },
             },
           ],
@@ -40,7 +40,7 @@ export const fixtureSites: readonly SiteSnapshot<DemoPageData>[] = [
               props: {
                 id: "tum-text",
                 heading: "Demo für die Hochschulgruppe TUM",
-                text: "Dieser Text stammt aus den lokalen Beispieldaten für TUM.",
+                text: "Dieser Text stammt aus den lokalen Beispieldaten\nfür TUM.",
               },
             },
           ],

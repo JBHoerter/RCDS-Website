@@ -16,6 +16,7 @@ test("the selected site includes only its own demo and ships no client scripts",
     "utf8",
   );
   assert.ok(html.includes(`<h2>${headings[siteId]}</h2>`));
+  assert.match(html, /<p style="white-space:pre-line">[^<]*\n[^<]*<\/p>/);
   for (const [id, heading] of Object.entries(headings)) {
     if (id !== siteId) {
       assert.ok(!html.includes(heading), `Unexpected content for ${id}`);
