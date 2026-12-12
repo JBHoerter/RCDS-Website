@@ -61,15 +61,14 @@ function indexText({ content }: PageSnapshot<DemoPageData>) {
   const input = document.querySelector('input[name="q"]');
   const count = document.getElementById("search-count");
   const pages = document.querySelectorAll(".search-results li");
+  function normalizeSearch(text) {
+    return text.normalize("NFC").toLocaleLowerCase("de");
+  }
   function filterPages(value) {
-    const words = value.trim().toLocaleLowerCase("de").split(/\s+/);
+    const words = normalizeSearch(value.trim()).split(/\s+/);
     let matches = 0;
     for (const page of pages) {
-      const text = (
-        page.textContent +
-        " " +
-        page.dataset.index
-      ).toLocaleLowerCase("de");
+      const text = normalizeSearch(page.textContent + " " + page.dataset.index);
       page.hidden = !words.every((word) => text.includes(word));
       if (!page.hidden) matches++;
     }
