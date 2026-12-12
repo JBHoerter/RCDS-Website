@@ -84,8 +84,7 @@ export const regensburg = [
     "Hochschulwahl 2026",
     [
       text(
-        "<p>Die Hochschulwahlen 2026 finden vom <strong>10. bis 17. Juni</strong> statt.</p>" +
-          '<p><a href="/aktuelles">Hier</a> kommt ihr zu unseren Kandidaten, unserem Programm, und dem Wahlportal.</p>',
+        "<p>Die Hochschulwahlen 2026 fanden vom <strong>10. bis 17. Juni</strong> statt.</p>",
       ),
     ],
     {
