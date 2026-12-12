@@ -1,4 +1,5 @@
 body {
+  --rcds-site-content-width: min(1180px, 100% - 48px);
   margin: 0;
   color: #222;
   font-family: "Open Sans", sans-serif;
@@ -41,7 +42,7 @@ body {
   height: 8px;
 }
 .rcds-main {
-  width: min(1240px, 100% - 48px);
+  width: var(--rcds-site-content-width);
   margin-inline: auto;
   padding: clamp(32px, 5vw, 68px) 0;
   --rcds-primary: #3060aa;
@@ -70,10 +71,6 @@ body {
 
 .rcds-main .rcds-link-cards {
   grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-.rcds-home,
-.rcds-split {
-  max-width: 1180px;
 }
 .rcds-home h1,
 .rcds-split h1,
@@ -202,14 +199,12 @@ body {
    The header ends at 52.7%, the introduction starts at 58%. */
 @media (aspect-ratio >= 1/1) and ((height >= 40rem) or (not (pointer: coarse))) {
   body:has(.rcds-home) {
-    --rcds-frame-width: 95dvh;
+    --rcds-site-content-width: min(100%, 95dvh);
   }
   .rcds-home {
     --intro-layout: grid;
     --intro-max-width: none;
-    width: min(100%, var(--rcds-frame-width));
     grid-template-rows: max-content 1fr;
-    max-width: none;
     padding-block: 5.3dvh;
   }
   .rcds-home .rcds-content {

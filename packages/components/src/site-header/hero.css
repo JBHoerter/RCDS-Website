@@ -82,18 +82,16 @@
   .rcds-header:has(.rcds-hero) {
     container-name: rcds-desktop;
     display: block;
-    --rcds-container: var(--rcds-frame-width, 95dvh);
     --rcds-logo-h: 10.5dvh;
     --rcds-logo-top: 1.5dvh;
     --rcds-logo-bar-below: 0.45dvh;
     --rcds-logo-lift: 0.3dvh;
     --rcds-top-h: 8.9dvh;
-    --rcds-search-zone: 30dvh;
+    --rcds-search-zone: calc(
+      var(--rcds-search-width) + var(--rcds-slant) + 2dvh
+    );
     --rcds-search-width: 22dvh;
     font-size: 1.25dvh;
-  }
-  .rcds-header:has(.rcds-hero) .rcds-header__container {
-    width: min(100%, var(--rcds-container));
   }
   .rcds-hero {
     height: 40.25dvh;
@@ -106,7 +104,7 @@
   }
   .rcds-hero__controls {
     bottom: 1.25dvh;
-    left: calc((100% - var(--rcds-container)) / 2);
+    left: calc((100% - var(--rcds-site-content-width, 95dvh)) / 2);
   }
   .rcds-hero__controls label {
     width: 3.5dvh;
@@ -132,9 +130,6 @@
     .rcds-nav-dropdown__link {
       font-size: 1em;
       padding: 0.5em 1em;
-    }
-    .rcds-header__search-wrap {
-      left: calc(100% - var(--rcds-search-zone) + 2dvh);
     }
     .rcds-header__search {
       padding-inline: 4.5dvh 3.5dvh;

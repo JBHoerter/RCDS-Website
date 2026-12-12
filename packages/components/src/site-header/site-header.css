@@ -1,6 +1,6 @@
 .rcds-header {
   container: rcds-desktop / inline-size;
-  --rcds-logo-h: 140px;
+  --rcds-logo-h: 132px;
   --rcds-logo-top: 16px;
   --rcds-logo-bar-below: 6px;
   /* Raises the logo against the bar: adds blue below its tip and white below the wordmark. */
@@ -33,7 +33,10 @@
 
 .rcds-header__container {
   position: relative;
-  width: min(var(--rcds-container), 100% - 48px);
+  width: var(
+    --rcds-site-content-width,
+    min(var(--rcds-container), 100% - 48px)
+  );
   height: 100%;
   margin-inline: auto;
 }
@@ -290,7 +293,7 @@ a.rcds-header__logo::after {
   position: absolute;
   top: 0;
   bottom: 0;
-  left: calc(100% - var(--rcds-search-zone) + 22px);
+  right: 0;
   z-index: 1;
   width: calc(var(--rcds-search-width) + var(--rcds-slant));
   filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.3));
@@ -480,10 +483,10 @@ a.rcds-header__logo::after {
     --rcds-search-width: calc(var(--rcds-search-zone) - 32px);
   }
   .rcds-header__container {
-    width: calc(100% - 24px);
+    width: var(--rcds-site-content-width, calc(100% - 24px));
   }
   .rcds-menu-toggle ~ .rcds-header__search-wrap {
-    left: calc(100% - var(--rcds-search-zone) + 10px);
+    max-width: calc(100% - 140px);
   }
   .rcds-menu-toggle {
     margin-left: 86px;
