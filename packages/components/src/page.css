@@ -11,7 +11,7 @@
   max-width: 1240px;
 }
 
-.rcds-text:has(.rcds-text__icon) {
+.rcds-text:not(.rcds-text--illustrated):has(.rcds-text__icon) {
   display: flow-root;
 }
 .rcds-text__icon {
