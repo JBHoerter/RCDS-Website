@@ -12,7 +12,20 @@ function buildSite(id: SiteId): Snapshot {
   const chapter = chapters[id];
   const name = "RCDS " + chapter.label;
   const domain = domains[id];
+  const externalLinks = Object.entries(domains)
+    .filter(([key]) => key !== id)
+    .map(([key, host]) => ({
+      label: "RCDS " + chapters[key as SiteId].label,
+      url: "https://" + host + "/",
+    }));
+  const footerLinks = externalLinks.filter(
+    (link) => link.url === "https://" + domains.bayern + "/",
+  );
+  if (id === "regensburg") {
+    footerLinks.push({ label: "Gewinnspiele", url: "/meta/gewinnspiele" });
+  }
   const footer = {
+    links: footerLinks,
     showContactForm: id !== "bayern" && id !== "regensburg",
     wordmark: { name: "RCDS", chapter: chapter.label.toLocaleUpperCase("de") },
     addressLines: chapter.address,
@@ -23,12 +36,6 @@ function buildSite(id: SiteId): Snapshot {
     }),
   };
   const pages = sitePages(id);
-  const externalLinks = Object.entries(domains)
-    .filter(([key]) => key !== id)
-    .map(([key, host]) => ({
-      label: "RCDS " + chapters[key as SiteId].label,
-      url: "https://" + host + "/",
-    }));
   const submenus: Record<string, { label: string; url: string }[]> = {};
   if (id === "bayern") {
     submenus["/hochschulgruppen"] = externalLinks.map(({ label, url }) => ({
@@ -48,20 +55,6 @@ function buildSite(id: SiteId): Snapshot {
           content.root.props?.backLink === section,
       )
       .map(({ pathname, title }) => ({ label: title, url: pathname }));
-  }
-  const parentSite = externalLinks.find(
-    (link) => link.url === "https://" + domains.bayern + "/",
-  );
-  const utilityLinks = parentSite ? [parentSite] : [];
-  if (id !== "hfp") {
-    utilityLinks.push({ label: "Impressum", url: "/impressum" });
-    if (id !== "bamberg" && id !== "wuerzburg") {
-      utilityLinks.push({ label: "Datenschutz", url: "/datenschutz" });
-      if (id !== "lmu")
-        utilityLinks.push({ label: "Kontakt", url: "/kontakt" });
-    }
-    if (id === "regensburg")
-      utilityLinks.push({ label: "Gewinnspiele", url: "/meta/gewinnspiele" });
   }
   externalLinks.push({
     label: "RCDS Bundesverband",
@@ -116,7 +109,6 @@ function buildSite(id: SiteId): Snapshot {
       language: "de",
       footer,
       hero,
-      utilityLinks,
       social: chapter.social,
       branding: {
         ...brand,

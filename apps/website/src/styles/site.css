@@ -44,7 +44,7 @@ body {
   width: 8px;
   height: 8px;
 }
-@media (max-width: 48rem) {
+@media (aspect-ratio < 1/1) {
   .rcds-social {
     position: static;
     flex-direction: row;
@@ -169,54 +169,131 @@ body {
 .rcds-board .rcds-people--cards p {
   margin: 0;
 }
-@media (min-width: 54.01rem) {
-  /* Pair only the opening text and photo. Later blocks span both columns. */
-  .rcds-split:has(.rcds-text:first-child + .rcds-images) {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 5%;
-    align-items: start;
-  }
-  .rcds-split .rcds-content:has(.rcds-text:first-child + .rcds-images),
-  .rcds-split div:has(> .rcds-text:first-child + .rcds-images) {
-    display: contents;
-  }
-  .rcds-split .rcds-text:first-child:has(+ .rcds-images) {
-    grid-column: 1;
-    margin: 20px 0;
-  }
-  .rcds-split .rcds-text:first-child + .rcds-images {
-    grid-column: 2;
-    grid-row: 1 / 3;
-    margin: 0;
-    width: 100%;
-  }
-  .rcds-split .rcds-text:first-child + .rcds-images ~ * {
-    grid-column: 1 / -1;
-    width: 100%;
-  }
-  .rcds-home .rcds-images:has(+ .rcds-link-cards) {
-    max-width: 460px;
-    justify-self: end;
-  }
-  .rcds-home .rcds-images:has(+ .rcds-link-cards) img {
-    aspect-ratio: 1.16;
-    object-fit: cover;
-    object-position: 50% 15%;
+/* Pair only the opening text and photo. Other content flows below both. */
+.rcds-split:has(.rcds-text:first-child + .rcds-images) {
+  display: var(--intro-layout, flex);
+  flex-direction: column;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 5%;
+  align-items: start;
+}
+.rcds-split .rcds-content:has(.rcds-text:first-child + .rcds-images),
+.rcds-split div:has(> .rcds-text:first-child + .rcds-images) {
+  display: contents;
+}
+.rcds-split h1 {
+  order: -2;
+}
+.rcds-split .rcds-text:first-child:has(+ .rcds-images) {
+  grid-column: 1;
+  margin: 1.25em 0;
+}
+.rcds-split .rcds-text:first-child + .rcds-images {
+  order: -1;
+  grid-column: 2;
+  grid-row: 1 / 3;
+  margin: 0 auto;
+  width: 100%;
+  max-width: var(--intro-max-width, 32.5rem);
+}
+.rcds-split .rcds-text:first-child + .rcds-images ~ * {
+  grid-column: 1 / -1;
+  width: 100%;
+}
+@media (width > 54rem) {
+  .rcds-split:not(.rcds-home) {
+    --intro-layout: grid;
+    --intro-max-width: none;
   }
 }
 @media (max-width: 54rem) {
-  .rcds-main .rcds-link-cards {
+  .rcds-main:not(.rcds-home) .rcds-link-cards {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 265px), 1fr));
     row-gap: 36px;
   }
-  .rcds-split div:has(> .rcds-text:first-child + .rcds-images) {
-    display: flex;
-    flex-direction: column;
+}
+@media (aspect-ratio < 1/1) {
+  .rcds-home .rcds-link-cards {
+    grid-template-columns: 1fr;
+    row-gap: 2em;
   }
-  .rcds-split .rcds-text:first-child + .rcds-images {
-    order: -1;
-    margin: 16px auto 0;
-    max-width: 520px;
+}
+
+/* A centered viewport-height square with a 2.5% inset on either side.
+   The header ends at 52.7%, the introduction starts at 58%. */
+@media (aspect-ratio >= 1/1) {
+  body:has(.rcds-home) {
+    --rcds-frame-width: 95dvh;
+  }
+  .rcds-home {
+    --intro-layout: grid;
+    --intro-max-width: none;
+    width: min(100%, var(--rcds-frame-width));
+    grid-template-rows: max-content 1fr;
+    max-width: none;
+    padding-block: 5.3dvh;
+  }
+  .rcds-home .rcds-content {
+    font-size: 1.22dvh;
+  }
+  .rcds-home .rcds-block {
+    max-width: none;
+    margin-block: 2em;
+  }
+  .rcds-home h1,
+  .rcds-home .rcds-text h2 {
+    font-size: 2.6dvh;
+    margin-bottom: 0.4em;
+  }
+  .rcds-home .rcds-text p {
+    margin-bottom: 0.8em;
+  }
+  .rcds-home .rcds-text p:last-child {
+    margin-bottom: 0;
+  }
+  .rcds-home.rcds-split
+    .rcds-text:first-child
+    + .rcds-images
+    figure:only-child
+    img {
+    width: auto;
+    max-width: 100%;
+    margin-inline-start: auto;
+    height: 37dvh;
+    object-fit: contain;
+    object-position: right top;
+  }
+  .rcds-home .rcds-link-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-block: 8dvh 1em;
+    max-width: none;
+    font-size: inherit;
+  }
+  .rcds-home .rcds-link-card {
+    gap: 1.5em;
+    font-size: inherit;
+  }
+  .rcds-home .rcds-link-card h2 {
+    font-size: 1.4em;
+  }
+  .rcds-social {
+    top: 20dvh;
+    font-size: 1.8dvh;
+  }
+  .rcds-social a {
+    width: 2.25em;
+    height: 1.65em;
+    font-size: inherit;
+  }
+  .rcds-social span,
+  .rcds-social span::before {
+    width: 0.75em;
+    height: 0.75em;
+    border-width: 0.08em;
+    border-radius: 0.2em;
+  }
+  .rcds-social span::before {
+    width: 0.3em;
+    height: 0.3em;
   }
 }

@@ -30,6 +30,7 @@ test("each site owns its root and chapter identity", () => {
     /class="rcds-hero">[\s\S]*?src="\/\w+\/start-1.webp"[\s\S]*?class="rcds-header__bar"/,
   );
   assert.doesNotMatch(home, /\/standorte\//);
+  assert.doesNotMatch(home, /rcds-hero__panel/);
   for (const page of ["kontakt", "impressum", "datenschutz", "suche"]) {
     assert.ok(files.includes(page + "/index.html"));
   }
@@ -38,6 +39,22 @@ test("each site owns its root and chapter identity", () => {
     home,
     /Beispielwebsite|Entwicklungsbeispiel|Musterstadt|example\.invalid/,
   );
+});
+
+test("the footer owns the service links on home and interior pages", async () => {
+  const links = ["/kontakt", "/impressum", "/datenschutz"];
+  if (siteId !== "bayern") links.push("https://" + domains.bayern + "/");
+  if (siteId === "regensburg") links.push("/meta/gewinnspiele");
+
+  for (const html of [home, await read("impressum/index.html")]) {
+    const header = html.split("</header>")[0];
+    assert.doesNotMatch(header, /aria-label="Service"|rcds-mobile-service/);
+    const logoStrip = header.split('class="rcds-header__bar"')[0];
+    assert.doesNotMatch(logoStrip, /href="\/(impressum|datenschutz|kontakt)"/);
+    const footer = html.split("<footer")[1];
+    for (const path of links)
+      assert.ok(footer.includes(`href="${path}"`), path);
+  }
 });
 
 test("the shared footer has a solid sky-blue background", async () => {

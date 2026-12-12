@@ -2,94 +2,24 @@ import type { Site } from "@rcds/contracts";
 import type { SiteId } from "./domains";
 import { cards, downloads, page, photos, text } from "./content";
 
+const bayernHero = { image: "/bayern/start-1.webp", focalY: "61%" };
+const bayreuthHero = { image: "/bayreuth/start-1.webp", focalY: "76%" };
+
 export const heroes: Record<SiteId, NonNullable<Site["hero"]>> = {
-  bayern: {
-    image: "/bayern/start-1.webp",
-    panel: {
-      title: "Herzlich willkommen beim RCDS in Bayern!",
-      description: "Hier erfahrt Ihr mehr über uns:",
-      href: "/themen",
-    },
-  },
-  augsburg: {
-    image: "/augsburg/start-1.webp",
-    panel: {
-      title: "Herzlich willkommen beim RCDS Augsburg!",
-      description: "Hier erfahrt ihr mehr über uns.",
-      href: "/aktuelles",
-    },
-  },
+  bayern: bayernHero,
+  augsburg: { image: "/augsburg/start-1.webp" },
   bamberg: { image: "/bamberg/start-1.webp" },
-  bayreuth: {
-    image: "/bayreuth/start-1.webp",
-    panel: {
-      title: "Herzlich Willkommen beim RCDS Bayreuth",
-      description: "Die größte Hochschulgruppe der Festspielstadt!",
-    },
-  },
-  eichstaett: {
-    image: "/bayreuth/start-1.webp",
-    panel: {
-      title: "Der RCDS in Bayern",
-      description:
-        "Hier findet Ihr wichtige Informationen über den RCDS in Bayern.",
-      href: "https://rcds-bayern.de/themen/",
-    },
-  },
-  erlangen: {
-    image: "/erlangen/start-1.webp",
-    panel: {
-      title: "Herzlich willkommen beim RCDS Erlangen!",
-      description: "Hier erfahrt ihr mehr über uns.",
-      href: "/aktuelles",
-    },
-  },
-  hfp: {
-    image: "/bayern/start-1.webp",
-    panel: {
-      title: "Herzlich willkommen beim RCDS in Bayern!",
-      description: "Hier erfahrt Ihr mehr über uns:",
-      href: "https://rcds-bayern.de/themen/",
-    },
-  },
-  lmu: {
-    image: "/bayern/start-1.webp",
-    panel: {
-      title: "Herzlich willkommen beim RCDS in Bayern!",
-      description: "Hier erfahrt Ihr mehr über uns:",
-      href: "https://rcds-bayern.de/themen/",
-    },
-  },
-  nuernberg: {
-    image: "/nuernberg/start-1.webp",
-    panel: {
-      title: "Herzlich Willkommen",
-      description: "Hier erfahrt ihr mehr über uns.",
-      href: "/wir-ueber-uns",
-    },
-  },
-  passau: {
-    image: "/passau/start-1.webp",
-    panel: {
-      title: "Der RCDS Passau ...",
-      description:
-        "... vertritt euch und eure Interessen an der Uni Passau sowie im Landes- und Bundesverband des RCDS.",
-    },
-  },
-  regensburg: {
-    image: "/regensburg/start-1.webp",
-    panel: {
-      title: "Herzlich Willkommen beim RCDS Regensburg",
-      description: "– einer der größten Hochschulgruppen des RCDS bundesweit!",
-    },
-  },
+  bayreuth: bayreuthHero,
+  eichstaett: bayreuthHero,
+  erlangen: { image: "/erlangen/start-1.webp", focalY: "62%" },
+  hfp: bayernHero,
+  lmu: bayernHero,
+  nuernberg: { image: "/nuernberg/start-1.webp", focalY: "40%" },
+  passau: { image: "/passau/start-1.webp" },
+  regensburg: { image: "/regensburg/start-1.webp" },
   tum: {
     image: "/tum/start-1.webp",
     secondImage: "/tum/start-2.webp",
-    panel: {
-      title: "Herzlich Willkommen!",
-      description: "Hier erfahrt ihr mehr über uns.",
-    },
   },
   wuerzburg: { image: "/wuerzburg/start-1.webp" },
 };
