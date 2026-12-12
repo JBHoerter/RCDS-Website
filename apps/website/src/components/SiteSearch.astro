@@ -1,0 +1,93 @@
+---
+import type { PageSnapshot } from "@rcds/contracts";
+import type { DemoPageData } from "@rcds/components";
+
+interface Props {
+  pages: readonly PageSnapshot<DemoPageData>[];
+}
+
+const results = Astro.props.pages.filter((page) => page.pathname !== "/suche");
+
+function indexText({ content }: PageSnapshot<DemoPageData>) {
+  const terms = content.content.flatMap((block) => {
+    const heading = "heading" in block.props ? block.props.heading : "";
+    switch (block.type) {
+      case "TextBlock":
+        return [
+          heading,
+          block.props.body,
+          block.props.text,
+          ...(block.props.columns ?? []).map((c) => c.heading + " " + c.values),
+        ];
+      case "People":
+        return [
+          heading,
+          ...block.props.people.map((p) =>
+            [p.name, p.role, p.chapter, p.biography].join(" "),
+          ),
+        ];
+      case "LinkCards":
+        return block.props.cards.map((c) => c.title + " " + c.description);
+      case "Downloads":
+        return [heading, ...block.props.files.map((f) => f.label)];
+      case "Images":
+        return block.props.images.map((image) => image.caption);
+      default:
+        return [heading];
+    }
+  });
+  const entry = content.root.props;
+  return [entry?.summary, entry?.location, ...terms]
+    .join(" ")
+    .replace(/<[^>]*>/g, " ")
+    .replace(/\s+/g, " ");
+}
+---
+
+<div class="rcds-content">
+  <p id="search-count" aria-live="polite">
+    Alle Seiten
+  </p>
+  <ul class="rcds-block search-results">
+    {results.map((page) => (
+      <li data-index={indexText(page)}>
+        <a href={page.pathname}>{page.title}</a>
+      </li>
+    ))}
+  </ul>
+</div>
+<script is:inline>
+  const query = new URLSearchParams(location.search).get("q")?.trim() ?? "";
+  const input = document.querySelector('input[name="q"]');
+  const count = document.getElementById("search-count");
+  const pages = document.querySelectorAll(".search-results li");
+  function filterPages(value) {
+    const words = value.trim().toLocaleLowerCase("de").split(/\s+/);
+    let matches = 0;
+    for (const page of pages) {
+      const text = (
+        page.textContent +
+        " " +
+        page.dataset.index
+      ).toLocaleLowerCase("de");
+      page.hidden = !words.every((word) => text.includes(word));
+      if (!page.hidden) matches++;
+    }
+    count.textContent = value.trim()
+      ? matches + " Treffer für „" + value.trim() + "“"
+      : "Alle Seiten";
+  }
+  input.value = query;
+  filterPages(query);
+  input.addEventListener("input", () => filterPages(input.value));
+</script>
+<style>
+  .search-results {
+    padding: 0;
+    list-style: none;
+  }
+  .search-results li {
+    padding: 0.85rem 0;
+    border-bottom: 1px solid #d9e1ec;
+  }
+</style>

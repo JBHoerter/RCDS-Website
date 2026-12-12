@@ -1,0 +1,120 @@
+import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
+import { readFile, readdir } from "node:fs/promises";
+import { test } from "node:test";
+import { domains } from "../../../sites/domains.ts";
+
+const siteId = process.env.SITE_ID ?? "bayern";
+const domain = domains[siteId];
+assert.ok(domain, "Missing domain for " + siteId);
+const root = new URL(
+  process.env.NETWORK_BUILD === "true"
+    ? "../../../dist/" + domain + "/"
+    : "../dist/",
+  import.meta.url,
+);
+const files = (await readdir(root, { recursive: true })).filter((p) =>
+  p.endsWith("index.html"),
+);
+const read = (file) => readFile(new URL(file, root), "utf8");
+const home = await read("index.html");
+
+test("each site owns its root and chapter identity", () => {
+  assert.equal(new Set(Object.values(domains)).size, 13);
+  assert.ok(home.includes('href="https://' + domain + '/"'));
+  assert.ok(home.includes("/standorte/" + siteId + ".webp"));
+  for (const page of ["kontakt", "impressum", "datenschutz", "suche"]) {
+    assert.ok(files.includes(page + "/index.html"));
+  }
+  assert.ok(home.includes('action="/suche/"'));
+  assert.doesNotMatch(
+    home,
+    /Beispielwebsite|Entwicklungsbeispiel|Musterstadt|example\.invalid/,
+  );
+});
+
+test("every local link, navigation target and asset resolves inside the selected build", async () => {
+  const links = new Map();
+  for (const file of files) {
+    const html = await read(file);
+    const path = file.slice(0, -"index.html".length);
+    assert.ok(
+      html.includes(
+        'href="https://' + domain + "/" + path + '" rel="canonical"',
+      ) ||
+        html.includes(
+          'rel="canonical" href="https://' + domain + "/" + path + '"',
+        ),
+      file,
+    );
+    assert.match(html, /<main[^>]*>\s*<h1>[^<]+<\/h1>/);
+    assert.doesNotMatch(
+      html,
+      /<astro-island|http-equiv="refresh"|\/tu-muenchen\//i,
+    );
+    if (file !== "suche/index.html")
+      assert.doesNotMatch(html, /<script\b/i, file);
+    assert.doesNotMatch(html, /<a class="rcds-link-card"(?![^>]* href=)/, file);
+    const destinations = [];
+    for (const [, target] of html.matchAll(
+      /(?:href|src|action)="(\/[^"]*)"/g,
+    )) {
+      const local = new URL(target, "https://" + domain);
+      assert.equal(local.hostname, domain);
+      const dest = local.pathname.slice(1).replace(/\/$/, "");
+      const output = dest ? dest + "/index.html" : "index.html";
+      if (files.includes(output)) destinations.push(output);
+      else
+        assert.ok(
+          dest.includes(".") && existsSync(new URL(dest, root)),
+          file + " links to " + target,
+        );
+    }
+    links.set(file, destinations);
+    for (const [form] of html.matchAll(/<main[^>]*>[\s\S]*?<\/main>/g)) {
+      const count = form.match(/<form\b/g)?.length ?? 0;
+      assert.equal(form.match(/<fieldset disabled/g)?.length ?? 0, count, file);
+    }
+  }
+  // The search index lists every page and would otherwise mask orphaned pages.
+  const reachable = new Set(["index.html"]);
+  for (const file of reachable) {
+    if (file === "suche/index.html") continue;
+    for (const target of links.get(file)) reachable.add(target);
+  }
+  assert.deepEqual(
+    files.filter((file) => !reachable.has(file)),
+    [],
+  );
+});
+
+if (siteId === "bayern") {
+  test("directory links directly to every chapter domain", async () => {
+    const directory = await read("hochschulgruppen/index.html");
+    const cards = [
+      ...directory.matchAll(/class="rcds-link-card" href="([^"]+)"/g),
+    ].map((match) => match[1]);
+    assert.deepEqual(
+      cards,
+      Object.values(domains)
+        .filter((d) => d !== domain)
+        .map((d) => "https://" + d + "/"),
+    );
+    const events = await read("termine/index.html");
+    assert.equal((events.match(/<fieldset disabled/g) ?? []).length, 2);
+    assert.match(events, /Staatsangehörigkeit/);
+    assert.match(events, /FFK-Mitglied/);
+    const press = await read("presse/index.html");
+    assert.equal((press.match(/<article>/g) ?? []).length, 65);
+  });
+}
+if (siteId === "tum") {
+  test("TUM carries its own routes and board", async () => {
+    assert.match(home, /href="\/vorstand"/);
+    const board = await read("vorstand/index.html");
+    assert.match(board, /Konstantin Berghausen/);
+    assert.match(board, /<table>/);
+    assert.match(board, /href="\/vorstand" aria-current="page"/);
+    assert.ok(!files.includes("landesvorstand/index.html"));
+  });
+}

@@ -17,6 +17,12 @@
   color: #222;
   text-decoration: none;
   overflow-wrap: anywhere;
+  border-bottom: 4px solid var(--rcds-primary);
+  transition: box-shadow 180ms ease;
+}
+
+.rcds-link-card:is(:hover, :focus-visible) {
+  box-shadow: 0 6px 24px rgb(15 43 80 / 20%);
 }
 
 .rcds-link-card:focus-visible {

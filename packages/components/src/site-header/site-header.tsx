@@ -21,6 +21,12 @@ export function SiteHeader({
   children,
 }: SiteHeaderProps) {
   const { logo, colors } = branding;
+  const mark = (
+    <>
+      <img src={logo.src} alt={logo.alt} />
+      {logo.chapter && <span aria-hidden="true">{logo.chapter}</span>}
+    </>
+  );
   const style = {
     "--rcds-primary": colors.primary,
     "--rcds-secondary": colors.secondary,
@@ -37,25 +43,42 @@ export function SiteHeader({
       <div className="rcds-header__top">
         <div className="rcds-header__container">
           {editing ? (
-            <span className="rcds-header__logo">
-              <img src={logo.src} alt={logo.alt} />
-            </span>
+            <span className="rcds-header__logo">{mark}</span>
           ) : (
             <a className="rcds-header__logo" href={homeHref}>
-              <img src={logo.src} alt={logo.alt} />
+              {mark}
             </a>
           )}
         </div>
       </div>
       <div className="rcds-header__bar">
         <div className="rcds-header__container">
-          <nav className="rcds-header__nav" aria-label="Hauptnavigation">
+          {!editing && (
+            <label className="rcds-menu-toggle">
+              <input type="checkbox" aria-controls="site-navigation" />
+              Menü
+            </label>
+          )}
+          <nav
+            id="site-navigation"
+            className="rcds-header__nav"
+            aria-label="Hauptnavigation"
+          >
             {children}
           </nav>
           <div className="rcds-header__search-flank" aria-hidden="true" />
           <div className="rcds-header__search-wrap" inert={editing}>
-            <form className="rcds-header__search" role="search">
-              <input type="search" placeholder="Suche" aria-label="Suche" />
+            <form
+              className="rcds-header__search"
+              role="search"
+              action="/suche/"
+            >
+              <input
+                type="search"
+                name="q"
+                placeholder="Suche"
+                aria-label="Suche"
+              />
               <button type="submit" aria-label="Suchen">
                 <svg
                   width="22"

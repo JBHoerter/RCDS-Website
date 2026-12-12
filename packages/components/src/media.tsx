@@ -162,7 +162,10 @@ export const downloadsConfig: ComponentConfig<DownloadsProps> = {
                 >
                   {label.trim() || file.label}{" "}
                   <small>
-                    ({format}, {Math.ceil(file.bytes / 1024)} KB)
+                    ({format}
+                    {file.bytes !== undefined &&
+                      `, ${Math.ceil(file.bytes / 1024)} KB`}
+                    )
                   </small>
                 </a>
               </li>

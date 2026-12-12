@@ -7,14 +7,14 @@ import {
   puckConfig,
   type DemoPageData,
 } from "@rcds/components";
-import { fixtureSites } from "../../../fixtures/sites";
+import { sites } from "../../../sites";
 import { NavigationEditor } from "./navigation-editor";
 import "@puckeditor/core/puck.css";
 import "./admin.css";
 
 type Area = "page" | "navigation";
 
-function PageEditor({ snapshot }: { snapshot: (typeof fixtureSites)[number] }) {
+function PageEditor({ snapshot }: { snapshot: (typeof sites)[number] }) {
   const { site, pages } = snapshot;
   const [pathname, setPathname] = useState("/");
   const page = pages.find((item) => item.pathname === pathname) ?? pages[0];
@@ -51,11 +51,13 @@ function PageEditor({ snapshot }: { snapshot: (typeof fixtureSites)[number] }) {
               setOutput(undefined);
             }}
           >
-            {pages.map(({ pathname, title }) => (
-              <option key={pathname} value={pathname}>
-                {pathname === "/" ? "Startseite" : title}
-              </option>
-            ))}
+            {pages
+              .filter((page) => page.pathname !== "/suche")
+              .map(({ pathname, title }) => (
+                <option key={pathname} value={pathname}>
+                  {pathname === "/" ? "Startseite" : title}
+                </option>
+              ))}
           </select>
         </label>
         <span>
@@ -84,22 +86,22 @@ function PageEditor({ snapshot }: { snapshot: (typeof fixtureSites)[number] }) {
 }
 
 function App() {
-  const [siteId, setSiteId] = useState(fixtureSites[0].site.id);
+  const [siteId, setSiteId] = useState(sites[0].site.id);
   const [area, setArea] = useState<Area>("navigation");
-  const snapshot = fixtureSites.find(({ site }) => site.id === siteId);
+  const snapshot = sites.find(({ site }) => site.id === siteId);
 
   return (
     <>
       <div className="admin-toolbar">
         <label>
-          Beispielwebsite:{" "}
+          Website:{" "}
           <select
             value={siteId}
             onChange={(event) => setSiteId(event.target.value)}
           >
-            {fixtureSites.map(({ site }) => (
+            {sites.map(({ site }) => (
               <option key={site.id} value={site.id}>
-                {site.name}
+                {site.name} · {site.domain}
               </option>
             ))}
           </select>

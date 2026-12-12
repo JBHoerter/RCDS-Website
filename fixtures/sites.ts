@@ -1,5 +1,7 @@
 import type { DemoPageData, NavigationData } from "@rcds/components";
-import type { PageSnapshot, SiteBranding, SiteSnapshot } from "@rcds/contracts";
+import type { PageSnapshot, SiteSnapshot } from "@rcds/contracts";
+
+import { bayernBranding, navigation, contentPage } from "../sites/snapshot";
 
 const sampleImages = [
   { label: "Innenhof der Universität", src: "/cards/campus.webp" },
@@ -10,26 +12,6 @@ const sampleImages = [
 const sampleFiles = [
   { label: "Programm des Hochschulforums", src: "/programm.pdf", bytes: 11970 },
 ];
-
-function contentPage(
-  pathname: PageSnapshot["pathname"],
-  title: string,
-  content: DemoPageData["content"],
-  details: DemoPageData["root"]["props"] = {},
-): PageSnapshot<DemoPageData> {
-  return { pathname, title, content: { root: { props: details }, content } };
-}
-
-const bayernBranding: SiteBranding = {
-  logo: {
-    src: "/branding/rcds-bayern.svg",
-    alt: "RCDS Bayern",
-    aspectRatio: 1.6306,
-    barStart: 0.7022,
-    wordmarkX: 0.8694,
-  },
-  colors: { primary: "#3060aa", secondary: "#86bbe6" },
-};
 
 function page(
   pathname: `/${string}`,
@@ -45,36 +27,6 @@ function page(
       root: { props: {} },
       content: [{ type: "TextBlock", props: { id, heading, text } }],
     },
-  };
-}
-
-type NavLink = readonly [label: string, href: string];
-
-function navigation(
-  siteId: string,
-  tabs: readonly (readonly [...NavLink, items?: readonly NavLink[]])[],
-): NavigationData {
-  return {
-    root: {
-      props: {
-        tabs: tabs.map(([label, href, items = []], index) => {
-          const id = `${siteId}-tab-${index + 1}`;
-          return {
-            type: "NavTab",
-            props: {
-              id,
-              label,
-              href,
-              items: items.map(([label, href], item) => ({
-                type: "NavDropdownItem",
-                props: { id: `${id}-item-${item + 1}`, label, href },
-              })),
-            },
-          };
-        }),
-      },
-    },
-    content: [],
   };
 }
 
