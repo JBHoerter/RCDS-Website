@@ -40,6 +40,26 @@ test("each site owns its root and chapter identity", () => {
   );
 });
 
+test("the shared footer has a solid sky-blue background", async () => {
+  assert.match(home, /<footer class="site-footer"/);
+  const css = [
+    ...Array.from(
+      home.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/g),
+      ([, text]) => text,
+    ),
+    ...(await Promise.all(
+      Array.from(
+        home.matchAll(/<link rel="stylesheet" href="\/([^"]+)"/g),
+        ([, href]) => read(href),
+      ),
+    )),
+  ].join("\n");
+  assert.match(
+    css,
+    /\.site-footer(?:\[[^\]]+\])?\s*\{[^}]*\bbackground:\s*var\(--sky\)\s*[;}]/,
+  );
+});
+
 test("every local link, navigation target and asset resolves inside the selected build", async () => {
   const links = new Map();
   for (const file of files) {
