@@ -1,6 +1,7 @@
 import type { DemoPageData } from "@rcds/components";
 import type { PageSnapshot } from "@rcds/contracts";
 import { chapters } from "./chapters";
+import { chapterContact } from "./contact";
 import { domains, type SiteId } from "./domains";
 import { cards, form, page, photos, text } from "./content";
 import { home } from "./home";
@@ -71,12 +72,6 @@ export function sitePages(id: SiteId) {
     "</p><p>" +
     mail +
     "</p>";
-  const chapterLink =
-    '<p><a href="https://' +
-    domains.bayern +
-    '/">RCDS Bayern</a> · <a href="https://' +
-    domains.bayern +
-    '/hochschulgruppen/">Alle Hochschulgruppen</a></p>';
   return [
     home[id],
     ...pagesBySite[id],
@@ -97,26 +92,7 @@ export function sitePages(id: SiteId) {
           photos("Kontakt · RCDS Bayern", "/bayern/kontakt-1.webp"),
           form("contact", { heading: "Kontaktformular" }),
         ])
-      : page("/kontakt", "Kontakt", [
-          text(
-            contact +
-              (social.length
-                ? "<p>" +
-                  social
-                    .map(
-                      ({ label, url }) =>
-                        '<a href="' + url + '">' + label + "</a>",
-                    )
-                    .join(" · ") +
-                  "</p>"
-                : "") +
-              chapterLink,
-          ),
-          ...(id === "erlangen"
-            ? [photos("Kontakt · RCDS " + label, "/" + id + "/kontakt-1.webp")]
-            : []),
-          form("contact", { heading: "Nachricht an den RCDS " + label }),
-        ]),
+      : chapterContact(id),
     page("/impressum", "Impressum", [
       text(contact, "Anbieter und Kontakt"),
       ...(representative
