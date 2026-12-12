@@ -14,6 +14,7 @@ export type TextBlockProps = {
   text?: string;
   body?: RichText;
   icon?: string;
+  illustration?: { src: string; alt: string };
   attribution?: string;
   columns?: Column[];
   references?: { source: string }[];
@@ -29,6 +30,17 @@ export const richTextField = {
     link: { openOnClick: false },
   },
 } satisfies RichtextField;
+
+function illustrationField(metadata?: PageMetadata) {
+  return {
+    type: "object",
+    label: "Bild neben dem Text",
+    objectFields: {
+      src: imageField(metadata),
+      alt: { type: "text", label: "Alternativtext" },
+    },
+  } as const;
+}
 
 function TextTable({ columns }: { columns: Column[] }) {
   const values = columns.map((column) => column.values.split(/\r?\n/));
@@ -65,6 +77,7 @@ export const textConfig: ComponentConfig<TextBlockProps> = {
     heading: { type: "text", label: "Überschrift" },
     body: { ...richTextField, label: "Text" },
     icon: { ...imageField(), label: "Symbol links (optional)" },
+    illustration: illustrationField(),
     attribution: { type: "text", label: "Quelle des Zitats (optional)" },
     columns: {
       type: "array",
@@ -86,6 +99,7 @@ export const textConfig: ComponentConfig<TextBlockProps> = {
   },
   resolveFields: (_, { fields, metadata }) => ({
     ...fields,
+    illustration: illustrationField(metadata as PageMetadata),
     icon: {
       ...imageField(metadata as PageMetadata),
       label: "Symbol links (optional)",
@@ -103,33 +117,56 @@ export const textConfig: ComponentConfig<TextBlockProps> = {
     text,
     body,
     icon,
+    illustration,
     attribution,
     columns,
     references,
     puck,
-  }) => (
-    <section className="rcds-block rcds-text">
-      {heading && <h2>{heading}</h2>}
-      {icon &&
-        (puck.metadata as PageMetadata).images.some(
-          (image) => image.src === icon,
-        ) && (
+  }) => {
+    const { images, context } = puck.metadata as PageMetadata;
+    const photo = images.find((image) => image.src === illustration?.src);
+    const copy = (
+      <>
+        {heading && <h2>{heading}</h2>}
+        {icon && images.some((image) => image.src === icon) && (
           <img className="rcds-text__icon" src={icon} alt="" loading="lazy" />
         )}
-      {text !== undefined ? (
-        <p style={{ whiteSpace: "pre-line" }}>{text}</p>
-      ) : (
-        body
-      )}
-      {attribution && <cite>{attribution}</cite>}
-      {!!columns?.length && <TextTable columns={columns} />}
-      {!!references?.length && (
-        <ol className="rcds-references">
-          {references.map(({ source }, i) => (
-            <li key={i}>{source}</li>
-          ))}
-        </ol>
-      )}
-    </section>
-  ),
+        {text !== undefined ? (
+          <p style={{ whiteSpace: "pre-line" }}>{text}</p>
+        ) : (
+          body
+        )}
+        {attribution && <cite>{attribution}</cite>}
+        {!!columns?.length && <TextTable columns={columns} />}
+        {!!references?.length && (
+          <ol className="rcds-references">
+            {references.map(({ source }, i) => (
+              <li key={i}>{source}</li>
+            ))}
+          </ol>
+        )}
+      </>
+    );
+    return photo ? (
+      <section className="rcds-block rcds-text rcds-text--illustrated">
+        <div className="rcds-text__copy">{copy}</div>
+        <div className="rcds-text__illustration">
+          {context === "website" ? (
+            <a
+              href={photo.src}
+              target="_blank"
+              rel="noopener"
+              aria-label={`${illustration?.alt || photo.label} vergrößern (neuer Tab)`}
+            >
+              <img src={photo.src} alt={illustration?.alt ?? ""} />
+            </a>
+          ) : (
+            <img src={photo.src} alt={illustration?.alt ?? ""} />
+          )}
+        </div>
+      </section>
+    ) : (
+      <section className="rcds-block rcds-text">{copy}</section>
+    );
+  },
 };
