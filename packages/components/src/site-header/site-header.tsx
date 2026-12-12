@@ -81,15 +81,60 @@ export function SiteHeader({
 export interface NavTabProps {
   label: string;
   href: string;
+  /** The current page is the tab's target or below it. */
   active?: boolean;
+  /** The current page is exactly the tab's target. */
+  current?: boolean;
+  /** Forces the dropdown open, as in the editor while the tab is selected. */
+  open?: boolean;
+  /** The dropdown entries; an empty container shows no dropdown. */
+  children?: ReactNode;
 }
 
-export function NavTab({ label, href, active = false }: NavTabProps) {
+export function NavTab({
+  label,
+  href,
+  active = false,
+  current = false,
+  open = false,
+  children,
+}: NavTabProps) {
+  return (
+    <div
+      className={open ? "rcds-nav-item rcds-nav-item--open" : "rcds-nav-item"}
+    >
+      <a
+        className="rcds-nav-tab"
+        href={href}
+        aria-current={current ? "page" : active ? "true" : undefined}
+      >
+        {label}
+      </a>
+      {children}
+    </div>
+  );
+}
+
+export interface NavDropdownLinkProps {
+  label: string;
+  href: string;
+  /** The current page is the entry's target or below it. */
+  active?: boolean;
+  /** The current page is exactly the entry's target. */
+  current?: boolean;
+}
+
+export function NavDropdownLink({
+  label,
+  href,
+  active = false,
+  current = false,
+}: NavDropdownLinkProps) {
   return (
     <a
-      className="rcds-nav-tab"
+      className="rcds-nav-dropdown__link"
       href={href}
-      aria-current={active ? "page" : undefined}
+      aria-current={current ? "page" : active ? "true" : undefined}
     >
       {label}
     </a>

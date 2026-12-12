@@ -8,6 +8,15 @@ const sites = {
     tabs: ["Über den RCDS", "Verband", "Termine", "Presse"],
     activePage: "termine/index.html",
     activeHref: "/termine",
+    dropdown: {
+      tab: "/verband",
+      page: "verband/landesvorstand/index.html",
+      items: [
+        ["/verband/landesvorstand", "Landesvorstand"],
+        ["/verband/hochschulgruppen", "Hochschulgruppen"],
+        ["https://www.rcds.de/", "RCDS Bundesverband"],
+      ],
+    },
   },
   tum: {
     heading: "Demo für die Hochschulgruppe TUM",
@@ -80,6 +89,32 @@ if (siteId === "bayern") {
     assert.doesNotMatch(html, /<(?:script|astro-island)\b/i);
   });
 }
+
+test("dropdown entries render under their tab and mark the current page", async (t) => {
+  if (!expected.dropdown) {
+    t.skip("The fixture has no dropdown");
+    return;
+  }
+  const { tab, page, items } = expected.dropdown;
+  const html = await read(page);
+  const item = html.match(
+    new RegExp(
+      `<div class="rcds-nav-item"><a class="rcds-nav-tab" href="${tab}"([^>]*)>[^<]*</a><div class="rcds-nav-dropdown">([\\s\\S]*?)</div></div>`,
+    ),
+  );
+  assert.ok(item, `Expected a dropdown under ${tab}`);
+  assert.match(item[1], /aria-current="true"/);
+  const links = [
+    ...item[2].matchAll(/<a[^>]*href="([^"]*)"[^>]*>([^<]*)<\/a>/g),
+  ];
+  assert.deepEqual(
+    links.map(([, href, label]) => [href, label]),
+    items,
+  );
+  const current = [...html.matchAll(/<a[^>]*aria-current="page"[^>]*>/g)];
+  assert.equal(current.length, 1);
+  assert.ok(current[0][0].includes(`href="${items[0][0]}"`));
+});
 
 test("the shared footer renders the selected site's contact and fixed links", async () => {
   const siteId = process.env.SITE_ID ?? "bayern";

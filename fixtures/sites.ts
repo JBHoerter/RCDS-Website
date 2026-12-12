@@ -35,17 +35,30 @@ function page(
   };
 }
 
+type NavLink = readonly [label: string, href: string];
+
 function navigation(
   siteId: string,
-  tabs: readonly [label: string, href: string][],
+  tabs: readonly (readonly [...NavLink, items?: readonly NavLink[]])[],
 ): NavigationData {
   return {
     root: {
       props: {
-        tabs: tabs.map(([label, href], index) => ({
-          type: "NavTab",
-          props: { id: `${siteId}-tab-${index + 1}`, label, href },
-        })),
+        tabs: tabs.map(([label, href, items = []], index) => {
+          const id = `${siteId}-tab-${index + 1}`;
+          return {
+            type: "NavTab",
+            props: {
+              id,
+              label,
+              href,
+              items: items.map(([label, href], item) => ({
+                type: "NavDropdownItem",
+                props: { id: `${id}-item-${item + 1}`, label, href },
+              })),
+            },
+          };
+        }),
       },
     },
     content: [],
@@ -133,6 +146,20 @@ export const fixtureSites: readonly SiteSnapshot<
         },
       },
       page(
+        "/verband/landesvorstand",
+        "Landesvorstand",
+        "bayern-board-text",
+        "Landesvorstand",
+        "Beispielseite für die Dropdown-Navigation.",
+      ),
+      page(
+        "/verband/hochschulgruppen",
+        "Hochschulgruppen",
+        "bayern-groups-text",
+        "Hochschulgruppen",
+        "Beispielseite für die Dropdown-Navigation.",
+      ),
+      page(
         "/termine",
         "Termine",
         "bayern-events-text",
@@ -163,7 +190,15 @@ export const fixtureSites: readonly SiteSnapshot<
     ],
     navigation: navigation("bayern", [
       ["Über den RCDS", "/ueber-den-rcds"],
-      ["Verband", "/verband"],
+      [
+        "Verband",
+        "/verband",
+        [
+          ["Landesvorstand", "/verband/landesvorstand"],
+          ["Hochschulgruppen", "/verband/hochschulgruppen"],
+          ["RCDS Bundesverband", "https://www.rcds.de/"],
+        ],
+      ],
       ["Termine", "/termine"],
       ["Presse", "/presse"],
       ["Kontakt", "/kontakt"],
