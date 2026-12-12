@@ -2,6 +2,8 @@
   --rcds-logo-h: 140px;
   --rcds-logo-top: 16px;
   --rcds-logo-bar-below: 6px;
+  /* Raises the logo against the bar: adds blue below its tip and white below the wordmark. */
+  --rcds-logo-lift: 4px;
   --rcds-container: 1240px;
   --rcds-search-zone: 370px;
   --rcds-search-width: 270px;
@@ -42,7 +44,7 @@
 
 .rcds-header__logo {
   position: absolute;
-  top: var(--rcds-logo-top);
+  top: calc(var(--rcds-logo-top) - var(--rcds-logo-lift));
   left: 0;
   z-index: 3;
   display: block;
