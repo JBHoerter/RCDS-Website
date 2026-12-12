@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Puck } from "@puckeditor/core";
 import {
+  pageEditorData,
   pageMetadataForSite,
   puckConfig,
   type DemoPageData,
@@ -17,14 +18,26 @@ function PageEditor({ snapshot }: { snapshot: (typeof fixtureSites)[number] }) {
   const { site, pages } = snapshot;
   const [pathname, setPathname] = useState("/");
   const page = pages.find((item) => item.pathname === pathname) ?? pages[0];
+  const initialData = useMemo(
+    () => page && pageEditorData(page.content),
+    [page],
+  );
   const [drafts, setDrafts] = useState<Record<string, DemoPageData>>({});
   const [output, setOutput] = useState<DemoPageData>();
   const metadata = useMemo(
-    () => pageMetadataForSite(site, pages, "admin"),
-    [site, pages],
+    () =>
+      pageMetadataForSite(
+        site,
+        pages.map((item) => ({
+          ...item,
+          content: drafts[item.pathname] ?? item.content,
+        })),
+        "admin",
+      ),
+    [site, pages, drafts],
   );
 
-  if (!page) return null;
+  if (!page || !initialData) return null;
 
   return (
     <>
@@ -60,7 +73,7 @@ function PageEditor({ snapshot }: { snapshot: (typeof fixtureSites)[number] }) {
         key={page.pathname}
         config={puckConfig}
         metadata={metadata}
-        data={drafts[page.pathname] ?? page.content}
+        data={drafts[page.pathname] ?? initialData}
         onChange={(data) =>
           setDrafts((current) => ({ ...current, [page.pathname]: data }))
         }

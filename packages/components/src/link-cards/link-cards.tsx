@@ -1,9 +1,8 @@
 import type { ComponentConfig, Fields } from "@puckeditor/core";
 import type { CSSProperties } from "react";
-import type { pageMetadataForSite } from "../puck-config";
+import type { PageMetadata } from "../puck-config";
+import { imageField } from "../media";
 import "./link-cards.css";
-
-type PageMetadata = ReturnType<typeof pageMetadataForSite>;
 
 const newCard = {
   title: "Neue Linkkarte",
@@ -33,17 +32,7 @@ function fields(metadata?: PageMetadata): Fields<LinkCardsProps> {
           label: "Ziel",
           options: metadata?.linkTargets ?? [],
         },
-        image: {
-          type: "select",
-          label: "Bild",
-          options: [
-            { label: "Ohne Bild", value: "" },
-            ...(metadata?.images ?? []).map(({ label, src }) => ({
-              label,
-              value: src,
-            })),
-          ],
-        },
+        image: imageField(metadata),
         alt: { type: "text", label: "Alternativtext für das Bild" },
         description: { type: "textarea", label: "Beschreibung (optional)" },
         action: { type: "text", label: "Linktext" },

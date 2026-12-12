@@ -1,4 +1,4 @@
-export { pageMetadataForSite, puckConfig } from "./puck-config";
+export { pageEditorData, pageMetadataForSite, puckConfig } from "./puck-config";
 export type { DemoPageData } from "./puck-config";
 export {
   MAX_NAV_TABS,

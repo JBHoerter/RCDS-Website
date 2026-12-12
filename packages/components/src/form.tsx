@@ -1,0 +1,317 @@
+import type { ComponentConfig, Fields } from "@puckeditor/core";
+import { useState } from "react";
+import type { PageMetadata } from "./puck-config";
+
+const presets = [
+  { value: "membership", label: "Mitgliedschaft" },
+  { value: "supporter", label: "Fördermitgliedschaft" },
+  { value: "event", label: "Veranstaltung" },
+  { value: "contact", label: "Kontakt" },
+] as const;
+
+type Question = {
+  label: string;
+  type: "text" | "textarea" | "select" | "checkbox";
+  required: boolean;
+  options: string;
+};
+
+export type FormProps = {
+  preset: (typeof presets)[number]["value"];
+  heading?: string;
+  introduction?: string;
+  event?: string;
+  questions?: Question[];
+  nameRequired?: boolean;
+  mandate?: string;
+  notice?: string;
+  confirmation?: string;
+};
+
+const yesNo = [
+  { label: "Ja", value: true },
+  { label: "Nein", value: false },
+];
+
+function formFields(
+  preset: FormProps["preset"],
+  metadata?: PageMetadata,
+): Fields<FormProps> {
+  return {
+    preset: { type: "select", label: "Vorlage", options: presets },
+    heading: { type: "text", label: "Überschrift (optional)" },
+    introduction: { type: "textarea", label: "Einleitung" },
+    nameRequired: {
+      type: "radio",
+      label: "Name als Pflichtfeld",
+      options: yesNo,
+      visible: preset === "contact",
+    },
+    mandate: {
+      type: "textarea",
+      label: "Beitrag und SEPA-Lastschriftmandat",
+      visible: preset === "supporter",
+    },
+    event: {
+      type: "select",
+      label: "Veranstaltung",
+      visible: preset === "event",
+      options: [
+        { label: "Termin auswählen", value: "" },
+        ...(metadata?.entries ?? [])
+          .filter((item) => item.collection === "events")
+          .map((item) => ({ label: item.title, value: item.pathname })),
+      ],
+    },
+    questions: {
+      type: "array",
+      label: "Zusatzfragen",
+      visible: preset === "event",
+      defaultItemProps: {
+        label: "",
+        type: "text",
+        options: "",
+        required: false,
+      },
+      getItemSummary: (question) => question.label || "Neue Frage",
+      arrayFields: {
+        label: { type: "text", label: "Frage" },
+        type: {
+          type: "select",
+          label: "Antwort",
+          options: [
+            { label: "Kurzer Text", value: "text" },
+            { label: "Langer Text", value: "textarea" },
+            { label: "Auswahl", value: "select" },
+            { label: "Kontrollkästchen", value: "checkbox" },
+          ],
+        },
+        options: {
+          type: "textarea",
+          label: "Bei Auswahl: eine Antwort pro Zeile",
+        },
+        required: { type: "radio", label: "Pflichtfeld", options: yesNo },
+      },
+    },
+    notice: { type: "textarea", label: "Einwilligung zum Datenschutz" },
+    confirmation: { type: "textarea", label: "Bestätigung nach dem Absenden" },
+  };
+}
+
+type InputSpec = {
+  name: string;
+  label: string;
+  type?: Question["type"] | "tel" | "email" | "date";
+  required?: boolean;
+  options?: string;
+};
+
+function controls(props: FormProps): InputSpec[] {
+  const email = { name: "email", label: "E-Mail", type: "email" } as const;
+  const phone = { name: "phone", label: "Telefon", type: "tel" } as const;
+  const note = {
+    name: "note",
+    label: "Anmerkungen",
+    type: "textarea",
+    required: false,
+  } as const;
+  if (props.preset === "contact")
+    return [
+      { name: "name", label: "Name", required: props.nameRequired ?? true },
+      email,
+      { name: "message", label: "Nachricht", type: "textarea" },
+    ];
+  if (props.preset === "event")
+    return [
+      { name: "name", label: "Vor- und Nachname" },
+      email,
+      phone,
+      ...(props.questions ?? []).map((question, index) => ({
+        ...question,
+        name: "question-" + index,
+      })),
+      note,
+    ];
+  const fields: InputSpec[] = [
+    { name: "firstName", label: "Vorname" },
+    { name: "lastName", label: "Nachname" },
+    { name: "street", label: "Straße und Hausnummer" },
+    { name: "postalCode", label: "Postleitzahl" },
+    { name: "city", label: "Ort" },
+    email,
+    phone,
+    { name: "birthDate", label: "Geburtsdatum", type: "date", required: false },
+  ];
+  if (props.preset === "membership")
+    return [
+      ...fields,
+      { name: "university", label: "Hochschule" },
+      { name: "subject", label: "Studienfach" },
+      note,
+    ];
+  return [
+    ...fields,
+    { name: "chapter", label: "Aktuelle oder ehemalige Hochschulgruppe" },
+    { name: "offices", label: "Frühere Ämter", required: false },
+    { name: "occupation", label: "Beruf", required: false },
+    { name: "accountHolder", label: "Kontoinhaber" },
+    { name: "iban", label: "IBAN" },
+    { name: "bic", label: "BIC", required: false },
+    note,
+    {
+      name: "mandate",
+      type: "checkbox",
+      label: props.mandate || "Ich erteile das SEPA-Lastschriftmandat.",
+    },
+  ];
+}
+
+function Control({
+  name,
+  label,
+  type = "text",
+  required = true,
+  options,
+}: InputSpec) {
+  const attrs = { name, required };
+  const caption = (
+    <span>
+      {label}
+      {required && " *"}
+    </span>
+  );
+  if (type === "checkbox")
+    return (
+      <label className="rcds-check">
+        <input type="checkbox" {...attrs} />
+        {caption}
+      </label>
+    );
+  return (
+    <label>
+      {caption}
+      {type === "textarea" ? (
+        <textarea {...attrs} rows={4} />
+      ) : type === "select" ? (
+        <select {...attrs} defaultValue="">
+          <option value="">Bitte auswählen</option>
+          {options
+            ?.split("\n")
+            .map((option) => option.trim())
+            .filter(Boolean)
+            .map((option, index) => (
+              <option key={index}>{option}</option>
+            ))}
+        </select>
+      ) : (
+        <input {...attrs} type={type} />
+      )}
+    </label>
+  );
+}
+
+const confirmationText = "Vielen Dank für Ihre Nachricht.";
+const privacyText =
+  "Ich habe die Datenschutzhinweise gelesen und stimme der Verarbeitung meiner Angaben zu.";
+
+// Only the interactive Puck preview handles input. Values stay in the browser's form controls.
+function FormPreview({
+  config,
+  interactive,
+  eventTitle,
+}: {
+  config: FormProps;
+  interactive: boolean;
+  eventTitle?: string;
+}) {
+  const [confirmed, setConfirmed] = useState(false);
+  const isEvent = config.preset === "event";
+  const preset = presets.find((item) => item.value === config.preset);
+  const heading =
+    config.heading || (eventTitle ? `Anmeldung: ${eventTitle}` : preset?.label);
+  return (
+    <section className="rcds-block rcds-form">
+      <h2>{heading}</h2>
+      {eventTitle && !heading?.includes(eventTitle) && <p>{eventTitle}</p>}
+      {config.introduction && <p>{config.introduction}</p>}
+      <p className="rcds-preview-note">
+        Vorschau mit Beispieldaten. Angaben werden weder gespeichert noch
+        versendet.
+      </p>
+      {isEvent && !eventTitle && <p>Bitte einen Termin auswählen.</p>}
+      {confirmed ? (
+        <div role="status">
+          <p>{config.confirmation || confirmationText}</p>
+          <button type="button" onClick={() => setConfirmed(false)}>
+            Zurück zum Formular
+          </button>
+        </div>
+      ) : (
+        <form
+          aria-label={heading}
+          method="dialog"
+          autoComplete="off"
+          onSubmit={(event) => {
+            event.preventDefault();
+            if (interactive) setConfirmed(true);
+          }}
+        >
+          <fieldset disabled={!interactive || (isEvent && !eventTitle)}>
+            <legend>* Pflichtfeld</legend>
+            {controls(config).map((field) => (
+              <Control key={field.name} {...field} />
+            ))}
+            <Control
+              name="privacy"
+              label={config.notice || privacyText}
+              type="checkbox"
+            />
+            <button type="submit">
+              {interactive ? "Bestätigung testen" : "Absenden"}
+            </button>
+          </fieldset>
+        </form>
+      )}
+    </section>
+  );
+}
+
+export const formConfig: ComponentConfig<FormProps> = {
+  label: "Formular",
+  fields: formFields("contact"),
+  resolveFields: ({ props }, { metadata }) =>
+    formFields(props.preset, metadata as PageMetadata),
+  defaultProps: {
+    preset: "contact",
+    heading: "",
+    introduction: "",
+    nameRequired: true,
+    mandate: "",
+    event: "",
+    questions: [
+      {
+        label: "Status",
+        type: "select",
+        required: true,
+        options: "Mitglied\nInteressent/in",
+      },
+    ],
+    notice: privacyText,
+    confirmation: confirmationText,
+  },
+  render: ({ puck, id, ...config }) => {
+    const site = puck.metadata as PageMetadata;
+    const event = site.entries.find(
+      (entry) =>
+        entry.collection === "events" && entry.pathname === config.event,
+    );
+    return (
+      <FormPreview
+        key={id}
+        config={config}
+        interactive={site.context === "admin" && !puck.isEditing}
+        eventTitle={config.preset === "event" ? event?.title : undefined}
+      />
+    );
+  },
+};

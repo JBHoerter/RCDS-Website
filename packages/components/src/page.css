@@ -1,0 +1,230 @@
+.rcds-content {
+  color: #222;
+  font:
+    400 16px/1.6 "Open Sans",
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.rcds-block {
+  margin: 32px auto;
+  max-width: 1240px;
+}
+
+.rcds-content :is(h2, h3, h4) {
+  margin: 0 0 12px;
+  font:
+    400 24px/1.25 "Roboto",
+    sans-serif;
+}
+
+.rcds-content :is(h3, h4) {
+  font-size: 20px;
+}
+
+.rcds-content :is(.rcds-block, .rcds-entry-details) a,
+.rcds-content > a {
+  color: var(--rcds-primary);
+  text-underline-offset: 3px;
+}
+
+.rcds-content p {
+  margin: 0 0 12px;
+}
+
+.rcds-content :is(p, .rich-text):empty {
+  display: none;
+}
+
+.rcds-content blockquote {
+  margin: 20px 0;
+  padding-inline-start: 20px;
+  border-left: 4px solid var(--rcds-primary);
+}
+
+.rcds-table {
+  overflow-x: auto;
+  margin-block: 20px;
+}
+
+.rcds-table table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.rcds-table :is(td, th),
+.rcds-downloads li,
+.rcds-list article,
+.rcds-people--rows article {
+  border-bottom: 1px solid #d9e1ec;
+  padding: 14px 0;
+}
+
+.rcds-table :is(td, th) {
+  padding-inline: 12px;
+  min-width: 8em;
+}
+
+.rcds-table th {
+  color: var(--rcds-primary);
+  background: #f2f6fb;
+}
+
+.rcds-images,
+.rcds-people--cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 24px;
+}
+
+.rcds-images figure {
+  margin: 0;
+}
+
+.rcds-images img {
+  width: 100%;
+  display: block;
+}
+
+.rcds-images figure:not(:only-child) img {
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.rcds-images a {
+  cursor: zoom-in;
+}
+
+.rcds-images--strip {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 12px;
+}
+
+.rcds-images--strip figure {
+  flex: 0 0 min(84%, 560px);
+  scroll-snap-align: start;
+}
+
+.rcds-images--strip figure:only-child {
+  flex-basis: 100%;
+}
+
+.rcds-images figcaption,
+.rcds-references,
+.rcds-entry-details,
+.rcds-preview-note {
+  color: #4c5e75;
+  font-size: 0.92em;
+  margin-block: 8px;
+}
+
+.rcds-downloads ul {
+  padding: 0;
+  list-style: none;
+}
+
+.rcds-downloads small {
+  white-space: nowrap;
+}
+
+.rcds-people article {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.rcds-people img {
+  width: 72px;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.rcds-people--cards article {
+  flex-direction: column;
+  box-shadow: 0 4px 20px rgb(15 43 80 / 12%);
+  padding: 24px;
+}
+
+.rcds-people--cards img {
+  width: 120px;
+}
+
+.rcds-people--profile article {
+  flex-wrap: wrap;
+  margin-block: 24px;
+}
+
+.rcds-people--profile img {
+  width: min(100%, 260px);
+  border-radius: 0;
+  aspect-ratio: auto;
+}
+
+.rcds-people--profile article > div {
+  flex: 1 1 320px;
+}
+
+.rcds-form {
+  max-width: 760px;
+  margin-inline: 0;
+}
+
+.rcds-form :is(p, span) {
+  white-space: pre-line;
+}
+
+.rcds-form fieldset {
+  display: grid;
+  gap: 16px;
+  border: 0;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.rcds-form legend {
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.rcds-form label {
+  display: grid;
+  gap: 6px;
+}
+
+.rcds-form .rcds-check {
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  align-items: baseline;
+}
+
+.rcds-form :is(input:not([type="checkbox"]), textarea, select),
+.rcds-date-field {
+  box-sizing: border-box;
+  width: 100%;
+  font: inherit;
+  padding: 10px;
+  background: #fff;
+  border: 1px solid #a8b6c8;
+  border-radius: 4px;
+}
+
+.rcds-form button {
+  background: var(--rcds-primary);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  padding: 10px 20px;
+  border: 0;
+  justify-self: start;
+  cursor: pointer;
+}
+
+.rcds-form button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}

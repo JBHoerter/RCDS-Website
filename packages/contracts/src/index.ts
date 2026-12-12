@@ -31,6 +31,14 @@ export interface SiteFooter {
   email: string;
 }
 
+export interface Person {
+  id: string;
+  name: string;
+  image?: string;
+  chapter?: string;
+  email?: string;
+}
+
 export interface Site {
   id: string;
   name: string;
@@ -38,6 +46,8 @@ export interface Site {
   branding: SiteBranding;
   externalLinks: readonly ExternalLink[];
   images?: readonly { label: string; src: string }[];
+  files?: readonly { label: string; src: string; bytes: number }[];
+  people?: readonly Person[];
   footer: SiteFooter;
 }
 

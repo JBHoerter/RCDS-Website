@@ -32,6 +32,14 @@ const expected = sites[siteId];
 const read = (path) =>
   readFile(new URL(`../dist/${path}`, import.meta.url), "utf8");
 
+async function readContent(path) {
+  const html = await read(`${path}/index.html`);
+  assert.doesNotMatch(html, /<(?:script|astro-island)\b/i);
+  const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/);
+  assert.ok(main, `Missing page content on ${path}`);
+  return main[1].replaceAll("<!-- -->", "");
+}
+
 test("the selected site includes only its own demo and ships no client scripts", async () => {
   assert.ok(expected, `Unknown fixture: ${siteId}`);
 
@@ -69,7 +77,81 @@ test("every page renders the shared header with the site navigation", async () =
   assert.doesNotMatch(active, /<(?:script|astro-island)\b/i);
 });
 
+test("event lists use the selected site's pages in date order", async () => {
+  const events = await readContent("termine");
+  if (siteId === "tum") {
+    assert.match(events, /Aktuell sind keine Termine geplant/);
+    assert.doesNotMatch(events, /Hochschulforum|<article/);
+    return;
+  }
+  assert.deepEqual(
+    [...events.matchAll(/<a href="([^"]+)"/g)].map(([, href]) => href),
+    ["/termine/hochschulforum", "/termine/semesterauftakt"],
+  );
+  assert.match(events, /17\. April 2027/);
+  assert.doesNotMatch(events, /Einladung zum Hochschulforum/);
+});
+
 if (siteId === "bayern") {
+  test("formatted text, tables, galleries and directory profiles render as HTML", async () => {
+    const about = await readContent("ueber-den-rcds");
+    assert.match(about, /<strong>Hochschulgruppen<\/strong>/);
+    assert.match(about, /<a [^>]*href="\/verband\/hochschulgruppen"/);
+    assert.match(about, /<th scope="col">Semester<\/th>/);
+    assert.match(about, /<td>Sommersemester<\/td><td>Hochschulforum<\/td>/);
+    assert.equal([...about.matchAll(/<figure>/g)].length, 3);
+    assert.match(
+      about,
+      /<a href="\/cards\/campus.webp"[^>]*><img [^>]*alt="[^"]+"/,
+    );
+    const board = await readContent("verband/landesvorstand");
+    assert.match(
+      board,
+      /<a href="mailto:anna@example.org">anna@example.org<\/a>/,
+    );
+    assert.match(board, /<strong>Politikwissenschaft<\/strong>/);
+  });
+
+  test("articles and events share detail metadata with lists and link to downloads", async () => {
+    const press = await readContent("presse");
+    const detail = await readContent("presse/hochschulforum");
+    assert.match(press, /href="\/presse\/hochschulforum"/);
+    for (const html of [press, detail]) assert.match(html, /Presse-Team/);
+    assert.match(detail, /<blockquote>.*<\/blockquote>/);
+    assert.match(detail, /<cite>Anna Beispiel<\/cite>/);
+    const event = await readContent("termine/hochschulforum");
+    assert.match(event, /href="\/programm.pdf" download/);
+    const file = await readFile(
+      new URL("../dist/programm.pdf", import.meta.url),
+    );
+    assert.ok(event.includes(`(PDF, ${Math.ceil(file.length / 1024)} KB)`));
+  });
+
+  test("the four form presets stay disabled on static pages and isolate event questions", async () => {
+    const join = await readContent("mitglied-werden");
+    const supporter = await readContent("foerdermitgliedschaft");
+    const contact = await readContent("kontakt");
+    const events = await readContent("termine");
+    const forms = [...events.matchAll(/<form\b[\s\S]*?<\/form>/g)].map(
+      ([form]) => form,
+    );
+    assert.equal(forms.length, 2);
+    for (const html of [join, supporter, contact, ...forms]) {
+      assert.match(html, /<fieldset disabled/);
+      assert.match(html, /name="privacy"/);
+      assert.doesNotMatch(html, /<form[^>]* action=/);
+    }
+    assert.match(join, /name="university"/);
+    assert.doesNotMatch(join, /name="iban"/);
+    assert.match(supporter, /name="iban"/);
+    assert.match(supporter, /name="mandate"/);
+    assert.match(contact, /name="message"/);
+    assert.match(forms[0], /<option>Gast<\/option>/);
+    assert.doesNotMatch(forms[0], /Erstsemester/);
+    assert.match(forms[1], /<option>Erstsemester<\/option>/);
+    assert.doesNotMatch(forms[1], /<option>Gast<\/option>/);
+  });
+
   test("each link card is one static link around its image, title and action", async () => {
     const html = await read("verband/index.html");
     const cards = [

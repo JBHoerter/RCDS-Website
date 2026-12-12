@@ -34,7 +34,18 @@ RCDS_API_URL=http://127.0.0.1:3001 SITE_ID=bayern pnpm build:website
 
 ### Page content
 
-Open **Seiten** and choose a page. The Bayern **Verband** page demonstrates **Linkkarten**. Add, reorder or remove cards and choose each destination from the same options as the navigation. Images come from the site's configured `images`. Drafts stay in memory while switching pages within this area and reset when leaving it or switching sites.
+Open **Seiten** and choose a page. Drafts stay in memory while switching pages within this area and reset when leaving it or switching sites. The Bayern fixture includes examples of all seven blocks.
+
+| Example page                                  | Blocks                                                                              |
+| --------------------------------------------- | ----------------------------------------------------------------------------------- |
+| Über den RCDS                                 | **Text** with rich text and a table, **Bilder** with a scrollable photo strip       |
+| Verband                                       | **Linkkarten** with images and site-specific destinations                           |
+| Landesvorstand                                | **Personen** with roles, shared directory entries and biographies                   |
+| Hochschulforum                                | **Downloads** with a sample PDF                                                     |
+| Presse, Termine                               | **Liste** from page settings, two independent **Formular** registrations on Termine |
+| Kontakt, Werde Mitglied, Fördermitgliedschaft | Other **Formular** presets                                                          |
+
+In page settings, choose **Seite auflisten unter** and add a date and summary. A **Liste** for that collection picks up the entry and links to its page. Pages marked **Termine** are also available in the event form selector. The interactive Puck preview lets you test required fields and confirmation messages locally. The static demo disables submissions.
 
 Puck's **Publish** button exposes the resulting JSON under **Lokales JSON-Ergebnis (nicht veröffentlicht)**. To see that edit on the public site, manually replace the chosen fixture page's `content` in [fixtures/sites.ts](fixtures/sites.ts) with the JSON, then build that site.
 
