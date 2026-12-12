@@ -122,8 +122,8 @@ export const pageRoot: RootConfig<PageDetails> = {
     const options = [{ label: "Kein Link", value: "" }, ...site.linkTargets];
     return {
       collection: fields.collection,
+      summary: fields.summary,
       ...(props?.collection && {
-        summary: fields.summary,
         ...(props.collection === "topics" && { highlights: fields.highlights }),
         date: fields.date,
         ...(event
@@ -161,7 +161,9 @@ export const pageRoot: RootConfig<PageDetails> = {
           }
         }}
       >
-        {entry.collection && <EntryDetails entry={entry} />}
+        <EntryDetails
+          entry={entry.collection ? entry : { summary: entry.summary }}
+        />
         {registration && (
           <a href={site.context === "website" ? registration.value : undefined}>
             Zur Anmeldung

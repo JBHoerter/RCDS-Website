@@ -297,6 +297,12 @@ export const fixtureSites: readonly SiteSnapshot<
           },
         },
       ]),
+      contentPage("/presse/hochschulpolitik", "Hochschulpolitik", [], {
+        collection: "",
+        summary: "Wir vertreten studentische Interessen an den Hochschulen.",
+        byline: "Presse-Team",
+        backLink: "/presse",
+      }),
       contentPage(
         "/presse/hochschulforum",
         "Einladung zum Hochschulforum",
