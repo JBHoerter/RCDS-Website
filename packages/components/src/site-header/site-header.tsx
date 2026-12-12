@@ -1,12 +1,15 @@
 import type { CSSProperties, ReactNode } from "react";
-import type { SiteBranding } from "@rcds/contracts";
+import type { ExternalLink, Site, SiteBranding } from "@rcds/contracts";
 import "@fontsource/roboto/400.css";
 import "@fontsource/open-sans/400.css";
 import "@fontsource/open-sans/700.css";
 import "./site-header.css";
+import "./hero.css";
 
 export interface SiteHeaderProps {
   branding: SiteBranding;
+  hero?: Site["hero"];
+  utilityLinks?: Site["utilityLinks"];
   homeHref?: string;
   /** Renders the header inert except for its tabs, as in the editor. */
   editing?: boolean;
@@ -16,11 +19,18 @@ export interface SiteHeaderProps {
 
 export function SiteHeader({
   branding,
+  hero,
+  utilityLinks,
   homeHref = "/",
   editing = false,
   children,
 }: SiteHeaderProps) {
   const { logo, colors } = branding;
+  const serviceLinks = utilityLinks?.map(({ url, label }) => (
+    <a key={url} href={url}>
+      {label}
+    </a>
+  ));
   const mark = (
     <>
       <img src={logo.src} alt={logo.alt} />
@@ -49,8 +59,14 @@ export function SiteHeader({
               {mark}
             </a>
           )}
+          {utilityLinks && (
+            <nav className="rcds-utility" aria-label="Service">
+              {serviceLinks}
+            </nav>
+          )}
         </div>
       </div>
+      {hero && <Hero {...hero} />}
       <div className="rcds-header__bar">
         <div className="rcds-header__container">
           {!editing && (
@@ -65,6 +81,9 @@ export function SiteHeader({
             aria-label="Hauptnavigation"
           >
             {children}
+            {serviceLinks && (
+              <div className="rcds-mobile-service">{serviceLinks}</div>
+            )}
           </nav>
           <div className="rcds-header__search-flank" aria-hidden="true" />
           <div className="rcds-header__search-wrap" inert={editing}>
@@ -98,6 +117,60 @@ export function SiteHeader({
         </div>
       </div>
     </header>
+  );
+}
+
+function Hero({ image, secondImage, panel }: NonNullable<Site["hero"]>) {
+  return (
+    <div className="rcds-hero">
+      <img src={image} alt="" fetchPriority="high" />
+      {secondImage && (
+        <>
+          <img src={secondImage} alt="" />
+          <div
+            className="rcds-hero__controls"
+            role="group"
+            aria-label="Titelbilder"
+          >
+            <label>
+              <input
+                type="radio"
+                name="slide"
+                value="auto"
+                defaultChecked
+                aria-label="Automatischer Bildwechsel"
+              />
+              ▶
+            </label>
+            <label>
+              <input
+                type="radio"
+                name="slide"
+                value="first"
+                aria-label="Erstes Bild anzeigen"
+              />
+              1
+            </label>
+            <label>
+              <input
+                type="radio"
+                name="slide"
+                value="second"
+                aria-label="Zweites Bild anzeigen"
+              />
+              2
+            </label>
+          </div>
+        </>
+      )}
+      {panel && (
+        <div className="rcds-hero__panel">
+          <strong>{panel.title}</strong>
+          <p>{panel.description}</p>
+          {panel.href && <a href={panel.href}>weiterlesen …</a>}
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -139,6 +212,7 @@ export function NavTab({
 }
 
 export interface NavDropdownLinkProps {
+  links?: readonly (ExternalLink & { current: boolean })[];
   label: string;
   href: string;
   /** The current page is the entry's target or below it. */
@@ -148,12 +222,13 @@ export interface NavDropdownLinkProps {
 }
 
 export function NavDropdownLink({
+  links,
   label,
   href,
   active = false,
   current = false,
 }: NavDropdownLinkProps) {
-  return (
+  const link = (
     <a
       className="rcds-nav-dropdown__link"
       href={href}
@@ -161,5 +236,23 @@ export function NavDropdownLink({
     >
       {label}
     </a>
+  );
+  if (!links?.length) return link;
+  return (
+    <div className="rcds-submenu">
+      {link}
+      <div className="rcds-submenu__links">
+        {links.map(({ label, url, current }) => (
+          <a
+            key={url}
+            className="rcds-nav-dropdown__link"
+            href={url}
+            aria-current={current ? "page" : undefined}
+          >
+            {label}
+          </a>
+        ))}
+      </div>
+    </div>
   );
 }

@@ -73,6 +73,7 @@ export function NavigationEditor({
   const metadata = useMemo<NavigationMetadata>(
     () => ({
       branding: site.branding,
+      submenus: site.submenus,
       linkTargets: linkTargetsForSite(site, pages),
     }),
     [site, pages],

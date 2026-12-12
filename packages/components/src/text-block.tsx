@@ -3,6 +3,8 @@ import type {
   RichText,
   RichtextField,
 } from "@puckeditor/core";
+import { imageField } from "./media";
+import type { PageMetadata } from "./puck-config";
 
 type Column = { heading: string; values: string };
 
@@ -11,6 +13,7 @@ export type TextBlockProps = {
   /** Original plain-text snapshots. Converted when opened in the editor. */
   text?: string;
   body?: RichText;
+  icon?: string;
   attribution?: string;
   columns?: Column[];
   references?: { source: string }[];
@@ -61,6 +64,7 @@ export const textConfig: ComponentConfig<TextBlockProps> = {
   fields: {
     heading: { type: "text", label: "Überschrift" },
     body: { ...richTextField, label: "Text" },
+    icon: { ...imageField(), label: "Symbol links (optional)" },
     attribution: { type: "text", label: "Quelle des Zitats (optional)" },
     columns: {
       type: "array",
@@ -80,6 +84,13 @@ export const textConfig: ComponentConfig<TextBlockProps> = {
       arrayFields: { source: { type: "text", label: "Quellenangabe" } },
     },
   },
+  resolveFields: (_, { fields, metadata }) => ({
+    ...fields,
+    icon: {
+      ...imageField(metadata as PageMetadata),
+      label: "Symbol links (optional)",
+    },
+  }),
   defaultProps: {
     heading: "Überschrift",
     body: "<p>Ein kurzer Beispieltext.</p>",
@@ -87,9 +98,24 @@ export const textConfig: ComponentConfig<TextBlockProps> = {
     columns: [],
     references: [],
   },
-  render: ({ heading, text, body, attribution, columns, references }) => (
+  render: ({
+    heading,
+    text,
+    body,
+    icon,
+    attribution,
+    columns,
+    references,
+    puck,
+  }) => (
     <section className="rcds-block rcds-text">
       {heading && <h2>{heading}</h2>}
+      {icon &&
+        (puck.metadata as PageMetadata).images.some(
+          (image) => image.src === icon,
+        ) && (
+          <img className="rcds-text__icon" src={icon} alt="" loading="lazy" />
+        )}
       {text !== undefined ? (
         <p style={{ whiteSpace: "pre-line" }}>{text}</p>
       ) : (

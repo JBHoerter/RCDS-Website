@@ -2,7 +2,7 @@
 
 This monorepo is the technical foundation for independent public sites for RCDS Bayern and its university groups. One implementation serves all sites: the Astro app builds a separate static site for the selected group, one React/Puck admin app edits content, and one Rust/Axum API will eventually manage it. The shared React components render in both Puck and Astro.
 
-The admin and public sites use the same local snapshots. The API stores navigation revisions and can supply the published navigation at build time. Page editing and public forms are still in preview. The German copy includes condensed archive entries and generated illustrations. Confirm the domain assignments, legal notices, media rights and continued hosting of the linked PDFs before launch.
+The admin and public sites use the same local snapshots. The API stores navigation revisions and can supply the published navigation at build time. Page editing and public forms are still in preview. The sites use photos and logos from the existing network and include condensed archive entries. Confirm the domain assignments, legal notices, media rights and continued hosting of the linked PDFs before launch.
 
 ## Independent website builds
 

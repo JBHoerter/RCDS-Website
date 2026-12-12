@@ -215,7 +215,7 @@ const privacyText =
   "Ich habe die Datenschutzhinweise gelesen und stimme der Verarbeitung meiner Angaben zu.";
 
 // Only the interactive Puck preview handles input. Values stay in the browser's form controls.
-function FormPreview({
+export function FormPreview({
   config,
   interactive,
   eventTitle,

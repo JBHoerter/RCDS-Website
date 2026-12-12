@@ -1,7 +1,11 @@
-import { page, text, list, profiles } from "./content";
+import { photos, page, text, list, profiles } from "./content";
 
 export const bamberg = [
   page("/unser-vorstand", "Vorstand", [
+    photos(
+      "Unsere Hochschulgruppe · RCDS Bamberg",
+      "/bamberg/unser-vorstand-1.webp",
+    ),
     profiles([
       { personId: "", name: "Lea Pralle", role: "Vorsitzende" },
       {
@@ -25,6 +29,25 @@ export const bamberg = [
   page("/termine", "Veranstaltungen", [
     text(
       '<p>Seminare und gemeinsame Ausflüge gehören zu unserem Programm in Bamberg. Für das nächste Treffen kannst du <a href="/kontakt">direkt bei uns nachfragen</a>.</p>',
+    ),
+    photos(
+      "Veranstaltungen",
+      "/bamberg/termine-1.webp",
+      "/bamberg/termine-2.webp",
+      "/bamberg/termine-3.webp",
+      "/bamberg/termine-4.webp",
+      "/bamberg/termine-5.webp",
+      "/bamberg/termine-6.webp",
+      "/bamberg/termine-7.webp",
+      "/bamberg/termine-8.webp",
+      "/bamberg/termine-9.webp",
+      "/bamberg/termine-10.webp",
+      "/bamberg/termine-11.webp",
+      "/bamberg/termine-12.webp",
+      "/bamberg/termine-13.webp",
+      "/bamberg/termine-14.webp",
+      "/bamberg/termine-15.webp",
+      "/bamberg/termine-16.webp",
     ),
     list("events", "Rückblick"),
   ]),

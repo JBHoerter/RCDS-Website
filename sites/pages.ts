@@ -2,7 +2,8 @@ import type { DemoPageData } from "@rcds/components";
 import type { PageSnapshot } from "@rcds/contracts";
 import { chapters } from "./chapters";
 import { domains, type SiteId } from "./domains";
-import { cards, form, list, page, photo, text } from "./content";
+import { cards, form, page, photos, text } from "./content";
+import { home } from "./home";
 import { augsburg } from "./augsburg";
 import { bamberg } from "./bamberg";
 import { bayern } from "./bayern";
@@ -23,12 +24,13 @@ const directory = page("/hochschulgruppen", "Hochschulgruppen", [
   text(
     "<p>Wähle deinen Studienort. Wenn deine Hochschule fehlt, hilft dir der <a href='/kontakt'>Landesverband</a> weiter.</p>",
   ),
+  photos("Hochschulgruppen in Bayern", "/bayern/hochschulgruppen-1.webp"),
   cards(
     chapterIds.map((id) => [
       "RCDS " + chapters[id].label,
       "https://" + domains[id] + "/",
       chapters[id].university,
-      id,
+      "/standorte/" + id + ".webp",
     ]),
     "Zur Hochschulgruppe",
   ),
@@ -49,49 +51,6 @@ const pagesBySite: Record<SiteId, PageSnapshot<DemoPageData>[]> = {
   tum,
   wuerzburg,
 };
-
-function home(id: SiteId) {
-  const chapter = chapters[id];
-  const intro = text(
-    "<p>" + chapter.intro + "</p>",
-    id === "bayern"
-      ? "Ring Christlich-Demokratischer Studenten"
-      : chapter.university,
-  );
-  if (id === "bayern")
-    return page("/", "RCDS Bayern", [
-      intro,
-      photo(id),
-      cards([
-        [
-          "Hochschulgruppen",
-          "/hochschulgruppen",
-          "Finde deine Gruppe an einem von zwölf Standorten.",
-        ],
-        ["Termine", "/termine", "Alle Tagungen und Reisen des Landesverbands."],
-        [
-          "Mitglied werden",
-          "/werde-mitglied",
-          "Engagiere dich an deiner Hochschule.",
-        ],
-      ]),
-      list("press", "Aktuelle Pressemitteilungen", 3),
-      list("topics", "Unsere Positionen", 3),
-      list("events", "Termine", 3),
-    ]);
-  const destinations = chapter.tabs
-    .filter(([, href]) => href !== "/")
-    .slice(0, 3);
-  return page("/", "RCDS " + chapter.label, [
-    intro,
-    photo(id),
-    cards(destinations.map(([label, href]) => [label, href])),
-    ...(id === "bayreuth" || id === "erlangen"
-      ? [list("reports", "Aktuelles", 3)]
-      : []),
-    ...(id === "hfp" ? [form("contact", { heading: "Schreib uns" })] : []),
-  ]);
-}
 
 export function sitePages(id: SiteId) {
   const {
@@ -121,14 +80,25 @@ export function sitePages(id: SiteId) {
         domains.bayern +
         '/hochschulgruppen/">Alle Hochschulgruppen</a></p>';
   return [
-    home(id),
+    home[id],
     ...pagesBySite[id],
     page("/kontakt", "Kontakt", [
       text(
         contact +
-          (social.length ? "<p>" + social.join(" · ") + "</p>" : "") +
+          (social.length
+            ? "<p>" +
+              social
+                .map(
+                  ({ label, url }) => '<a href="' + url + '">' + label + "</a>",
+                )
+                .join(" · ") +
+              "</p>"
+            : "") +
           chapterLink,
       ),
+      ...(id === "bayern" || id === "erlangen"
+        ? [photos("Kontakt · RCDS " + label, "/" + id + "/kontakt-1.webp")]
+        : []),
       form("contact", { heading: "Nachricht an den RCDS " + label }),
     ]),
     page("/impressum", "Impressum", [

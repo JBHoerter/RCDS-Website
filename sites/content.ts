@@ -1,7 +1,6 @@
 import type { DemoPageData } from "@rcds/components";
 import type { PageSnapshot } from "@rcds/contracts";
 import { contentPage } from "./snapshot";
-import type { SiteId } from "./domains";
 
 type Block = DemoPageData["content"][number];
 type Props<T extends Block["type"]> = Omit<
@@ -29,42 +28,23 @@ export function text(
   body: string,
   heading = "",
   columns?: Props<"TextBlock">["columns"],
+  icon?: string,
 ): Block {
-  return { type: "TextBlock", props: { id: "", heading, body, columns } };
+  return { type: "TextBlock", props: { id: "", heading, body, columns, icon } };
 }
 
-const scenes: Record<SiteId, string> = {
-  bayern: "Studierende auf dem Weg zum Münchner Maximilianeum",
-  augsburg: "Augsburger Rathaus und Perlachturm",
-  bamberg: "Altes Rathaus an der Regnitz",
-  bayreuth: "Markgräfliches Opernhaus in Bayreuth",
-  eichstaett: "Blick über das Altmühltal",
-  erlangen: "Erlanger Schlossgarten",
-  hfp: "Königsplatz in München",
-  lmu: "Universitätsgebäude am Geschwister-Scholl-Platz",
-  tum: "Studierende auf dem Campus in Garching",
-  nuernberg: "Nürnberger Altstadt mit Kaiserburg",
-  passau: "Blick auf die Passauer Altstadt",
-  regensburg: "Steinerne Brücke und Regensburger Dom",
-  wuerzburg: "Festung Marienberg über dem Main",
-};
-
-export function illustration(id: SiteId) {
-  return {
-    src: "/standorte/" + id + ".webp",
-    label: "Illustration · " + scenes[id],
-  };
-}
-
-export function photo(id: SiteId): Block {
-  const { src, label } = illustration(id);
+export function photos(label: string, ...sources: string[]): Block {
   return {
     type: "Images",
     props: {
       id: "",
-      layout: "grid",
-      enlarge: false,
-      images: [{ src, alt: label, caption: "" }],
+      layout: sources.length > 1 ? "strip" : "grid",
+      enlarge: true,
+      images: sources.map((src, index) => ({
+        src,
+        alt: sources.length === 1 ? label : label + " · Bild " + (index + 1),
+        caption: "",
+      })),
     },
   };
 }
@@ -73,20 +53,20 @@ type Destination = [
   title: string,
   href: string,
   description?: string,
-  chapter?: SiteId,
+  image?: string,
 ];
 export function cards(links: Destination[], action = "Zur Seite"): Block {
   return {
     type: "LinkCards",
     props: {
       id: "",
-      cards: links.map(([title, href, description = "", chapter]) => ({
+      cards: links.map(([title, href, description = "", image = ""]) => ({
         title,
         href,
         description,
         action,
-        image: chapter ? illustration(chapter).src : "",
-        alt: chapter ? illustration(chapter).label : "",
+        image,
+        alt: "",
       })),
     },
   };

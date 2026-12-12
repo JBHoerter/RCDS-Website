@@ -1,7 +1,19 @@
-import { page, text, cards, downloads, list, profiles } from "./content";
+import {
+  photos,
+  page,
+  text,
+  cards,
+  downloads,
+  list,
+  profiles,
+} from "./content";
 
 export const regensburg = [
   page("/unser-vorstand", "Vorstand", [
+    photos(
+      "Unsere Hochschulgruppe · RCDS Regensburg",
+      "/regensburg/unser-vorstand-1.webp",
+    ),
     profiles([
       {
         personId: "",
@@ -76,6 +88,10 @@ export const regensburg = [
       text(
         "<p>Das Onlineseminar der Hanns-Seidel-Stiftung widmete sich dem Thema Wohnen und Immobilien.</p>",
       ),
+      photos(
+        "Online-Seminar zu Wohnkosten",
+        "/regensburg/online-seminar-mieten-kaufen-bauen-1.webp",
+      ),
     ],
     {
       date: "2021-04-28",
@@ -89,6 +105,11 @@ export const regensburg = [
   page("/wir", "Wir über uns", [
     text(
       "<p>In Regensburg engagieren wir uns in den Hochschulgremien und organisieren Diskussionsabende, Seminare und Treffen für neue Mitglieder.</p>",
+    ),
+    photos(
+      "RCDS Regensburg",
+      "/regensburg/wir-1.webp",
+      "/regensburg/wir-2.webp",
     ),
     cards([
       ["Geschichte", "/geschichte"],
@@ -107,6 +128,11 @@ export const regensburg = [
   page("/veranstaltung", "Veranstaltungen", [
     text(
       '<p>Im Dezember zeigen wir „Die Feuerzangenbowle“. Im Frühjahr laden wir die anderen bayerischen Hochschulgruppen zur Regensburger Maidult ein. Im Sommer unterstützen wir unsere Kandidaten für Senat und Konvent im Hochschulwahlkampf.</p><p>Während der Vorlesungszeit treffen wir uns an jedem ersten Mittwoch im Monat zum Stammtisch. Unter <a href="/aktuelles">Aktuelles</a> findest du das Veranstaltungsarchiv.</p>',
+    ),
+    photos(
+      "Veranstaltungen in Regensburg und Bayern",
+      "/regensburg/veranstaltung-1.webp",
+      "/regensburg/veranstaltung-2.webp",
     ),
   ]),
   page("/organisation", "Unsere Arbeit an der Uni", [
@@ -133,6 +159,10 @@ export const regensburg = [
     [
       text(
         "<p>Schau bei einem Stammtisch vorbei oder hilf bei der Vorbereitung einer Veranstaltung. Wer ein Thema länger begleiten will, kann sich an der Arbeit in den Hochschulgremien beteiligen.</p>",
+      ),
+      photos(
+        "Mitglieder des RCDS Regensburg",
+        "/regensburg/wie-kannst-du-dich-engagieren-1.webp",
       ),
       cards([
         ["Mitglied werden", "/mitmachen/mitglied-werden"],

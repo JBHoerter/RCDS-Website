@@ -17,6 +17,9 @@ export interface LinkTarget {
 
 export interface NavigationMetadata {
   branding: SiteBranding;
+  hero?: Site["hero"];
+  submenus?: Site["submenus"];
+  utilityLinks?: Site["utilityLinks"];
   /** Pathname of the rendered page; omitted in the editor. */
   currentPath?: string;
   /** Pages of the site and preconfigured external links. */
@@ -83,6 +86,8 @@ export const navigationConfig: Config<{
     render: ({ tabs: Tabs, puck }) => (
       <SiteHeader
         branding={asMetadata(puck.metadata).branding}
+        hero={asMetadata(puck.metadata).hero}
+        utilityLinks={asMetadata(puck.metadata).utilityLinks}
         editing={puck.isEditing}
       >
         <Tabs as="div" className="rcds-main-nav" />
@@ -137,11 +142,15 @@ export const navigationConfig: Config<{
       }),
       defaultProps: { label: "Neuer Eintrag", href: "/" },
       render: ({ label, href, puck }) => {
-        const { currentPath } = asMetadata(puck.metadata);
+        const { currentPath, submenus } = asMetadata(puck.metadata);
         return (
           <NavDropdownLink
             label={label}
             href={href}
+            links={submenus?.[href]?.map((link) => ({
+              ...link,
+              current: isCurrentHref(link.url, currentPath),
+            }))}
             active={isActiveHref(href, currentPath)}
             current={isCurrentHref(href, currentPath)}
           />

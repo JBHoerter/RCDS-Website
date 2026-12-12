@@ -11,6 +11,14 @@
   max-width: 1240px;
 }
 
+.rcds-text:has(.rcds-text__icon) {
+  display: flow-root;
+}
+.rcds-text__icon {
+  float: left;
+  width: min(25%, 120px);
+  margin: 0 24px 12px 0;
+}
 .rcds-text p,
 .rcds-text :is(ul, ol),
 .rcds-list article {

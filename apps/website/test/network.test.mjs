@@ -23,7 +23,13 @@ const home = await read("index.html");
 test("each site owns its root and chapter identity", () => {
   assert.equal(new Set(Object.values(domains)).size, 13);
   assert.ok(home.includes('href="https://' + domain + '/"'));
-  assert.ok(home.includes("/standorte/" + siteId + ".webp"));
+  const logo = siteId === "bayern" ? "rcds-bayern" : siteId;
+  assert.ok(home.includes("/branding/" + logo + ".svg"));
+  assert.match(
+    home,
+    /class="rcds-hero">[\s\S]*?src="\/\w+\/start-1.webp"[\s\S]*?class="rcds-header__bar"/,
+  );
+  assert.doesNotMatch(home, /\/standorte\//);
   for (const page of ["kontakt", "impressum", "datenschutz", "suche"]) {
     assert.ok(files.includes(page + "/index.html"));
   }
@@ -99,6 +105,17 @@ test("every local link, navigation target and asset resolves inside the selected
 });
 
 if (siteId === "bayern") {
+  test("the association menu and board use the published order and portraits", async () => {
+    if (!process.env.RCDS_API_URL)
+      assert.match(home, />Landesvorstand<\/a>[\s\S]*?>Landesausschuss<\/a>/);
+    const board = await read("landesvorstand/index.html");
+    assert.match(board, /\/bayern\/landesvorstand-1.webp/);
+    assert.equal((board.match(/<img[^>]+src="\/bayern\//g) ?? []).length, 10);
+    assert.match(
+      await read("verband/landesausschuss/index.html"),
+      /Mitglieder des Landesausschusses/,
+    );
+  });
   test("directory links directly to every chapter domain", async () => {
     const directory = await read("hochschulgruppen/index.html");
     const cards = [
@@ -134,7 +151,8 @@ if (siteId === "tum") {
   });
 
   test("TUM carries its own routes and board", async () => {
-    assert.match(home, /href="\/vorstand"/);
+    assert.match(home, /src="\/tum\/start-2.webp"/);
+    if (!process.env.RCDS_API_URL) assert.match(home, /href="\/vorstand"/);
     const board = await read("vorstand/index.html");
     assert.match(board, /Konstantin Berghausen/);
     assert.match(board, /<table>/);

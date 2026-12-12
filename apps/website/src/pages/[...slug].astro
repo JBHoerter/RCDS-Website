@@ -45,6 +45,9 @@ export const getStaticPaths = (async () => {
 
 const { page, site, navigation, pageMetadata, searchPages } = Astro.props;
 const home = page.pathname === "/";
+const hasContactForm = page.content.content.some(
+  (block) => block.type === "Form" && block.props.preset === "contact",
+);
 const canonical =
   site.domain &&
   new URL(home ? "/" : page.pathname + "/", "https://" + site.domain);
@@ -64,15 +67,45 @@ const canonical =
       data={navigation}
       metadata={{
         branding: site.branding,
+        hero: home ? site.hero : undefined,
+        utilityLinks: site.utilityLinks,
+        submenus: site.submenus,
         currentPath: page.pathname,
         linkTargets: [],
       }}
     />
-    <main class:list={["rcds-main", { "rcds-home": home && site.domain }]}>
+    <main
+      class:list={[
+        "rcds-main",
+        {
+          "rcds-home": home && site.hero,
+          "rcds-split": home
+            ? site.hero && site.id !== "bamberg"
+            : page.pathname === "/landesvorstand" ||
+              page.pathname === "/verband/landesausschuss",
+          "rcds-board": page.pathname === "/landesvorstand",
+        },
+      ]}
+    >
       <h1>{page.title}</h1>
       <Render config={puckConfig} data={page.content} metadata={pageMetadata} />
       {searchPages && <SiteSearch pages={searchPages} />}
     </main>
-    <SiteFooter contact={site.footer} />
+    {home && site.social && (
+      <nav class="rcds-social" aria-label="Soziale Medien">
+        {site.social.map(({ label, url }) => (
+          <a href={url} aria-label={label} title={label}>
+            {label === "Instagram" ? (
+              <span aria-hidden="true"></span>
+            ) : label === "Facebook" ? (
+              "f"
+            ) : (
+              "𝕏"
+            )}
+          </a>
+        ))}
+      </nav>
+    )}
+    <SiteFooter contact={site.footer} hasContactForm={hasContactForm} />
   </body>
 </html>

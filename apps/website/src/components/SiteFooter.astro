@@ -1,8 +1,10 @@
 ---
 import type { SiteFooter } from "@rcds/contracts";
+import { FormPreview } from "@rcds/components";
 
 interface Props {
   contact: SiteFooter;
+  hasContactForm: boolean;
 }
 
 const { wordmark, addressLines, phone, fax, email } = Astro.props.contact;
@@ -40,6 +42,14 @@ const { wordmark, addressLines, phone, fax, email } = Astro.props.contact;
       </address>
     </section>
 
+    {Astro.props.contact.showContactForm && !Astro.props.hasContactForm && (
+      <div class="rcds-content footer-message">
+        <FormPreview
+          config={{ preset: "contact", heading: "Nachricht" }}
+          interactive={false}
+        />
+      </div>
+    )}
     <nav class="footer-nav" aria-label="Weitere Informationen">
       <ul>
         <li>
@@ -166,6 +176,32 @@ const { wordmark, addressLines, phone, fax, email } = Astro.props.contact;
     outline-offset: 4px;
   }
 
+  .footer-message {
+    --rcds-primary: var(--ink);
+    font-size: 14px;
+    margin-top: 3rem;
+  }
+  .footer-message :global(.rcds-form) {
+    margin: 0;
+  }
+  .footer-message :global(fieldset) {
+    gap: 6px;
+  }
+  .footer-message :global(.rcds-preview-note) {
+    color: var(--ink);
+  }
+  .footer-message + .footer-nav {
+    grid-column: 1 / -1;
+    padding: 0;
+  }
+  .footer-message + .footer-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    width: auto;
+  }
+  .footer-grid:has(.footer-message) {
+    row-gap: 2rem;
+  }
   .footer-nav {
     padding-top: 2.25rem;
     padding-inline-start: clamp(1rem, 2.5vw, 2.5rem);
@@ -204,6 +240,9 @@ const { wordmark, addressLines, phone, fax, email } = Astro.props.contact;
   }
 
   @media (max-width: 54rem) {
+    .footer-message {
+      grid-row: 1;
+    }
     .site-footer {
       --angle: 9deg;
       padding-bottom: 2.5rem;

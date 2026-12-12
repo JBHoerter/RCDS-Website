@@ -1,17 +1,31 @@
-import { list, page, text, cards, downloads, profiles } from "./content";
+import {
+  photos,
+  list,
+  page,
+  text,
+  cards,
+  downloads,
+  profiles,
+} from "./content";
 
 export const tum = [
   page("/vorstand", "Vorstand", [
+    photos(
+      "Gruppenfoto der Hochschulgruppe · RCDS TU München",
+      "/tum/vorstand-1.webp",
+    ),
     profiles([
       {
         personId: "",
         name: "Konstantin Berghausen",
+        image: "/tum/konstantin-berghausen.webp",
         role: "Vorsitzender",
         email: "vorsitzender@rcds-tum.de",
       },
       {
         personId: "",
         name: "Tobias Hoppermann",
+        image: "/tum/tobias-hoppermann.webp",
         role: "Stellvertretender Vorsitzender",
       },
       {
@@ -24,12 +38,23 @@ export const tum = [
         name: "Maximilian Labandowsky",
         role: "Stellvertretender Vorsitzender",
       },
-      { personId: "", name: "Thomas Hartel", role: "Schatzmeister" },
+      {
+        personId: "",
+        name: "Thomas Hartel",
+        image: "/tum/thomas-hartel.webp",
+        role: "Schatzmeister",
+      },
       { personId: "", name: "Lukas Schleicher", role: "Schriftführer" },
+      {
+        personId: "",
+        name: "Prof. Dr. Maximilian E. Schüle",
+        image: "/tum/maximilian-schuele.webp",
+        role: "Ehrenvorsitzender",
+      },
     ]),
     text(
-      "<p>Josef Garz, Kristzian Havasi, Jonas Hörter und Veith Schillinger gehören dem Vorstand als Beisitzer an. Ehrenvorsitzender ist Prof. Dr. Maximilian E. Schüle.</p>",
-      "Beisitzer und Ehrenvorsitz",
+      "<p>Josef Garz, Kristzian Havasi, Jonas Hörter und Veith Schillinger gehören dem Vorstand als Beisitzer an.</p>",
+      "Beisitzer",
     ),
     text("", "Ehemalige Vorsitzende", [
       {
@@ -60,6 +85,7 @@ export const tum = [
     text(
       "<p>Bei den Wahlen an der TU München vertreten wir Studierende aus den verschiedenen Schools. Auf den Themenseiten findest du unsere Vorschläge für den Studienalltag.</p>",
     ),
+    photos("Hochschulwahl", "/tum/hochschulwahl-1.webp"),
     cards([
       ["Essensversorgung", "/hochschulwahl/essensversorgung"],
       ["Campus Garching", "/hochschulwahl/ausbau-campus-garching"],
@@ -85,6 +111,7 @@ export const tum = [
     cards([
       ["Hochschulwahl", "/hochschulwahl"],
       ["Dokumente", "/dokumente"],
+      ["Veranstaltungsarchiv", "/aktuelles"],
     ]),
   ]),
   page("/hochschulwahl/essensversorgung", "Essensversorgung", [
@@ -136,12 +163,42 @@ export const tum = [
   ]),
   page("/hochschulwahl21/senat", "Kandidaten für den Senat 2021", [
     profiles([
-      { personId: "", name: "Simon Hafner", role: "Senat" },
-      { personId: "", name: "Lisa Craiss", role: "Senat" },
-      { personId: "", name: "Alexander Müller", role: "Senat" },
-      { personId: "", name: "Adrián Löwenberg", role: "Senat" },
-      { personId: "", name: "Jessica Wieger", role: "Senat" },
-      { personId: "", name: "Reinhard Wiesmayr", role: "Senat" },
+      {
+        personId: "",
+        name: "Simon Hafner",
+        image: "/tum/wahl-simon-hafner.webp",
+        role: "Senat",
+      },
+      {
+        personId: "",
+        name: "Lisa Craiss",
+        image: "/tum/wahl-lisa-craiss.webp",
+        role: "Senat",
+      },
+      {
+        personId: "",
+        name: "Alexander Müller",
+        image: "/tum/wahl-alexander-mueller.webp",
+        role: "Senat",
+      },
+      {
+        personId: "",
+        name: "Adrián Löwenberg",
+        image: "/tum/wahl-adrian-loewenberg.webp",
+        role: "Senat",
+      },
+      {
+        personId: "",
+        name: "Jessica Wieger",
+        image: "/tum/wahl-jessica-wieger.webp",
+        role: "Senat",
+      },
+      {
+        personId: "",
+        name: "Reinhard Wiesmayr",
+        image: "/tum/wahl-reinhard-wiesmayr.webp",
+        role: "Senat",
+      },
     ]),
   ]),
   page("/hochschulwahl21/management", "School of Management 2021", [

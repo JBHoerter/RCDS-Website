@@ -1,4 +1,4 @@
-import { page, text, downloads, profiles } from "./content";
+import { photos, page, text, downloads, profiles } from "./content";
 
 export const nuernberg = [
   page("/unser-vorstand", "Vorstand", [
@@ -23,6 +23,7 @@ export const nuernberg = [
     text(
       "<p>Als unabhängige, überkonfessionelle Hochschulgruppe der FAU vertreten wir am Standort Nürnberg die Interessen der Studierenden. Für Erstsemester bieten wir einen Infoabend und gemeinsame Touren an.</p>",
     ),
+    photos("Unsere Hochschulgruppe", "/nuernberg/wir-ueber-uns-1.webp"),
     text(
       '<p>Zum Mitmachen kannst du uns auf <a href="/kontakt">Instagram oder per E-Mail</a> erreichen. Dort erhältst du auch den Mitgliedsantrag.</p>',
     ),

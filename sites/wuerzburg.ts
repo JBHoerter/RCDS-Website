@@ -1,23 +1,81 @@
-import { page, text, cards, downloads, list, profiles } from "./content";
+import {
+  photos,
+  page,
+  text,
+  cards,
+  downloads,
+  list,
+  profiles,
+} from "./content";
 
 export const wuerzburg = [
   page("/unser-vorstand", "Vorstand", [
+    photos(
+      "Unsere Hochschulgruppe · RCDS Würzburg",
+      "/wuerzburg/unser-vorstand-1.webp",
+    ),
     profiles([
       {
         personId: "",
         name: "Fabian Kotschenreuther",
+        image: "/wuerzburg/fabian-kotschenreuther.webp",
         role: "Vorsitzender",
         email: "info@rcds-wuerzburg.de",
       },
-      { personId: "", name: "Senta Ziegler", role: "stv. Vorsitzende" },
-      { personId: "", name: "Emilia Rosatti", role: "stv. Vorsitzende" },
-      { personId: "", name: "Anna Junghänel", role: "stv. Vorsitzende" },
-      { personId: "", name: "Jonas Weinhold", role: "Geschäftsführer" },
-      { personId: "", name: "Sinan Schuler", role: "Schatzmeister" },
-      { personId: "", name: "Laura Rumpel", role: "Schriftführerin" },
-      { personId: "", name: "Timo Menschner", role: "Beisitzer" },
-      { personId: "", name: "David Mettenborg", role: "Beisitzer" },
-      { personId: "", name: "Lars Willen", role: "Beisitzer" },
+      {
+        personId: "",
+        name: "Senta Ziegler",
+        image: "/wuerzburg/senta-ziegler.webp",
+        role: "stv. Vorsitzende",
+      },
+      {
+        personId: "",
+        name: "Emilia Rosatti",
+        image: "/wuerzburg/emilia-rosatti.webp",
+        role: "stv. Vorsitzende",
+      },
+      {
+        personId: "",
+        name: "Anna Junghänel",
+        image: "/wuerzburg/anna-junghaenel.webp",
+        role: "stv. Vorsitzende",
+      },
+      {
+        personId: "",
+        name: "Jonas Weinhold",
+        image: "/wuerzburg/jonas-weinhold.webp",
+        role: "Geschäftsführer",
+      },
+      {
+        personId: "",
+        name: "Sinan Schuler",
+        image: "/wuerzburg/sinan-schuler.webp",
+        role: "Schatzmeister",
+      },
+      {
+        personId: "",
+        name: "Laura Rumpel",
+        image: "/wuerzburg/laura-rumpel.webp",
+        role: "Schriftführerin",
+      },
+      {
+        personId: "",
+        name: "Timo Menschner",
+        image: "/wuerzburg/timo-menschner.webp",
+        role: "Beisitzer",
+      },
+      {
+        personId: "",
+        name: "David Mettenborg",
+        image: "/wuerzburg/david-mettenborg.webp",
+        role: "Beisitzer",
+      },
+      {
+        personId: "",
+        name: "Lars Willen",
+        image: "/wuerzburg/lars-willen.webp",
+        role: "Beisitzer",
+      },
     ]),
   ]),
   page("/wir-ueber-uns", "Über uns", [

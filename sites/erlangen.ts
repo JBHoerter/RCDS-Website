@@ -1,52 +1,64 @@
-import { page, text, downloads, list, profiles } from "./content";
+import { photos, page, text, downloads, list, profiles } from "./content";
 
 export const erlangen = [
   page("/vorstand", "Vorstand", [
+    photos(
+      "Gruppenfoto der Hochschulgruppe · RCDS Erlangen",
+      "/erlangen/vorstand-1.webp",
+    ),
     profiles([
       {
         personId: "",
         name: "Lukas Jall",
+        image: "/erlangen/lukas-jall.webp",
         role: "Vorsitzender",
         email: "vorsitzende@rcds-erlangen.de",
       },
       {
         personId: "",
         name: "Maya Djanatliev",
+        image: "/erlangen/maya-djanatliev.webp",
         role: "Stellvertretende Vorsitzende",
         email: "stellv@rcds-erlangen.de",
       },
       {
         personId: "",
         name: "Maximilian Dirauf",
+        image: "/erlangen/maximilian-dirauf.webp",
         role: "Stellvertretender Vorsitzender",
         email: "stellv@rcds-erlangen.de",
       },
       {
         personId: "",
         name: "Jakob Stuber",
+        image: "/erlangen/jakob-stuber.webp",
         role: "Schatzmeister",
         email: "schatzmeister@rcds-erlangen.de",
       },
       {
         personId: "",
         name: "Oliver Lohnert",
+        image: "/erlangen/oliver-lohnert.webp",
         role: "Geschäftsführer",
         email: "gf@rcds-erlangen.de",
       },
       {
         personId: "",
         name: "Jonas Forster",
+        image: "/erlangen/jonas-forster.webp",
         role: "Schriftführer",
         email: "sf@rcds-erlangen.de",
       },
       {
         personId: "",
         name: "Jessica Leisner",
+        image: "/erlangen/jessica-leisner.webp",
         role: "Referentin für Organisation",
       },
       {
         personId: "",
         name: "Sarah Bezold",
+        image: "/erlangen/sarah-bezold.webp",
         role: "Referentin für Social Media",
       },
     ]),
@@ -55,6 +67,7 @@ export const erlangen = [
     text(
       "<p>1946 wurde die Erlanger Hochschulgruppe erstmals erwähnt. Ein Jahr später schloss sie sich mit den Gruppen in Eichstätt, München und Würzburg zusammen. Damit entstand die Grundlage für den Landesverband.</p>",
     ),
+    photos("25 Jahre RCDS Erlangen", "/erlangen/geschichte-1.webp"),
     text(
       '<p>Mehr über diese Zeit erfährst du in der <a href="https://rcds-bayern.de/geschichte-des-rcds/">Geschichte des RCDS Bayern</a>.</p>',
     ),
@@ -63,6 +76,7 @@ export const erlangen = [
     text(
       "<p>Unsere Vertreter arbeiten im Konvent, in den Fachschaftsvertretungen und in den Fakultätsräten. Dort setzen wir uns für die direkte Wahl der studentischen Senatoren ein.</p>",
     ),
+    photos("Hochschulpolitik", "/erlangen/themen-1.webp"),
     text(
       "<p>Wir möchten, dass die Bibliotheken und Hörsäle flächendeckendes WLAN erhalten. Präsenzveranstaltungen sollen durch digitale Angebote ergänzt werden. Verwaltungswege müssen auch online funktionieren.</p>",
       "Lehre und Verwaltung",
@@ -79,6 +93,12 @@ export const erlangen = [
   page("/aktuelles", "Aktuelles und Termine", [
     text(
       "<p>Während der Vorlesungszeit treffen wir uns dienstags um 20 Uhr im Adenauer-Haus in der Neuen Straße 34. Zum Semesteranfang gehört auch unsere Pre Party.</p>",
+    ),
+    photos(
+      "Veranstaltungen der Hochschulgruppe",
+      "/erlangen/aktuelles-1.webp",
+      "/erlangen/aktuelles-2.webp",
+      "/erlangen/aktuelles-3.webp",
     ),
     list("reports", "Nachrichten"),
     list("events", "Rückblick"),
@@ -116,6 +136,7 @@ export const erlangen = [
       text(
         "<p>Zur Erlanger Bergkirchweih lud die Gruppe am Nachmittag zu einem gemeinsamen Besuch ein.</p>",
       ),
+      photos("RCDS am Berg 2019", "/erlangen/rcds-am-berg-2019-1.webp"),
     ],
     {
       date: "2019-06-15",
