@@ -232,7 +232,7 @@ body {
   grid-column: 1 / -1;
   width: 100%;
 }
-.rcds-editorial-intro {
+:is(.rcds-editorial-intro, .rcds-contact) {
   grid-template-rows: max-content auto;
 }
 .rcds-editorial-intro h1 {
@@ -242,7 +242,12 @@ body {
   text-align: justify;
   margin-bottom: 1em;
 }
-.rcds-editorial-intro .rcds-text:first-child + .rcds-images {
+.rcds-contact .rcds-text:first-child:has(+ .rcds-images) p {
+  margin-bottom: 1em;
+}
+:is(.rcds-editorial-intro, .rcds-contact)
+  .rcds-text:first-child
+  + .rcds-images {
   order: 0;
 }
 .rcds-press .rcds-text:first-child + .rcds-images {

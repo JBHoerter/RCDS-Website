@@ -1,5 +1,7 @@
 import type { ComponentConfig, Fields } from "@puckeditor/core";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
+import { EntryDetails, type PageDetails } from "./collections";
+import { illustrationField } from "./media";
 import type { PageMetadata } from "./puck-config";
 
 const presets = [
@@ -21,10 +23,15 @@ export type FormProps = {
   heading?: string;
   introduction?: string;
   event?: string;
+  showEventDetails?: boolean;
+  banner?: { src: string; alt: string };
   questions?: Question[];
   nameRequired?: boolean;
   mandate?: string;
+  showPreviewNote?: boolean;
+  noticeHeading?: string;
   notice?: string;
+  submitLabel?: string;
   confirmation?: string;
 };
 
@@ -63,6 +70,16 @@ function formFields(
           .map((item) => ({ label: item.title, value: item.pathname })),
       ],
     },
+    showEventDetails: {
+      type: "radio",
+      label: "Terminübersicht anzeigen",
+      options: yesNo,
+      visible: preset === "event",
+    },
+    banner: {
+      ...illustrationField("Veranstaltungsbanner", metadata),
+      visible: preset === "event",
+    },
     questions: {
       type: "array",
       label: "Zusatzfragen",
@@ -93,7 +110,14 @@ function formFields(
         required: { type: "radio", label: "Pflichtfeld", options: yesNo },
       },
     },
+    showPreviewNote: {
+      type: "radio",
+      label: "Vorschauhinweis anzeigen",
+      options: yesNo,
+    },
+    noticeHeading: { type: "text", label: "Überschrift zum Datenschutz" },
     notice: { type: "textarea", label: "Einwilligung zum Datenschutz" },
+    submitLabel: { type: "text", label: "Beschriftung der Schaltfläche" },
     confirmation: { type: "textarea", label: "Bestätigung nach dem Absenden" },
   };
 }
@@ -172,9 +196,10 @@ function Control({
   type = "text",
   required = true,
   options,
-}: InputSpec) {
+  caption,
+}: InputSpec & { caption?: ReactNode }) {
   const attrs = { name, required };
-  const caption = (
+  const labelContent = caption ?? (
     <span>
       {label}
       {required && " *"}
@@ -184,12 +209,12 @@ function Control({
     return (
       <label className="rcds-check">
         <input type="checkbox" {...attrs} />
-        {caption}
+        {labelContent}
       </label>
     );
   return (
     <label>
-      {caption}
+      {labelContent}
       {type === "textarea" ? (
         <textarea {...attrs} rows={4} />
       ) : type === "select" ? (
@@ -219,25 +244,52 @@ export function FormPreview({
   config,
   interactive,
   eventTitle,
+  eventDetails,
 }: {
   config: FormProps;
   interactive: boolean;
   eventTitle?: string;
+  eventDetails?: PageDetails;
 }) {
   const [confirmed, setConfirmed] = useState(false);
   const isEvent = config.preset === "event";
   const preset = presets.find((item) => item.value === config.preset);
   const heading =
     config.heading || (eventTitle ? `Anmeldung: ${eventTitle}` : preset?.label);
+  const notice = config.notice || privacyText;
   return (
-    <section className="rcds-block rcds-form">
+    <section
+      className={`rcds-block rcds-form${eventDetails || config.banner ? " rcds-form--event" : ""}`}
+    >
+      {config.banner && (
+        <img src={config.banner.src} alt={config.banner.alt} loading="lazy" />
+      )}
       <h2>{heading}</h2>
-      {eventTitle && !heading?.includes(eventTitle) && <p>{eventTitle}</p>}
-      {config.introduction && <p>{config.introduction}</p>}
-      <p className="rcds-preview-note">
-        Vorschau mit Beispieldaten. Angaben werden weder gespeichert noch
-        versendet.
-      </p>
+      {eventDetails && <EntryDetails entry={eventDetails} overview />}
+      {eventTitle && !heading?.includes(eventTitle) && (
+        <p>
+          {eventDetails && <strong>Veranstaltung: </strong>}
+          {eventTitle}
+        </p>
+      )}
+      {eventDetails && config.introduction ? (
+        <>
+          <p>
+            <strong>Hinweise zur Anmeldung:</strong>
+          </p>
+          <ul>
+            <li>{config.introduction}</li>
+          </ul>
+        </>
+      ) : (
+        config.introduction && <p>{config.introduction}</p>
+      )}
+      {config.showPreviewNote !== false && (
+        <p className="rcds-preview-note">
+          Vorschau mit Beispieldaten. Angaben werden weder gespeichert noch
+          versendet.
+        </p>
+      )}
       {isEvent && !eventTitle && <p>Bitte einen Termin auswählen.</p>}
       {confirmed ? (
         <div role="status">
@@ -263,11 +315,22 @@ export function FormPreview({
             ))}
             <Control
               name="privacy"
-              label={config.notice || privacyText}
+              label={notice}
+              caption={
+                config.noticeHeading ? (
+                  <span>
+                    <strong>Pflichtfeld {config.noticeHeading}*</strong>
+                    {"\n"}
+                    {notice}
+                  </span>
+                ) : undefined
+              }
               type="checkbox"
             />
             <button type="submit">
-              {interactive ? "Bestätigung testen" : "Absenden"}
+              {interactive
+                ? "Bestätigung testen"
+                : config.submitLabel || "Absenden"}
             </button>
           </fieldset>
         </form>
@@ -288,6 +351,7 @@ export const formConfig: ComponentConfig<FormProps> = {
     nameRequired: true,
     mandate: "",
     event: "",
+    showEventDetails: false,
     questions: [
       {
         label: "Status",
@@ -296,21 +360,30 @@ export const formConfig: ComponentConfig<FormProps> = {
         options: "Mitglied\nInteressent/in",
       },
     ],
+    showPreviewNote: true,
     notice: privacyText,
     confirmation: confirmationText,
   },
-  render: ({ puck, id, ...config }) => {
+  render: ({ puck, id, banner, ...config }) => {
     const site = puck.metadata as PageMetadata;
-    const event = site.entries.find(
-      (entry) =>
-        entry.collection === "events" && entry.pathname === config.event,
-    );
+    const event =
+      config.preset === "event"
+        ? site.entries.find(
+            (entry) =>
+              entry.collection === "events" && entry.pathname === config.event,
+          )
+        : undefined;
+    const showBanner =
+      config.preset === "event" &&
+      banner &&
+      site.images.some((image) => image.src === banner.src);
     return (
       <FormPreview
         key={id}
-        config={config}
+        config={{ ...config, banner: showBanner ? banner : undefined }}
         interactive={site.context === "admin" && !puck.isEditing}
-        eventTitle={config.preset === "event" ? event?.title : undefined}
+        eventTitle={event?.title}
+        eventDetails={config.showEventDetails ? event : undefined}
       />
     );
   },

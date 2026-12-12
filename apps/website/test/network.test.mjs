@@ -175,6 +175,40 @@ test("every local link, navigation target and asset resolves inside the selected
 });
 
 if (siteId === "bayern") {
+  test("the membership page shows the complete application copy without enabling submission", async () => {
+    const html = await read("werde-mitglied/index.html");
+    const main =
+      html.match(/<main\b[\s\S]*?<\/main>/)?.[0].replaceAll("<!-- -->", "") ??
+      "";
+    assert.match(main, /<h1>Werde Mitglied!<\/h1>/);
+    assert.match(
+      main,
+      /<p>Dein Online-Aufnahmeantrag wird automatisch[^<]*Originalunterschrift eingereicht werden muss\.<\/p>/,
+    );
+    assert.doesNotMatch(main, /Welche Gruppe ist|Vorschau mit Beispieldaten/);
+    assert.match(main, /<fieldset disabled/);
+    const consent =
+      main.match(
+        /<label\b[^>]*><input[^>]*name="privacy"[^>]*>[\s\S]*?<\/label>/,
+      )?.[0] ?? "";
+    assert.match(
+      consent,
+      /<input\b(?=[^>]*type="checkbox")(?=[^>]*required="")[^>]*>/,
+    );
+    assert.match(
+      consent,
+      /<strong>Pflichtfeld Datenschutzerklärung\*<\/strong>/,
+    );
+    assert.match(
+      consent,
+      /Ich bin mit der Erhebung,[^<]*dem Postweg gleich\.\n\nBei den oben genannten Pflichtangaben[^<]*Tätigkeiten verarbeitet\./,
+    );
+    assert.match(
+      main,
+      /<button type="submit">Mitgliedsantrag absenden<\/button>/,
+    );
+  });
+
   test("the association menu and board use the published order and portraits", async () => {
     if (!process.env.RCDS_API_URL)
       assert.match(home, />Landesvorstand<\/a>[\s\S]*?>Landesausschuss<\/a>/);
@@ -258,6 +292,34 @@ if (siteId === "bayern") {
       /rcds-list--cards"><h2>Pressemitteilungen<\/h2><div class="rcds-list__grid"><article>/,
     );
   });
+  test("the Bayern contact page pairs its introduction and photo above the form preview", async () => {
+    const contact = await read("kontakt/index.html");
+    const main = contact.match(/<main\b[^>]*>[\s\S]*?<\/main>/)?.[0];
+    assert.ok(main);
+    assert.match(main, /<main class="rcds-main rcds-split rcds-contact"/);
+    const [intro, form] = main.split('<section class="rcds-block rcds-form">');
+    assert.match(
+      intro,
+      /<h1>Wir hören Euch zu!<\/h1>[\s\S]*<p>Der RCDS in Bayern e\.V\.[\s\S]*href="\/hochschulgruppen"[^>]*>Hochschulgruppen<\/a>[\s\S]*href="https:\/\/www\.rcds\.de\/"[^>]*>Bundesverband<\/a>/,
+    );
+    for (const link of [
+      "mailto:info@rcds-bayern.de",
+      "https://www.facebook.com/rcdsbayern/",
+      "https://www.instagram.com/rcdsbayern/",
+    ]) {
+      assert.ok(intro.includes(`href="${link}"`), link);
+    }
+    assert.match(
+      intro,
+      /<p>Wir freuen uns auf den Austausch mit Euch!<\/p>[\s\S]*<img[^>]+src="\/bayern\/kontakt-1\.webp"/,
+    );
+    assert.ok(existsSync(new URL("bayern/kontakt-1.webp", root)));
+    assert.ok(form);
+    assert.match(
+      form,
+      /<h2>Kontaktformular<\/h2>[\s\S]*<form aria-label="Kontaktformular"[^>]*>[\s\S]*<fieldset disabled/,
+    );
+  });
   test("directory links directly to every chapter domain", async () => {
     const directory = await read("hochschulgruppen/index.html");
     const cards = [
@@ -269,12 +331,36 @@ if (siteId === "bayern") {
         .filter((d) => d !== domain)
         .map((d) => "https://" + d + "/"),
     );
-    const events = await read("termine/index.html");
-    assert.equal((events.match(/<fieldset disabled/g) ?? []).length, 2);
-    assert.match(events, /Staatsangehörigkeit/);
-    assert.match(events, /FFK-Mitglied/);
     const press = await read("presse/index.html");
     assert.equal((press.match(/<article>/g) ?? []).length, 65);
+  });
+  test("Termine pairs the collage with the intro and the banner with the USA registration", async () => {
+    const events = await read("termine/index.html");
+    const [intro, trip, meeting] = events.split(
+      '<section class="rcds-block rcds-form rcds-form--event">',
+    );
+    assert.match(intro, /<h1>Anmeldung für Termine<\/h1>/);
+    assert.match(intro, /href="\/hochschulgruppen"[^>]*>Hochschulgruppen<\/a>/);
+    assert.match(
+      intro,
+      /class="rcds-text__illustration"[\s\S]*?src="\/bayern\/termine-1\.webp"/,
+    );
+    assert.doesNotMatch(intro, /termine-2\.webp|rcds-images--strip/);
+    assert.match(
+      trip,
+      /src="\/bayern\/termine-2\.webp"[^>]*><h2>Voranmeldung Delegationsreise USA<\/h2>/,
+    );
+    assert.match(trip, /Delegationsreise in die USA<\/p>/);
+    assert.match(meeting, /Mitgliederversammlung des Fördervereins<\/p>/);
+    assert.match(
+      trip,
+      /2027-04-04[\s\S]*?2027-04-11[\s\S]*?Hinweise zur Anmeldung[\s\S]*?<fieldset disabled[\s\S]*?Staatsangehörigkeit/,
+    );
+    assert.match(
+      meeting,
+      /2026-11-07[\s\S]*?18:00[\s\S]*?<fieldset disabled[\s\S]*?FFK-Mitglied/,
+    );
+    assert.equal((events.match(/<fieldset disabled/g) ?? []).length, 2);
   });
   test("Themen renders the illustrated intro, download and linked topic cards in order", async () => {
     const topics = await read("themen/index.html");

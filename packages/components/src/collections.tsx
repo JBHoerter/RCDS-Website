@@ -61,7 +61,13 @@ function displayDate(value?: string) {
   return Number.isNaN(date.getTime()) ? "" : dateFormat.format(date);
 }
 
-function EntryDetails({ entry }: { entry: PageDetails }) {
+export function EntryDetails({
+  entry,
+  overview = false,
+}: {
+  entry: PageDetails;
+  overview?: boolean;
+}) {
   const event = entry.collection === "events";
   const start = displayDate(entry.date);
   const end =
@@ -69,18 +75,42 @@ function EntryDetails({ entry }: { entry: PageDetails }) {
   const detail = event ? entry.location : entry.byline;
   const hasStart = start || (event && entry.time);
   const hasEnd = end || (event && entry.endTime);
+  const period = (hasStart || hasEnd) && (
+    <>
+      {start && <time dateTime={entry.date}>{start}</time>}
+      {event && entry.time && <span> {entry.time} Uhr</span>}
+      {hasEnd && (hasStart ? " – " : "Bis ")}
+      {end && <time dateTime={entry.endDate}>{end}</time>}
+      {event && entry.endTime && <span> {entry.endTime} Uhr</span>}
+    </>
+  );
+  if (overview && event) {
+    if (!period && !detail && !entry.summary) return null;
+    return (
+      <>
+        <h3>Übersicht</h3>
+        {period && (
+          <p>
+            <strong>Zeitraum:</strong> {period}
+          </p>
+        )}
+        {detail && (
+          <p>
+            <strong>Ort:</strong> {detail}
+          </p>
+        )}
+        {entry.summary && <p>{entry.summary}</p>}
+      </>
+    );
+  }
   return (
     <>
-      {(hasStart || hasEnd || detail) && (
+      {(period || detail) && (
         <div className="rcds-entry-details">
-          {start && <time dateTime={entry.date}>{start}</time>}
-          {event && entry.time && <span> {entry.time} Uhr</span>}
-          {hasEnd && (hasStart ? " – " : "Bis ")}
-          {end && <time dateTime={entry.endDate}>{end}</time>}
-          {event && entry.endTime && <span> {entry.endTime} Uhr</span>}
+          {period}
           {detail && (
             <span>
-              {(hasStart || hasEnd) && " · "}
+              {period && " · "}
               {detail}
             </span>
           )}
