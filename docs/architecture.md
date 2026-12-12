@@ -3,9 +3,9 @@
 ## Application boundaries
 
 - **Website:** Astro generates a static artifact for one site at a time. It reads only published editorial data at build time in the intended architecture. Static delivery is independent of the API and admin editor.
-- **Admin:** One standalone Vite/React app hosts Puck. The development demo switches between two fixture homepages and surfaces the result of Puck edits as JSON. There is no persistence or authorization yet.
-- **API:** The separately runnable Axum service currently exposes only `GET /health`. The intended backend stores site data in SQLite and owns authentication, permissions, storage, and publishing. There is no database initialization in the health-only scaffold.
-- **Shared packages:** `@rcds/components` owns the demo React component, prop types, default values, and Puck fields. `@rcds/contracts` defines the versioned snapshot envelope without importing Puck. The payload is opaque to the envelope; the consuming frontends type it using Puck. These are compile-time contracts, not runtime validation of untrusted input.
+- **Admin:** One standalone Vite/React app hosts Puck. It has two areas per site: **Navigation**, which saves every change as a revision through the API, and **Startseite**, which edits a fixture homepage and only surfaces the result as JSON. There is no authorization yet.
+- **API:** The separately runnable Axum service exposes `GET /health` and an append-only revision store per site and document in SQLite, using `sqlx` with embedded migrations. The intended backend also owns authentication, permissions, media storage, and build orchestration.
+- **Shared packages:** `@rcds/components` owns the React components (the demo `TextBlock` and the site header), prop types, default values, and Puck configurations. `@rcds/contracts` defines the versioned snapshot envelope without importing Puck. The payload is opaque to the envelope; the consuming frontends type it using Puck. These are compile-time contracts, not runtime validation of untrusted input.
 
 ## Multi-site model
 
@@ -15,7 +15,9 @@ In production, sites are owned and served independently by domain, but share the
 
 ## Components and rendering
 
-Application-owned structures such as navigation, page layouts, headers, and footers are separate from Puck's editable content blocks. The placeholder Astro document only supplies metadata and a main content region.
+Application-owned structures such as navigation, page layouts, headers, and footers are separate from Puck's editable content blocks.
+
+The header is rendered by a separate Puck configuration, `navigationConfig`. Its root renders the fixed `SiteHeader` (logo, bar and search placeholder) and one slot, `tabs`, that only accepts `NavTab` components. Because the root is not a component, Puck cannot select, move or delete the header; the only drop zone is the tab slot, so tabs cannot leave the bar. In the editor the non-tab parts of the header are inert. Tab targets are a select field whose options come from Puck metadata: the site's pages plus the site's `externalLinks`; editors cannot enter free URLs. The header's colours and logo geometry come from the site's `branding` as CSS custom properties. Astro renders the same configuration with the current pathname, which marks the active tab with `aria-current="page"`; hover and the active marker are CSS only. The search box is a visual placeholder.
 
 Puck edits the shared React `TextBlock`; Astro uses the same configuration and Puck's `Render` component at build time without any hydration directive. The built example contains HTML and no client scripts. One React render tree is not implicitly a collection of Astro islands.
 
@@ -23,13 +25,13 @@ Before introducing dynamic content blocks, choose and prove a rendering boundary
 
 ## Content and publishing
 
-Today the editor starts with fixture Puck data and its publish callback exposes the edited JSON locally. The public build reads the fixture directly. Calling the API or running the editor is not required to build or serve the public files.
+Navigation is one document per site (`/sites/{site}/documents/navigation`). The editor saves each state about a second after the last change as a new immutable revision; identical consecutive states are not duplicated, and database triggers reject updates and deletes of revisions. Rolling back creates a new revision copied from an older one, so the history stays complete. A publication points at one revision, and the latest publication is live. When `RCDS_API_URL` is set, the website build fetches the published navigation; otherwise it uses the fixture. Page content still comes from fixtures and the page editor's publish callback only exposes the edited JSON locally. Calling the API or running the editor is not required to build or serve the public files.
 
 The intended production flow is: edit in Puck → submit structured, versioned JSON to the API → validate and store authorized drafts → publish a consistent site snapshot → rebuild that site from the snapshot → deploy it independently to Cloudflare's static hosting. Public media should be served separately from the API where practical. Sensitive membership and registration data must never enter public snapshots or artifacts.
 
 ## Open decisions
 
-- Authentication, permission schema, SQLite tooling, migrations, revisions, and snapshot versioning/validation.
+- Authentication, permission schema, and snapshot versioning/validation, including server-side validation of revision payloads.
 - Production snapshot transport, media storage, build orchestration, Cloudflare deployment, rollback, and domain mapping.
 - Exact strategy for dynamic or nested Puck content and editor localization.
-- Design tokens, structural layouts, navigation, component catalog, and how branding varies by site.
+- Design tokens, structural layouts, footer, mobile navigation, functional search, and component catalog.

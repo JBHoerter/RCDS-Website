@@ -1,0 +1,20 @@
+body {
+  margin: 0;
+  color: #222;
+  font-family: "Open Sans", sans-serif;
+  background: #fff;
+}
+
+.rcds-main {
+  width: min(1240px, 100% - 48px);
+  margin-inline: auto;
+  padding: 48px 0;
+}
+
+.rcds-main h1 {
+  margin: 0 0 12px;
+  color: var(--rcds-primary, #3060aa);
+  font-family: "Roboto", sans-serif;
+  font-size: 32px;
+  font-weight: 400;
+}
