@@ -1,0 +1,1119 @@
+import { page, text, cards, downloads, list, profiles, form } from "./content";
+
+export const bayern = [
+  page("/landesvorstand", "Landesvorstand", [
+    profiles([
+      {
+        personId: "",
+        name: "Andreas Weber",
+        role: "Landesvorsitzender",
+        chapter: "Nürnberg",
+        email: "vorsitzender@rcds-bayern.de",
+      },
+      {
+        personId: "",
+        name: "Luca Kreger",
+        role: "Stellvertretender Landesvorsitzender",
+        chapter: "München LMU",
+        email: "kreger@rcds-bayern.de",
+      },
+      {
+        personId: "",
+        name: "Finn Wirner",
+        role: "Stellvertretender Landesvorsitzender",
+        chapter: "Nürnberg",
+        email: "wirner@rcds-bayern.de",
+      },
+      {
+        personId: "",
+        name: "Maximilian Becker",
+        role: "Stellvertretender Landesvorsitzender",
+        chapter: "Passau",
+        email: "becker@rcds-bayern.de",
+      },
+      {
+        personId: "",
+        name: "Adrian Bär",
+        role: "Landesschatzmeister",
+        chapter: "Bayreuth",
+        email: "schatzmeister@rcds-bayern.de",
+      },
+      {
+        personId: "",
+        name: "Maja Bergemann",
+        role: "Landesschriftführerin, Referentin für Mitglieder- und Frauenförderung",
+        chapter: "LMU München",
+        email: "bergemann@rcds-bayern.de",
+      },
+      {
+        personId: "",
+        name: "Lea Borawski",
+        role: "Leiterin des Politischen Beirats, Pressesprecherin",
+        chapter: "Regensburg",
+        email: "borawski@rcds-bayern.de",
+      },
+      {
+        personId: "",
+        name: "Benedikt Mahler",
+        role: "Landesgeschäftsführer",
+        chapter: "Augsburg",
+        email: "lgf@rcds-bayern.de",
+      },
+      {
+        personId: "",
+        name: "Antonia Deutinger",
+        role: "Referentin für Social Media",
+        chapter: "Passau",
+        email: "deutinger@rcds-bayern.de",
+      },
+    ]),
+  ]),
+  page("/politischer-beirat", "Politischer Beirat", [
+    profiles([
+      {
+        personId: "",
+        name: "Lea Borawski",
+        role: "Leiterin des Politischen Beirats",
+        chapter: "Regensburg",
+        email: "borawski@rcds-bayern.de",
+      },
+      {
+        personId: "",
+        name: "Peter Braun",
+        role: "Politischer Beirat",
+        chapter: "Bayreuth",
+      },
+      {
+        personId: "",
+        name: "Christoph Horn",
+        role: "Politischer Beirat",
+        chapter: "Eichstätt",
+      },
+      {
+        personId: "",
+        name: "Lukas Jall",
+        role: "Politischer Beirat",
+        chapter: "Erlangen",
+      },
+      {
+        personId: "",
+        name: "Lily Schäuble",
+        role: "Politischer Beirat",
+        chapter: "München LMU",
+      },
+      {
+        personId: "",
+        name: "Sophie Zandt",
+        role: "Politischer Beirat",
+        chapter: "Regensburg",
+      },
+      {
+        personId: "",
+        name: "Jonas Weinhold",
+        role: "Politischer Beirat",
+        chapter: "Würzburg",
+      },
+      {
+        personId: "",
+        name: "Clemens Schlie",
+        role: "Politischer Beirat",
+        chapter: "Passau",
+      },
+    ]),
+  ]),
+  page("/verband/landesausschuss", "Landesausschuss", [
+    text(
+      "<p>Zwischen den jährlichen Landesdelegiertenversammlungen kommen die Vorsitzenden der Hochschulgruppen mit dem Landesvorstand im Landesausschuss zusammen. Dort berichtet der Vorstand über Beschlüsse, Aktionen und anstehende Veranstaltungen.</p>",
+    ),
+    text(
+      "<p>Der Ausschuss tagt mindestens viermal pro Amtszeit. In der Regel können alle anwesenden Mitglieder Anträge stellen und abstimmen. Für den Finanz-Landesausschuss gelten gesonderte Regeln.</p><ul><li>Die Gruppen stimmen gemeinsame Vorhaben ab.</li><li>Scheidet jemand vorzeitig aus dem Landesvorstand aus, wählt der Ausschuss die Nachfolge. Davon ausgenommen ist der Landesvorsitz.</li><li>Der Finanz-Landesausschuss beschließt den Haushalt.</li></ul>",
+      "Aufgaben",
+    ),
+    cards([
+      ["Landesvorstand", "/landesvorstand"],
+      ["Hochschulgruppen", "/hochschulgruppen"],
+    ]),
+  ]),
+  page("/geschichte-des-rcds", "Geschichte des RCDS in Bayern", [
+    text(
+      "<p>1946 bildeten sich in München, Erlangen, Würzburg und Eichstätt christlich-demokratische Studentengruppen. Die amerikanische Besatzungsmacht setzte der politischen Arbeit an den Universitäten damals enge Grenzen.</p>",
+      "Die ersten Hochschulgruppen",
+    ),
+    text(
+      '<p>Die Gruppen in München, Erlangen und Würzburg arbeiteten zunächst lose zusammen. Eine Festschrift von 1959 datiert den ersten Zusammenschluss auf 1949. Im Wintersemester 1950/51 gaben sich die bayerischen Gruppen eine feste gemeinsame Struktur. Heute koordinieren sich die eigenständigen Gruppen im <a href="/verband/landesausschuss">Landesausschuss</a>.</p>',
+      "Ein gemeinsamer Verband",
+    ),
+  ]),
+  page("/werde-mitglied", "Werde Mitglied", [
+    text(
+      '<p>Welche Gruppe ist an deiner Hochschule aktiv? In der <a href="/hochschulgruppen">Übersicht der Hochschulgruppen</a> findest du die Ansprechpartner für deinen Studienort.</p>',
+    ),
+    form("membership"),
+  ]),
+  page("/freunde-und-f", "Freunde und Förderer", [
+    text(
+      "<p>Im Förderverein bleiben ehemalige Mitglieder mit den aktiven Hochschulgruppen in Kontakt. Mit deinem Beitrag unterstützt du die Arbeit des Landesverbands auch nach dem Studium. Der Jahresbeitrag beträgt 25 Euro.</p>",
+    ),
+    form("supporter", { heading: "Fördermitgliedschaft" }),
+  ]),
+  page("/downloader", "Winter-Kongress", [
+    downloads([
+      [
+        "Einladung Winter-Kongress 2026",
+        "https://www.rcds-bayern.de/files/user_upload/user_folder_bayern/Bilder_PDFs_Pressemitteilungen/2025-2026/Einladung%20Winter-Kongress%202026.pdf",
+      ],
+      [
+        "Tagungsmappe Winterkongress 2026",
+        "https://www.rcds-bayern.de/files/user_upload/user_folder_bayern/Bilder_PDFs_Pressemitteilungen/2025-2026/Tagungsmappe%20Winterkongress%202026.pdf",
+      ],
+    ]),
+  ]),
+  page("/presse", "Presse", [
+    text(
+      '<p>Anfragen und Interviewwünsche nimmt das Presseteam unter <a href="mailto:presse@rcds-bayern.de">presse@rcds-bayern.de</a> entgegen.</p>',
+    ),
+    list("press", "Pressemitteilungen"),
+  ]),
+  page("/themen", "Unsere Themen", [
+    text(
+      "<p>Auf den Landesdelegiertenversammlungen beschließen die Hochschulgruppen gemeinsame Positionen zur bayerischen Hochschulpolitik.</p>",
+    ),
+    downloads([
+      [
+        "Banzer Grundsatzerklärung für ideologiefreie Hochschulen",
+        "https://www.rcds-bayern.de/files/user_upload/user_folder_bayern/Beschl%C3%BCsse/Banzer%20Grunsatzerkl%C3%A4rung%20f%C3%BCr%20ideologiefreie%20Hochschulen.pdf",
+      ],
+    ]),
+    list("topics", "Positionen und Beschlüsse"),
+  ]),
+  page(
+    "/termine/delegationsreise-usa",
+    "Delegationsreise in die USA",
+    [
+      text(
+        "<p>Die Reise führt nach New York und Washington, D.C. Eine Voranmeldung garantiert noch keinen Platz.</p>",
+      ),
+    ],
+    {
+      collection: "events",
+      date: "2027-04-04",
+      endDate: "2027-04-11",
+      location: "New York und Washington, D.C.",
+      registration: "/termine",
+      backLink: "/termine",
+    },
+  ),
+  page(
+    "/termine/foerderverein",
+    "Mitgliederversammlung des Fördervereins",
+    [
+      text(
+        "<p>Die Versammlung findet in der CSU-Landesleitung in der Mies-van-der-Rohe-Straße 1 in München statt.</p>",
+      ),
+    ],
+    {
+      collection: "events",
+      date: "2026-11-07",
+      time: "18:00",
+      location: "München",
+      backLink: "/termine",
+    },
+  ),
+  page("/termine", "Termine", [
+    list("events"),
+    form("event", {
+      event: "/termine/delegationsreise-usa",
+      heading: "Voranmeldung zur Delegationsreise",
+      questions: [
+        {
+          label: "Straße und Hausnummer",
+          options: "",
+          type: "text",
+          required: true,
+        },
+        {
+          label: "Postleitzahl und Ort",
+          options: "",
+          type: "text",
+          required: true,
+        },
+        {
+          label: "Staatsangehörigkeit",
+          options: "",
+          type: "text",
+          required: true,
+        },
+        {
+          label: "Hochschulgruppe",
+          options:
+            "Augsburg\nBamberg\nBayreuth\nEichstätt\nErlangen\nHfP München\nLMU München\nTU München\nNürnberg\nPassau\nRegensburg\nWürzburg\nRosenheim",
+          type: "select",
+          required: true,
+        },
+        {
+          label: "Status",
+          options:
+            "Landesvorstand\nGruppenvorsitzender\nPolitischer Beirat\nRCDS-Mitglied\nStipendiat",
+          type: "select",
+          required: true,
+        },
+        {
+          label: "Stipendium",
+          options: "HSS\nKAS\nAndere Stiftung\nKeines",
+          type: "select",
+          required: true,
+        },
+        {
+          label: "Kontakte in den USA",
+          options: "",
+          type: "textarea",
+          required: false,
+        },
+        {
+          label: "Welche Orte und Einrichtungen möchtest du besuchen?",
+          options: "",
+          type: "textarea",
+          required: false,
+        },
+      ],
+    }),
+    form("event", {
+      event: "/termine/foerderverein",
+      heading: "Versammlung des Fördervereins",
+      questions: [
+        {
+          label: "Status",
+          options:
+            "FFK-Mitglied\nEhemaliges RCDS-Mitglied\nLandesvorstand\nRCDS-Mitglied\nGast",
+          type: "select",
+          required: true,
+        },
+        {
+          label: "Bitte sendet mir Informationen zur Fördermitgliedschaft.",
+          options: "",
+          type: "checkbox",
+          required: false,
+        },
+      ],
+    }),
+    cards([["Unterlagen zum Winter-Kongress", "/downloader"]]),
+  ]),
+  page(
+    "/presse-details/wer-den-campus-zum-tatort-macht-hat-an-der-hochschule-nichts-verloren-rcds-bayern-begruesst-die-geplante-bayhig-novelle-zur-erleichterten-exmatrikulation",
+    "Wer den Campus zum Tatort macht, hat an der Hochschule nichts verloren: RCDS Bayern begrüßt die geplante BayHIG-Novelle zur erleichterten Exmatrikulation",
+    [
+      text(
+        "<p>Der Landesverband begrüßt die geplante Änderung des bayerischen Hochschulrechts. Bei Straftaten auf dem Campus soll den Hochschulen die Exmatrikulation erleichtert werden.</p>",
+      ),
+      downloads([
+        [
+          "PM BayHiG",
+          "https://www.rcds-bayern.de/files/user_upload/user_folder_bayern/Bilder_PDFs_Pressemitteilungen/2025-2026/PM%20BayHiG.pdf",
+        ],
+      ]),
+    ],
+    { collection: "press", backLink: "/presse", date: "2026-06-27" },
+  ),
+  page(
+    "/presse-details/bafoeg-reform-jetzt-umsetzen-rcds-bayern-fordert-einhaltung-des-koalitionsvertrags-und-investitionen-in-die-fachkraefte-von-morgen",
+    "BAföG-Reform jetzt umsetzen: RCDS Bayern fordert Einhaltung des Koalitionsvertrags und Investitionen in die Fachkräfte von morgen",
+    [
+      text(
+        "<p>Der Landesverband fordert die Bundesregierung auf, die im Koalitionsvertrag vereinbarte Reform der Ausbildungsförderung umzusetzen.</p>",
+      ),
+    ],
+    { collection: "press", backLink: "/presse", date: "2026-06-19" },
+  ),
+  page(
+    "/presse-details/spahns-nein-zur-bafoeg-erhoehung-ist-ein-schlag-ins-gesicht-aller-studenten",
+    "Spahns Nein zur BAföG-Erhöhung ist ein Schlag ins Gesicht aller Studenten",
+    [
+      text(
+        "<p>Die Ablehnung einer BAföG-Erhöhung durch Jens Spahn stößt beim RCDS Bayern auf Kritik.</p>",
+      ),
+    ],
+    { collection: "press", backLink: "/presse", date: "2026-05-23" },
+  ),
+  page(
+    "/presse-details/rcds-bayern-fuer-teilintegrierten-ll-b-gegen-abschlusshaeufung-und-qualitative-ent-wertung-im-bayhig",
+    "RCDS Bayern für teilintegrierten LL. B.: Gegen Abschlusshäufung und qualitative Entwertung im BayHIG",
+    [
+      text(
+        "<p>Für das Jurastudium schlägt der Verband einen teilweise integrierten Bachelor vor. Mehrere Abschlüsse für dieselbe Leistung sieht er kritisch.</p>",
+      ),
+    ],
+    { collection: "press", backLink: "/presse", date: "2026-04-19" },
+  ),
+  page(
+    "/presse-details/rcds-bayern-kritisiert-geplante-gebuehren-fuer-den-verbesserungsversuch-im-ersten-und-zweiten-juristischen-staatsexamen-als-unverhaeltnismaessig",
+    "RCDS Bayern kritisiert geplante Gebühren für den Verbesserungsversuch im Ersten und Zweiten Juristischen Staatsexamen als unverhältnismäßig",
+    [
+      text(
+        "<p>Die geplante Gebühr für einen weiteren Versuch zur Notenverbesserung in den juristischen Staatsprüfungen belastet aus Sicht des RCDS die Prüflinge.</p>",
+      ),
+    ],
+    { collection: "press", backLink: "/presse", date: "2026-04-16" },
+  ),
+  page(
+    "/presse-details/kritik-an-geplanter-senkung-der-psychotherapeutenverguetung-negative-folgen-fuer-versorgung-und-akademischen-nachwuchs",
+    "Kritik an geplanter Senkung der Psychotherapeutenvergütung: Negative Folgen für Versorgung und akademischen Nachwuchs",
+    [
+      text(
+        "<p>Der Verband warnt vor Folgen einer geringeren Vergütung für die psychotherapeutische Versorgung und die Ausbildung.</p>",
+      ),
+    ],
+    { collection: "press", backLink: "/presse", date: "2026-03-22" },
+  ),
+  page(
+    "/presse-details/bayern-als-gruenderstandort-start-up-finanzierung-sendet-starkes-signal",
+    "Bayern als Gründerstandort: Start-up-Finanzierung sendet starkes Signal",
+    [
+      text(
+        "<p>Der RCDS begrüßt die Finanzierung von Start-ups im Freistaat als Unterstützung für Gründungen aus den Hochschulen.</p>",
+      ),
+    ],
+    { collection: "press", backLink: "/presse", date: "2026-02-09" },
+  ),
+  page(
+    "/presse-details/extremismus-an-hochschulen-entschieden-entgegentreten-verfassungsschutz-ernst-nehmen",
+    "Extremismus an Hochschulen entschieden entgegentreten: Verfassungsschutz ernst nehmen",
+    [
+      text(
+        "<p>Der Verband fordert die Hochschulen auf, Erkenntnisse des Verfassungsschutzes über extremistische Gruppen zu berücksichtigen.</p>",
+      ),
+    ],
+    { collection: "press", backLink: "/presse", date: "2026-02-04" },
+  ),
+  page(
+    "/presse-details/der-rcds-in-bayern-e-v-begruesst-hohe-investitionsquote-im-neuen-bayerischen-haushalt",
+    "Der RCDS in Bayern e.V. begrüßt hohe Investitionsquote im neuen bayerischen Haushalt",
+    [
+      text(
+        "<p>Der Landesverband begrüßt den Anteil der Investitionen am neuen Haushalt des Freistaats.</p>",
+      ),
+    ],
+    { collection: "press", backLink: "/presse", date: "2025-12-21" },
+  ),
+  page(
+    "/presse-details/stellungnahme-des-rcds-in-bayern-e-v-zum-abgesagten-vortrag-von-sebastian-ostritsch",
+    "Stellungnahme des RCDS in Bayern e.V. zum abgesagten Vortrag von Sebastian Ostritsch",
+    [
+      text(
+        "<p>Nach der Absage eines Vortrags von Sebastian Ostritsch wirbt der RCDS für eine offene wissenschaftliche Debatte.</p>",
+      ),
+    ],
+    { collection: "press", backLink: "/presse", date: "2025-11-27" },
+  ),
+  page(
+    "/presse-details/start-der-kampagne-gegen-antisemitismus-an-hochschulen",
+    "Start der Kampagne gegen Antisemitismus an Hochschulen",
+    [
+      text(
+        "<p>Der RCDS startet eine Kampagne gegen Antisemitismus an den Hochschulen.</p>",
+      ),
+    ],
+    { collection: "press", backLink: "/presse", date: "2025-11-12" },
+  ),
+  page(
+    "/presse-details/7_Oktober",
+    "RCDS Bayern gedenkt der Opfer des Hamas-Terrors vom 7. Oktober und stellt sich entschieden gegen Antisemitismus an bayerischen Hochschulen",
+    [
+      text(
+        "<p>Zum Jahrestag des Angriffs vom 7. Oktober erinnert der Landesverband an die Opfer des Hamas-Terrors.</p>",
+      ),
+    ],
+    { collection: "press", backLink: "/presse", date: "2025-10-07" },
+  ),
+  page(
+    "/presse-details/ereignisse-in-wuerzburg-rcds-in-bayern-sieht-die-freiheit-der-lehre-in-gefahr",
+    "Ereignisse in Würzburg: RCDS in Bayern sieht die Freiheit der Lehre in Gefahr",
+    [
+      text(
+        "<p>Der Landesverband sieht die Freiheit der Lehre durch die Vorfälle in Würzburg gefährdet.</p>",
+      ),
+    ],
+    { collection: "press", backLink: "/presse", date: "2025-03-28" },
+  ),
+  page(
+    "/presse-details/rcds-bayern-fordert-entschlossenes-vorgehen-gegen-extremismus-an-hochschulen",
+    "RCDS Bayern fordert entschlossenes Vorgehen gegen Extremismus an Hochschulen",
+    [
+      text(
+        "<p>Am Jahrestag des 7. Oktober fordert der RCDS die Hochschulen auf, gegen Extremismus vorzugehen.</p>",
+      ),
+    ],
+    { collection: "press", backLink: "/presse", date: "2024-10-07" },
+  ),
+  page(
+    "/presse-details/forderung-erfuellt-bayerischer-landtag-verabschiedet-gesetz-zur-foerderung-der-bundeswehr-in-bayern",
+    "Forderung erfüllt: Bayerischer Landtag verabschiedet Gesetz zur Förderung der Bundeswehr in Bayern",
+    [
+      text(
+        "<p>Der Landtag hat das Gesetz zur Förderung der Bundeswehr in Bayern beschlossen. Der Verband sieht damit eine seiner Forderungen umgesetzt.</p>",
+      ),
+    ],
+    { collection: "press", backLink: "/presse", date: "2024-07-18" },
+  ),
+  page(
+    "/presse-details/rcds-begruesst-vorstoss-der-csu-landtagsfraktion-zur-bafoeg-anpassung",
+    "RCDS begrüßt Vorstoß der CSU-Landtagsfraktion zur BAföG-Anpassung",
+    [
+      text(
+        "<p>Der Vorschlag der CSU-Fraktion zur Anpassung der Ausbildungsförderung findet die Unterstützung des RCDS.</p>",
+      ),
+    ],
+    { collection: "press", backLink: "/presse", date: "2024-04-26" },
+  ),
+  page(
+    "/presse-details/quo-vadis-deutsche-wissenschaft-ampel-einigung-zerstoert-den-wissenschaftsstandort-deutschland",
+    "Quo vadis deutsche Wissenschaft? – Ampel-Einigung zerstört den Wissenschaftsstandort Deutschland",
+    [
+      text(
+        "<p>Der RCDS kritisiert die Einigung der Bundesregierung zur Reform der Befristungsregeln für wissenschaftliches Personal.</p>",
+      ),
+    ],
+    { collection: "press", backLink: "/presse", date: "2024-03-12" },
+  ),
+  page(
+    "/presse-details/gegenposition-zur-meldung-es-gibt-keine-gender-probleme-an-hochschulen",
+    'Gegenposition zur Meldung „Es gibt keine Gender-Probleme an Hochschulen"',
+    [
+      text(
+        "<p>In der Diskussion um geschlechtergerechte Sprache an Hochschulen widerspricht der Verband der Einschätzung, es gebe keine Probleme.</p>",
+      ),
+    ],
+    { collection: "press", backLink: "/presse", date: "2024-02-28" },
+  ),
+  page(
+    "/presse-details/rcdswirkt-investitionen-der-staatsregierung-in-studentisches-wohnen-in-doppelhaushalt-aufgenommen",
+    "#RCDSwirkt – Investitionen der Staatsregierung in studentisches Wohnen in Doppelhaushalt aufgenommen",
+    [
+      text(
+        "<p>Der Landesverband begrüßt zusätzliche Mittel für Wohnraum für Studierende im bayerischen Doppelhaushalt.</p>",
+      ),
+    ],
+    { collection: "press", backLink: "/presse", date: "2024-02-06" },
+  ),
+  page(
+    "/presse-details/rcdswirkt-staatsregierung-nimmt-impulse-des-rcds-in-gesetz-zur-foerderung-der-bundeswehr-in-bayern-auf",
+    "#RCDSwirkt – Staatsregierung nimmt Impulse des RCDS in „Gesetz zur Förderung der Bundeswehr in Bayern“ auf",
+    [
+      text(
+        "<p>Im Gesetzentwurf der Staatsregierung zur Förderung der Bundeswehr sieht der Verband eigene Vorschläge aufgegriffen.</p>",
+      ),
+    ],
+    { collection: "press", backLink: "/presse", date: "2024-01-29" },
+  ),
+  page(
+    "/presse-details/rcdswirkt-landtagsfraktion-der-csu-verabschiedet-weitreichende-resolution-zum-gesundheitswesen-156",
+    "#RCDSwirkt – Landtagsfraktion der CSU verabschiedet weitreichende Resolution zum Gesundheitswesen",
+    [
+      text(
+        "<p>Der Verband begrüßt die Resolution der CSU-Fraktion zum Gesundheitswesen und die darin enthaltenen Vorschläge für das Medizinstudium.</p>",
+      ),
+    ],
+    { collection: "press", backLink: "/presse", date: "2024-01-18" },
+  ),
+  page(
+    "/presse-details/studentische-themen-finden-gehoer-im-neuen-koalitionsvertrag-der-csu-und-freien-waehler",
+    "Studentische Themen finden Gehör im neuen Koalitionsvertrag der CSU und Freien Wähler!",
+    [
+      text(
+        "<p>Im Koalitionsvertrag von CSU und Freien Wählern sieht der RCDS Anliegen der Studierenden berücksichtigt.</p>",
+      ),
+    ],
+    { collection: "press", backLink: "/presse", date: "2023-11-01" },
+  ),
+  page(
+    "/presse-details/nach-bayern-wahl-studentische-themen-in-den-koalitionsvertrag",
+    "Nach Bayern-Wahl: Studentische Themen in den Koalitionsvertrag!",
+    [
+      text(
+        "<p>Nach der Landtagswahl fordert der Landesverband, studentische Anliegen in die Koalitionsverhandlungen aufzunehmen.</p>",
+      ),
+    ],
+    { collection: "press", backLink: "/presse", date: "2023-10-18" },
+  ),
+  page(
+    "/presse-details/anhebung-des-zinssatzes-fuer-den-kfw-studienkredit-auf-ueber-9-stuerzt-studenten-noch-mehr-in-die-armutsfalle",
+    "Anhebung des Zinssatzes für den KfW-Studienkredit auf über 9 % stürzt Studenten noch mehr in die Armutsfalle",
+    [
+      text(
+        "<p>Beim KfW-Studienkredit steigt der Zinssatz über neun Prozent. Der Verband warnt vor einer zusätzlichen Belastung der Kreditnehmer.</p>",
+      ),
+    ],
+    { collection: "press", backLink: "/presse", date: "2023-10-03" },
+  ),
+  page(
+    "/presse-details/rcds-begruesst-zielvereinbarungen-mit-den-bayerischen-universitaeten",
+    'RCDS begrüßt Zielvereinbarungen mit den bayerischen Universitäten – aber: „Nicht jeder wissenschaftliche Output lässt sich in Euros messen."',
+    [
+      text(
+        "<p>Der Verband begrüßt die Zielvereinbarungen zwischen dem Freistaat und den Universitäten.</p>",
+      ),
+    ],
+    { collection: "press", backLink: "/presse", date: "2023-09-22" },
+  ),
+  page(
+    "/presse-details/konstituierung-des-landesstudierendenrates-rcds-in-bayern-e-v-bleibt-kritisch",
+    "Konstituierung des Landesstudierendenrates – RCDS in Bayern e.V. bleibt kritisch",
+    [
+      text(
+        "<p>Zur ersten Sitzung des Landesstudierendenrats äußert der RCDS weiterhin Vorbehalte gegenüber dem Gremium.</p>",
+      ),
+    ],
+    { collection: "press", backLink: "/presse", date: "2023-07-24" },
+  ),
+  page(
+    "/presse-details/die-einzig-richtige-entscheidung-alle-acht-pruefungsstandorte-der-zweiten-juristischen-staatspruefung-in-bayern-bleiben-erhalten",
+    "„Die einzig richtige Entscheidung“: Alle acht Prüfungsstandorte der Zweiten Juristischen Staatsprüfung in Bayern bleiben erhalten!",
+    [
+      text(
+        "<p>Alle acht Prüfungsorte für das zweite juristische Staatsexamen bleiben erhalten. Der Landesverband begrüßt die Entscheidung.</p>",
+      ),
+    ],
+    { collection: "press", backLink: "/presse", date: "2023-07-12" },
+  ),
+  page(
+    "/presse-details/vorgelegte-eckpunkte-zum-wissenschaftszeitvertragsgesetz-sind-kontraproduk",
+    "Vorgelegte Eckpunkte zum Wissenschaftszeitvertragsgesetz sind kontraprodukiv",
+    [
+      text(
+        "<p>Der Verband kritisiert die vorgelegten Eckpunkte für die Reform der Zeitverträge in der Wissenschaft.</p>",
+      ),
+    ],
+    { collection: "press", backLink: "/presse", date: "2023-03-21" },
+  ),
+  page(
+    "/presse-details/staerkung-der-praxisnaehe-im-lehramtsstudium",
+    "Stärkung der Praxisnähe im Lehramtsstudium",
+    [
+      text(
+        "<p>Der Landesverband setzt sich für mehr praktische Erfahrung während der Ausbildung von Lehrkräften ein.</p>",
+      ),
+    ],
+    { collection: "press", backLink: "/presse", date: "2023-01-20" },
+  ),
+  page(
+    "/presse-details/endlich-echte-entlastung-fuer-studenten-durch-29-ticket",
+    "Endlich echte Entlastung für Studenten durch 29 €-Ticket",
+    [
+      text(
+        "<p>Mit dem 29-Euro-Ticket sinken die Mobilitätskosten vieler Studierender. Der Verband begrüßt die Entlastung.</p>",
+      ),
+    ],
+    { collection: "press", backLink: "/presse", date: "2023-01-18" },
+  ),
+  page(
+    "/presse-details/rcds-bayern-fuer-starke-pflege-und-familienfreundliche-wissenschaft",
+    "RCDS Bayern für starke Pflege und familienfreundliche Wissenschaft",
+    [
+      text(
+        "<p>Der Landesverband setzt sich für eine Stärkung der Pflege und bessere Bedingungen für Familien in der Wissenschaft ein.</p>",
+      ),
+    ],
+    { collection: "press", backLink: "/presse", date: "2022-10-25" },
+  ),
+  page(
+    "/presse-details/keine-schliessung-der-hochschulen-in-bayern",
+    "Keine Schließung der Hochschulen in Bayern!",
+    [
+      text(
+        "<p>Die bayerischen Hochschulen sollen nach Auffassung des RCDS geöffnet bleiben.</p>",
+      ),
+    ],
+    { collection: "press", backLink: "/presse", date: "2022-09-22" },
+  ),
+  page(
+    "/presse-details/hochschulinnovationsgesetz-richtige-weichenstellung-aber-ziel-noch-nicht-final-erreicht",
+    "Hochschulinnovationsgesetz – richtige Weichenstellung, aber Ziel noch nicht final erreicht",
+    [
+      text(
+        "<p>Der Landesverband unterstützt die Richtung der Hochschulreform in Bayern und sieht weiteren Änderungsbedarf.</p>",
+      ),
+    ],
+    { collection: "press", backLink: "/presse", date: "2022-07-21" },
+  ),
+  page(
+    "/presse-details/keine-diskussion-erwuenscht-kritik-an-der-hochschulleitung-der-th-nuernberg",
+    "Keine Diskussion erwünscht - Kritik an der Hochschulleitung der TH Nürnberg",
+    [
+      text(
+        "<p>Der RCDS kritisiert den Umgang der Leitung der Technischen Hochschule Nürnberg mit Studierenden und Mitarbeitern.</p>",
+      ),
+    ],
+    { collection: "press", backLink: "/presse", date: "2022-06-23" },
+  ),
+  page(
+    "/presse-details/landesvorstand-im-amt-bestaetigt-votum-fuer-eingeschlagenen-weg",
+    'Landesvorstand im Amt bestätigt - "Votum für eingeschlagenen Weg"',
+    [
+      text(
+        "<p>Die Delegierten haben den amtierenden Landesvorstand wiedergewählt.</p>",
+      ),
+    ],
+    { collection: "press", backLink: "/presse", date: "2022-06-16" },
+  ),
+  page(
+    "/presse-details/bundesregierung-laesst-studenten-ohne-bafoeg-im-regen-stehen",
+    "Bundesregierung lässt Studenten ohne BAföG im Regen stehen",
+    [
+      text(
+        "<p>Der RCDS kritisiert, dass Studierende ohne BAföG bei den Entlastungen des Bundes zu wenig berücksichtigt werden.</p>",
+      ),
+    ],
+    { collection: "press", backLink: "/presse", date: "2022-03-24" },
+  ),
+  page(
+    "/presse-details/rcds-kritisiert-chaos-bei-nachpruefungen",
+    "RCDS kritisiert Chaos bei Nachprüfungen",
+    [
+      text(
+        "<p>Der Landesverband bemängelt die Organisation der Nachprüfungen.</p>",
+      ),
+    ],
+    { collection: "press", backLink: "/presse", date: "2022-02-16" },
+  ),
+  page(
+    "/presse-details/pruefungsphase-in-bayern-eingelaeuetet",
+    "Prüfungsphase in Bayern eingeläutet",
+    [
+      text(
+        "<p>An den bayerischen Hochschulen hat die Prüfungszeit begonnen. Die Gruppe nimmt Rückmeldungen zu den Prüfungsbedingungen entgegen.</p>",
+      ),
+    ],
+    { collection: "press", backLink: "/presse", date: "2022-02-09" },
+  ),
+  page(
+    "/presse-details/rcds-forderung-nach-3g-fuer-praxisveranstaltungen-umgesetzt",
+    "RCDS-Forderung nach 3G für Praxisveranstaltungen umgesetzt",
+    [
+      text(
+        "<p>Für praktische Lehrveranstaltungen gilt die vom RCDS geforderte 3G-Regel.</p>",
+      ),
+    ],
+    { collection: "press", backLink: "/presse", date: "2021-12-10" },
+  ),
+  page(
+    "/presse-details/rcds-fordert-weiteres-corona-freisemester-fuer-alle-bayerischen-studenten",
+    "RCDS fordert: Weiteres Corona-Freisemester für alle bayerischen Studenten",
+    [
+      text(
+        "<p>Der Verband beantragt ein weiteres Freisemester wegen der pandemiebedingten Einschränkungen.</p>",
+      ),
+    ],
+    { collection: "press", backLink: "/presse", date: "2021-11-20" },
+  ),
+  page(
+    "/presse-details/rcds-fuer-3g-plus-und-ausbau-der-digitalen-lehre",
+    "RCDS für 3G-Plus und Ausbau der digitalen Lehre",
+    [
+      text(
+        "<p>Neben der 3G-Plus-Regel befürwortet der RCDS den Ausbau digitaler Lehrangebote.</p>",
+      ),
+    ],
+    { collection: "press", backLink: "/presse", date: "2021-11-13" },
+  ),
+  page(
+    "/presse-details/rcds-fordert-konsequenzen-fuer-die-unerhoerten-eingriffe-in-die-wissenschaftsfreiheit",
+    "RCDS fordert Konsequenzen für die unerhörten Eingriffe in die Wissenschaftsfreiheit",
+    [
+      text(
+        "<p>Der RCDS wendet sich gegen die Einflussnahme der Volksrepublik China auf die Wissenschaftsfreiheit.</p>",
+      ),
+    ],
+    { collection: "press", backLink: "/presse", date: "2021-10-27" },
+  ),
+  page(
+    "/presse-details/studenten-fordern-online-pruefungen-in-der-corona-pandemie",
+    "Studenten fordern: Online-Prüfungen in der Corona-Pandemie",
+    [
+      text(
+        "<p>Der Verband fordert während der Pandemie die Möglichkeit, Prüfungen online abzulegen.</p>",
+      ),
+    ],
+    { collection: "press", backLink: "/presse", date: "2021-02-07" },
+  ),
+  page(
+    "/presse-details/studenten-fordern-planungssicherheit",
+    "Studenten fordern Planungssicherheit",
+    [
+      text(
+        "<p>Angesichts der Pandemie fordert der RCDS frühzeitige Informationen zur Planung von Prüfungen und Studium.</p>",
+      ),
+    ],
+    { collection: "press", backLink: "/presse", date: "2021-01-26" },
+  ),
+  page(
+    "/presse-details/innovationstransfer-fuer-wissenschaft-und-wirtschaft-bayerns-weg-in-die-zukunft",
+    "Innovationstransfer für Wissenschaft und Wirtschaft - Bayerns Weg in die Zukunft",
+    [
+      text(
+        "<p>Der Verband möchte den Austausch von Forschungsergebnissen zwischen Hochschulen und Unternehmen in Bayern stärken.</p>",
+      ),
+    ],
+    { collection: "press", backLink: "/presse", date: "2020-09-14" },
+  ),
+  page(
+    "/presse-details/rcds-landesvorstand-stellt-inhaltliche-weichen-hochschullehre-und-studium-muessen-zukunftsfaehiger-werden",
+    "RCDS-Landesvorstand stellt inhaltliche Weichen: „Hochschullehre und Studium müssen zukunftsfähiger werden!“",
+    [
+      text(
+        "<p>Bei seiner ersten Klausurtagung hat der neu gewählte Landesvorstand die Schwerpunkte für Lehre und Studium festgelegt.</p>",
+      ),
+    ],
+    { collection: "press", backLink: "/presse", date: "2020-09-03" },
+  ),
+  page(
+    "/presse-details/neue-rcds-landeschefin-anna-maria-auerhahn-an-der-spitze-des-rcds-in-bayern-e-v",
+    "Neue RCDS-Landeschefin: Anna-Maria Auerhahn an der Spitze des RCDS in Bayern e.V.",
+    [
+      text(
+        "<p>Anna-Maria Auerhahn übernimmt den Vorsitz des bayerischen Landesverbands.</p>",
+      ),
+    ],
+    { collection: "press", backLink: "/presse", date: "2020-06-27" },
+  ),
+  page(
+    "/presse-details/Zweite_Amtszeit",
+    "Zweite Amtszeit: RCDS-Landesvorsitzender Felix Brandstätter im Amt bestätigt",
+    [
+      text(
+        "<p>In Kloster Banz wurde Felix Brandstätter für eine zweite Amtszeit als Landesvorsitzender gewählt.</p>",
+      ),
+    ],
+    { collection: "press", backLink: "/presse", date: "2019-06-14" },
+  ),
+  page(
+    "/presse-details/Europakampagne",
+    "#GenerationEuropa: Der RCDS in Bayern e.V. startet seine Europakampagne",
+    [
+      text(
+        "<p>Der Landesverband startet unter dem Namen Generation Europa seine Kampagne zur Europawahl.</p>",
+      ),
+    ],
+    { collection: "press", backLink: "/presse", date: "2019-05-26" },
+  ),
+  page(
+    "/presse-details/der-rcds-in-bayern-e-v-begruesst-deutschland-praktikum",
+    "Der RCDS in Bayern e.V. begrüßt „Deutschland-Praktikum“",
+    [text("<p>Der RCDS spricht sich für das Deutschland-Praktikum aus.</p>")],
+    { collection: "press", backLink: "/presse", date: "2019-05-07" },
+  ),
+  page(
+    "/presse-details/Auswirkungen_des_Brexit",
+    "Auswirkungen des 'Brexit' auf das Führen von akademischen Titeln",
+    [
+      text(
+        "<p>Der Landesverband befasst sich mit der Anerkennung britischer Hochschultitel nach dem EU-Austritt.</p>",
+      ),
+    ],
+    { collection: "press", backLink: "/presse" },
+  ),
+  page(
+    "/presse-details/wissenschaftsminister-sibler-will-mehr-mitspracherechte-fuer-studenten",
+    "Wissenschaftsminister Sibler will mehr Mitspracherechte für Studenten",
+    [
+      text(
+        "<p>Wissenschaftsminister Bernd Sibler kündigt mehr Beteiligungsmöglichkeiten für Studierende an.</p>",
+      ),
+    ],
+    { collection: "press", backLink: "/presse" },
+  ),
+  page(
+    "/presse-details/wirfuereuchampt",
+    "Debatte zum Eintritt in die studentische Krankenversicherung",
+    [
+      text(
+        "<p>Der RCDS greift die Frage auf, wann Studierende von der Familienversicherung in die studentische Krankenversicherung wechseln müssen.</p>",
+      ),
+    ],
+    { collection: "press", backLink: "/presse" },
+  ),
+  page(
+    "/presse-details/leisten-von-wehr-und-zivildienst-soll-den-zugang-in-diverse-studiengaenge-erleichtern",
+    "#WirFürEuchamPT",
+    [
+      text(
+        "<p>Der RCDS setzt sich für einen leichteren Zugang zu zulassungsbeschränkten Studiengängen nach geleistetem Dienst ein.</p>",
+      ),
+    ],
+    { collection: "press", backLink: "/presse" },
+  ),
+  page(
+    "/presse-details/beschluesse-des-rcds-in-bayern-werden-auf-parteitag-diskutiert",
+    "Beschlüsse des RCDS in Bayern werden auf Parteitag diskutiert",
+    [
+      text(
+        "<p>Gemeinsam mit dem Arbeitskreis Hochschule und Kunst bringt der RCDS drei Anträge zur Beratung auf dem Parteitag ein.</p>",
+      ),
+    ],
+    { collection: "press", backLink: "/presse" },
+  ),
+  page(
+    "/presse-details/bayernkoalition-greift-wesentliche-forderungen-des-rcds-in-bayern-e-v-auf",
+    '"Bayernkoalition" greift wesentliche Forderungen des RCDS in Bayern e.V. auf',
+    [
+      text(
+        "<p>Die Koalitionsvereinbarung in Bayern enthält mehrere Vorschläge aus der studentischen Hochschulpolitik.</p>",
+      ),
+    ],
+    { collection: "press", backLink: "/presse" },
+  ),
+  page(
+    "/presse-details/rcds-in-bayern-e-v-und-rcds-an-der-lmu-kritisieren-extremistisches-vorgehen-des-antifaschismusreferats-der-stuve-muenchen",
+    "RCDS in Bayern e.V. und RCDS an der LMU kritisieren extremistisches Vorgehen des „Antifaschismusreferats“ der StuVe München",
+    [
+      text(
+        "<p>Die Hochschulgruppe an der LMU und der Landesverband kritisieren das Vorgehen des Antifaschismusreferats der Münchner Studierendenvertretung.</p>",
+      ),
+    ],
+    { collection: "press", backLink: "/presse" },
+  ),
+  page(
+    "/presse-details/rcds-fordert-csu-gefuehrtes-wissenschaftsministerium",
+    "RCDS fordert CSU-geführtes Wissenschaftsministerium",
+    [
+      text(
+        "<p>Der Verband fordert bei den Koalitionsverhandlungen ein von der CSU geführtes Ministerium für Wissenschaft.</p>",
+      ),
+    ],
+    { collection: "press", backLink: "/presse" },
+  ),
+  page(
+    "/presse-details/bayerische-landtagswahlen-2018-gerade-in-den-universitaets-und-grossstaedten-verliert-die-csu",
+    "Bayerische Landtagswahlen 2018 - Gerade in den Universitäts- und Großstädten verliert die CSU",
+    [
+      text(
+        "<p>Der Landesverband ordnet das Ergebnis der Landtagswahl 2018 in den Hochschulstädten ein.</p>",
+      ),
+    ],
+    { collection: "press", backLink: "/presse" },
+  ),
+  page(
+    "/presse-details/der-rcds-in-bayern-e-v-zeigt-klare-kante-gegen-antisemitismus-auf-dem-wiesn-landesausschuss",
+    "Der RCDS in Bayern e.V. zeigt klare Kante gegen Antisemitismus auf dem Wiesn‐Landesausschuss",
+    [
+      text(
+        "<p>Beim Landesausschuss am 2. Oktober diskutierten die Hochschulgruppen in München Anträge gegen Antisemitismus.</p>",
+      ),
+    ],
+    { collection: "press", backLink: "/presse" },
+  ),
+  page(
+    "/presse-details/wir-haben-eine-neue-webseite",
+    "Wir haben eine neue Webseite!",
+    [
+      text(
+        "<p>Der Landesverband stellte seinen überarbeiteten Internetauftritt vor.</p>",
+      ),
+    ],
+    { collection: "press", backLink: "/presse" },
+  ),
+  page(
+    "/presse-details/1-neuer-rcds-landeschef-felix-brandstaetter-an-der-spitze-des-rcds-in-bayern-e-v",
+    "Neuer RCDS-Landeschef: Felix Brandstätter an der Spitze des RCDS in Bayern e.V.",
+    [
+      text(
+        "<p>Felix Brandstätter wurde zum Landesvorsitzenden des RCDS in Bayern gewählt.</p>",
+      ),
+    ],
+    { collection: "press", backLink: "/presse" },
+  ),
+  page(
+    "/presse-details/groko",
+    "GroKo: RCDS in Bayern begrüßt Einigung, sieht dennoch den Bildungsföderalismus gefährdet",
+    [
+      text(
+        "<p>Der RCDS begrüßt die Einigung über die Große Koalition und verweist auf die Verantwortung der Länder für Bildung.</p>",
+      ),
+    ],
+    { collection: "press", backLink: "/presse" },
+  ),
+  page(
+    "/presse-details/bildungsfoederalismus",
+    "Klar ist - Der Bildungsföderalismus muss erhalten bleiben",
+    [
+      text(
+        "<p>Der Verband tritt für die Zuständigkeit der Länder in Bildungsfragen ein.</p>",
+      ),
+    ],
+    { collection: "press", backLink: "/presse", date: "2018-01-12" },
+  ),
+  page(
+    "/presse-details/nc-medizin",
+    "NC-Urteil: Die Qualität der Mediziner-Ausbildung muss bewahrt werden",
+    [
+      text(
+        "<p>Nach dem Urteil des Bundesverfassungsgerichts zur Vergabe von Medizinstudienplätzen fordert der RCDS, die Qualität der Ausbildung bei der Reform zu sichern.</p>",
+      ),
+    ],
+    { collection: "press", backLink: "/presse", date: "2018-01-09" },
+  ),
+  page(
+    "/themen-details/beschlussmappe-der-78-ldv-2025",
+    "Beschlussmappe der 78. LDV 2025",
+    [
+      text(
+        "<p>Die Delegierten berieten über studentisches Mietrecht, die Psychotherapieausbildung, Bibliotheksetats und Nachteilsausgleiche für chronisch kranke Studierende.</p>",
+      ),
+      downloads([
+        [
+          "Beschlussmappe LDV 2025",
+          "https://www.rcds-bayern.de/files/user_upload/user_folder_bayern/Beschl%C3%BCsse/Beschlussmappe%20LDV%202025.pdf",
+        ],
+      ]),
+    ],
+    { collection: "topics", backLink: "/themen" },
+  ),
+  page(
+    "/themen-details/beschlussmappe-der-77-ldv-2024",
+    "Beschlussmappe der 77. LDV 2024",
+    [
+      text(
+        "<p>Die digitale Lehre war Schwerpunkt des Leitantrags. Weitere Beschlüsse betreffen akademische Abschlüsse.</p>",
+      ),
+    ],
+    { collection: "topics", backLink: "/themen" },
+  ),
+  page(
+    "/themen-details/beschlussmappe-der-76-ldv-2023",
+    "Beschlussmappe der 76. LDV 2023",
+    [
+      text(
+        "<p>Die Versammlung befasste sich mit der Fernleihe, der Qualifikation von Studierenden und einem teilweise integrierten juristischen Bachelor.</p>",
+      ),
+    ],
+    { collection: "topics", backLink: "/themen" },
+  ),
+  page(
+    "/themen-details/beschlussmappe-der-75-ldv-2022",
+    "Beschlussmappe der 75. LDV 2022",
+    [
+      text(
+        "<p>Neben der Banzer Erklärung standen die Absetzbarkeit von Studienmitteln, duale Studiengänge und Präsenzveranstaltungen auf der Tagesordnung.</p>",
+      ),
+    ],
+    { collection: "topics", backLink: "/themen" },
+  ),
+  page(
+    "/themen-details/beschlussmappe-der-74-ldv-2021",
+    "Beschlussmappe der 74. LDV 2021",
+    [
+      text(
+        "<p>Zu den Themen gehörten studentische Beteiligung, die juristische Ausbildung und der Transfer von Forschungsergebnissen.</p>",
+      ),
+    ],
+    { collection: "topics", backLink: "/themen" },
+  ),
+  page(
+    "/themen-details/beschlussmappe-der-74-ldv-2021-kopie",
+    "Beschlussmappe der 73. LDV 2020",
+    [
+      text(
+        "<p>Die Gruppen diskutierten unter anderem Abschlussprämien und die Möglichkeit, Hochschulwahlen online abzuhalten.</p>",
+      ),
+    ],
+    { collection: "topics", backLink: "/themen" },
+  ),
+  page(
+    "/themen-details/beschlussmappe-der-72-ldv-2019",
+    "Beschlussmappe der 72. LDV 2019",
+    [
+      text(
+        "<p>Die Beschlüsse behandeln die Lehramtsprüfung, juristische Praktika und Urlaubssemester für Unternehmensgründungen.</p>",
+      ),
+    ],
+    { collection: "topics", backLink: "/themen" },
+  ),
+  page(
+    "/themen-details/ausbau-und-vermehrte-foerderung-der-psychosozialen-beratungsstellen-an-deutschen-universitaeten-ehem-h05-ldv-2017",
+    "Ausbau und vermehrte Förderung der psychosozialen Beratungsstellen an deutschen Universitäten (ehem. H05 LDV 2017)",
+    [
+      text(
+        "<p>Universitäten sollen mehr psychosoziale Beratung anbieten und dafür zusätzliche Mittel erhalten.</p>",
+      ),
+    ],
+    { collection: "topics", backLink: "/themen" },
+  ),
+  page(
+    "/themen-details/entzug-der-akkreditierung-fuer-extremistische-hochschulgruppen",
+    "Entzug der Akkreditierung für extremistische Hochschulgruppen",
+    [
+      text(
+        "<p>Der Verband fordert Konsequenzen für die Anerkennung von Gruppen, die der Verfassungsschutz als extremistisch führt.</p>",
+      ),
+    ],
+    { collection: "topics", backLink: "/themen" },
+  ),
+  page(
+    "/themen-details/erleichterter-zugang-zu-zulassungsbeschraenkten-studiengaengen-durch-wehr-und-zivildienst",
+    "Erleichterter Zugang zu zulassungsbeschränkten Studiengängen durch Wehr- und Zivildienst",
+    [
+      text(
+        "<p>Der RCDS möchte bei der Studienplatzvergabe geleistete Dienste berücksichtigen, darunter den Bundesfreiwilligendienst und das freiwillige soziale oder ökologische Jahr.</p>",
+      ),
+    ],
+    { collection: "topics", backLink: "/themen" },
+  ),
+  page(
+    "/themen-details/etablierung-von-start-up-centern",
+    "Etablierung von Start-Up-Centern",
+    [
+      text(
+        "<p>Gründungszentren an den Hochschulen sollen Gründern in ganz Bayern nach einheitlichen Regeln Unterstützung bieten.</p>",
+      ),
+    ],
+    { collection: "topics", backLink: "/themen" },
+  ),
+  page(
+    "/themen-details/fristgerechte-ankuendigung-von-pruefungsterminen",
+    "Fristgerechte Ankündigung von Prüfungsterminen",
+    [
+      text(
+        "<p>Studierende sollen den genauen Prüfungstag innerhalb einer landesweit verbindlichen Frist erfahren.</p>",
+      ),
+    ],
+    { collection: "topics", backLink: "/themen" },
+  ),
+  page(
+    "/themen-details/pflicht-zur-offenlegung-staatlicher-gelder-durch-studentische-gremien",
+    "Pflicht zur Offenlegung staatlicher Gelder durch studentische Gremien",
+    [
+      text(
+        "<p>Studentische Hochschulorgane sollen offenlegen, wie sie öffentliche Mittel verwenden.</p>",
+      ),
+    ],
+    { collection: "topics", backLink: "/themen" },
+  ),
+  page(
+    "/themen-details/selbststaendige-anmeldung-zu-wiederholungspruefungen",
+    "Selbstständige Anmeldung zu Wiederholungsprüfungen",
+    [
+      text(
+        "<p>Über die Anmeldung zu einem weiteren Prüfungsversuch sollen die Studierenden selbst entscheiden.</p>",
+      ),
+    ],
+    { collection: "topics", backLink: "/themen" },
+  ),
+  page(
+    "/themen-details/verzoegerung-des-eintritts-in-die-studentische-krankenversicherung",
+    "Verzögerung des Eintritts in die studentische Krankenversicherung",
+    [
+      text(
+        "<p>Eine vor dem Studium abgeschlossene Berufsausbildung soll die Dauer der Familienversicherung über den 25. Geburtstag hinaus verlängern.</p>",
+      ),
+    ],
+    { collection: "topics", backLink: "/themen" },
+  ),
+  page(
+    "/themen-details/zertifikatsstudium-start-up-und-gruendertum",
+    "Zertifikatsstudium Start-Up und Gründertum",
+    [
+      text(
+        "<p>Studierende sollen ihre Teilnahme an einem Gründungskurs mit einem Hochschulzertifikat nachweisen können.</p>",
+      ),
+    ],
+    { collection: "topics", backLink: "/themen" },
+  ),
+];

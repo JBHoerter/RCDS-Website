@@ -1,31 +1,53 @@
 ---
 import type { GetStaticPaths } from "astro";
 import { Render } from "@puckeditor/core";
-import { navigationConfig, puckConfig } from "@rcds/components";
+import {
+  navigationConfig,
+  pageMetadataForSite,
+  puckConfig,
+} from "@rcds/components";
 import { fixtureSites } from "../../../../fixtures/sites";
+import { sites } from "../../../../sites";
+import SiteSearch from "../components/SiteSearch.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import { loadPublishedNavigation } from "../published-navigation";
 import "../styles/site.css";
 
 export const getStaticPaths = (async () => {
   const siteId = import.meta.env.SITE_ID ?? "bayern";
-  const snapshot = fixtureSites.find(({ site }) => site.id === siteId);
+  const snapshots = import.meta.env.RCDS_DEMO === "true" ? fixtureSites : sites;
+  const snapshot = snapshots.find(({ site }) => site.id === siteId);
 
   if (!snapshot) {
     throw new Error(
-      `Unknown SITE_ID "${siteId}". Available sites: ${fixtureSites.map(({ site }) => site.id).join(", ")}.`,
+      `Unknown SITE_ID "${siteId}". Available sites: ${snapshots.map(({ site }) => site.id).join(", ")}.`,
     );
   }
 
   const navigation = await loadPublishedNavigation(snapshot);
+  const pageMetadata = pageMetadataForSite(
+    snapshot.site,
+    snapshot.pages,
+    "website",
+  );
 
   return snapshot.pages.map((page) => ({
     params: { slug: page.pathname.slice(1) || undefined },
-    props: { page, site: snapshot.site, navigation },
+    props: {
+      page,
+      site: snapshot.site,
+      navigation,
+      pageMetadata,
+      searchPages: page.pathname === "/suche" ? snapshot.pages : undefined,
+    },
   }));
 }) satisfies GetStaticPaths;
 
-const { page, site, navigation } = Astro.props;
+const { page, site, navigation, pageMetadata, searchPages } = Astro.props;
+const home = page.pathname === "/";
+const canonical =
+  site.domain &&
+  new URL(home ? "/" : page.pathname + "/", "https://" + site.domain);
 ---
 
 <!doctype html>
@@ -33,7 +55,8 @@ const { page, site, navigation } = Astro.props;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{page.title}</title>
+    <title>{home ? page.title : page.title + " – " + site.name}</title>
+    {canonical && <link rel="canonical" href={canonical} />}
   </head>
   <body>
     <Render
@@ -45,9 +68,10 @@ const { page, site, navigation } = Astro.props;
         linkTargets: [],
       }}
     />
-    <main class="rcds-main">
+    <main class:list={["rcds-main", { "rcds-home": home && site.domain }]}>
       <h1>{page.title}</h1>
-      <Render config={puckConfig} data={page.content} />
+      <Render config={puckConfig} data={page.content} metadata={pageMetadata} />
+      {searchPages && <SiteSearch pages={searchPages} />}
     </main>
     <SiteFooter contact={site.footer} />
   </body>

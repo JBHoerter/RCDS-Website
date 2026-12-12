@@ -2,6 +2,7 @@
   "name": "rcds-website-network",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "packageManager": "pnpm@12.29.0",
   "engines": {
     "node": "^26.15.0"
@@ -11,11 +12,13 @@
     "dev:admin": "pnpm --filter @rcds/admin dev",
     "dev:api": "cargo run -p rcds-api",
     "build:website": "pnpm --filter @rcds/website build",
+    "build:network": "node apps/website/build-network.mjs",
     "build:admin": "pnpm --filter @rcds/admin build",
     "typecheck": "pnpm -r typecheck",
     "format": "prettier --write . && cargo fmt --all",
     "format:check": "prettier --check . && cargo fmt --all --check",
-    "test:website": "node --test apps/website/test/static-build.test.mjs"
+    "test:website": "node --test apps/website/test/network.test.mjs",
+    "test:demo": "node --test apps/website/test/static-build.test.mjs"
   },
   "devDependencies": {
     "@rcds/components": "workspace:*",

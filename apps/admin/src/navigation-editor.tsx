@@ -10,11 +10,12 @@ import {
   type NavigationMetadata,
 } from "@rcds/components";
 import type { SiteSnapshot } from "@rcds/contracts";
+import { findMissingPageLink } from "../../../sites/snapshot";
 import { documentApi, type Revision, type RevisionSummary } from "./api";
 
 const AUTOSAVE_DELAY_MS = 800;
 
-// The header has no mobile layout yet, so the editor previews desktop widths only.
+// A desktop viewport exposes all tabs for drag and drop.
 const VIEWPORTS = [
   {
     width: 1440,
@@ -106,17 +107,31 @@ export function NavigationEditor({
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const queue = useRef<Promise<unknown>>(Promise.resolve());
 
-  const showRevision = useCallback((revision: Revision<NavigationData>) => {
-    lastSaved.current = { json: serialize(revision.data), revision };
-    pending.current = undefined;
-    setTabCount(countNavTabs(revision.data));
-    setEditor((previous) => ({
-      status: "ready",
-      data: revision.data,
-      key: previous.status === "ready" ? previous.key + 1 : 0,
-    }));
-    setSaveStatus("saved");
-  }, []);
+  const missingLinkNotice = useCallback(
+    (data: NavigationData) => {
+      const link = findMissingPageLink(data, pages);
+      if (link) {
+        return `Die Seite „${link.href}“ fehlt. Wähle vor dem Veröffentlichen für „${link.label}“ ein neues Ziel oder entferne den Eintrag.`;
+      }
+    },
+    [pages],
+  );
+
+  const showRevision = useCallback(
+    (revision: Revision<NavigationData>, message?: string) => {
+      lastSaved.current = { json: serialize(revision.data), revision };
+      pending.current = undefined;
+      setNotice(missingLinkNotice(revision.data) ?? message);
+      setTabCount(countNavTabs(revision.data));
+      setEditor((previous) => ({
+        status: "ready",
+        data: revision.data,
+        key: previous.status === "ready" ? previous.key + 1 : 0,
+      }));
+      setSaveStatus("saved");
+    },
+    [missingLinkNotice],
+  );
 
   const refreshRevisions = useCallback(async () => {
     setRevisions(await api.list());
@@ -172,16 +187,16 @@ export function NavigationEditor({
   const handleChange = useCallback(
     (data: NavigationData) => {
       setTabCount(countNavTabs(data));
-      if (serialize(data) === lastSaved.current?.json) {
+      if (!pending.current && serialize(data) === lastSaved.current?.json) {
         return;
       }
       pending.current = data;
       setSaveStatus("saving");
-      setNotice(undefined);
+      setNotice(missingLinkNotice(data));
       clearTimeout(timer.current);
       timer.current = setTimeout(() => void flush(), AUTOSAVE_DELAY_MS);
     },
-    [flush],
+    [flush, missingLinkNotice],
   );
 
   const handlePublish = useCallback(
@@ -192,6 +207,11 @@ export function NavigationEditor({
         setNotice("Veröffentlichen fehlgeschlagen: Speichern nicht möglich.");
         return;
       }
+      const warning = missingLinkNotice(revision.data);
+      if (warning) {
+        setNotice(warning);
+        return;
+      }
       try {
         await api.publish(revision.id);
         await refreshRevisions();
@@ -200,7 +220,7 @@ export function NavigationEditor({
         setNotice("Veröffentlichen fehlgeschlagen.");
       }
     },
-    [api, flush, refreshRevisions],
+    [api, flush, refreshRevisions, missingLinkNotice],
   );
 
   const handleRestore = useCallback(
@@ -208,11 +228,11 @@ export function NavigationEditor({
       await flush();
       try {
         const revision = await api.restore(id);
-        showRevision(revision);
-        await refreshRevisions();
-        setNotice(
+        showRevision(
+          revision,
           `Version ${id} wurde als neue Version ${revision.id} wiederhergestellt.`,
         );
+        await refreshRevisions();
       } catch {
         setNotice("Wiederherstellen fehlgeschlagen.");
       }

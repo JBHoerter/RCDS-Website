@@ -1,6 +1,7 @@
 export interface SiteLogo {
   src: string;
   alt: string;
+  chapter?: string;
   /** Width divided by height of the logo file. */
   aspectRatio: number;
   /** Fraction of the logo height at which the navigation bar begins. */
@@ -31,12 +32,24 @@ export interface SiteFooter {
   email: string;
 }
 
+export interface Person {
+  id: string;
+  name: string;
+  image?: string;
+  chapter?: string;
+  email?: string;
+}
+
 export interface Site {
   id: string;
+  domain?: string;
   name: string;
   language: string;
   branding: SiteBranding;
   externalLinks: readonly ExternalLink[];
+  images?: readonly { label: string; src: string }[];
+  files?: readonly { label: string; src: string; bytes?: number }[];
+  people?: readonly Person[];
   footer: SiteFooter;
 }
 

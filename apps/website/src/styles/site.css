@@ -8,13 +8,72 @@ body {
 .rcds-main {
   width: min(1240px, 100% - 48px);
   margin-inline: auto;
-  padding: 48px 0;
+  padding: clamp(32px, 5vw, 68px) 0;
+  --rcds-primary: #3060aa;
+  overflow-wrap: anywhere;
 }
 
 .rcds-main h1 {
   margin: 0 0 12px;
   color: var(--rcds-primary, #3060aa);
   font-family: "Roboto", sans-serif;
-  font-size: 32px;
+  font-size: clamp(32px, 4vw, 48px);
   font-weight: 400;
+  line-height: 1.1;
+  max-width: 38ch;
+}
+
+.rcds-main h1::after {
+  content: "";
+  display: block;
+  margin: 20px 0 0 5px;
+  width: 72px;
+  height: 6px;
+  background: #86bbe6;
+  transform: skewX(-35deg);
+}
+
+.rcds-home h1 {
+  font-size: clamp(40px, 5vw, 64px);
+}
+.rcds-home .rcds-text:first-child {
+  font-size: clamp(17px, 1.4vw, 20px);
+  line-height: 1.7;
+}
+.rcds-home .rcds-text:first-child h2 {
+  color: #1a3157;
+  font-size: clamp(22px, 2vw, 28px);
+}
+
+/* Pair the first two blocks only when editors choose a text and image opening. */
+@media (min-width: 54rem) {
+  .rcds-home:has(.rcds-text:first-child + .rcds-images) {
+    position: relative;
+  }
+  .rcds-home:has(.rcds-text:first-child + .rcds-images) h1 {
+    max-width: 47%;
+  }
+  .rcds-home div:has(> .rcds-text:first-child + .rcds-images) {
+    display: grid;
+    grid-template-columns: minmax(0, 47fr) minmax(0, 53fr);
+    column-gap: 5%;
+    align-items: start;
+  }
+  .rcds-home .rcds-text:first-child + .rcds-images {
+    margin: -112px 0 32px;
+    clip-path: polygon(11% 0, 100% 0, 100% 100%, 0 100%);
+  }
+  .rcds-home .rcds-text:first-child + .rcds-images ~ * {
+    grid-column: 1/-1;
+    width: 100%;
+  }
+}
+
+.rcds-main .rcds-link-cards {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 54rem) {
+  .rcds-main .rcds-link-cards {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 265px), 1fr));
+  }
 }
