@@ -44,8 +44,12 @@ test("every page renders the shared header with the site navigation", async () =
   for (const label of expected.tabs) {
     assert.ok(html.includes(`>${label}</a>`), `Missing tab ${label}`);
   }
+  const header = html.match(
+    /<header class="rcds-header"[\s\S]*?<\/header>/,
+  )?.[0];
+  assert.ok(header, "Expected the site header");
   assert.ok(
-    !/Impressum|Datenschutz/.test(html),
+    !/Impressum|Datenschutz/.test(header),
     "Service links belong in the footer",
   );
 
@@ -54,4 +58,50 @@ test("every page renders the shared header with the site navigation", async () =
   assert.equal(current.length, 1);
   assert.ok(current[0][0].includes(`href="${expected.activeHref}"`));
   assert.doesNotMatch(active, /<(?:script|astro-island)\b/i);
+});
+
+test("the shared footer renders the selected site's contact and fixed links", async () => {
+  const siteId = process.env.SITE_ID ?? "bayern";
+  const html = await readFile(
+    new URL("../dist/index.html", import.meta.url),
+    "utf8",
+  );
+  const footer = html.match(
+    /<\/main>\s*(<footer\b[^>]*>[\s\S]*?<\/footer>)/,
+  )?.[1];
+  assert.ok(footer, "Expected the footer outside the page content");
+
+  const links = [
+    ...footer.matchAll(
+      /href="(\/(?:kontakt|impressum|datenschutz))"[^>]*>([^<]*)<\/a>/g,
+    ),
+  ];
+  assert.deepEqual(
+    links.map(([, href, label]) => [href, label]),
+    [
+      ["/kontakt", "Kontakt"],
+      ["/impressum", "Impressum"],
+      ["/datenschutz", "Datenschutz"],
+    ],
+  );
+
+  if (siteId === "bayern") {
+    assert.match(footer, />BAYERN<\/span>/);
+    assert.match(footer, /Mies-van-der-Rohe-Straße 1<br[^>]*>\s*80807 München/);
+    assert.match(
+      footer,
+      /href="tel:\+49891243280"[^>]*>089 \/ 1243 - 280<\/a>/,
+    );
+    assert.match(footer, /Telefax: 089 \/ 1243 - 269/);
+    assert.match(footer, /href="mailto:info@rcds-bayern\.de"/);
+    assert.doesNotMatch(footer, /Musterstadt|example\.invalid/);
+  } else {
+    assert.match(footer, />TUM<\/span>/);
+    assert.match(footer, /Musterstraße 1 \(Beispieladresse\)/);
+    assert.match(footer, /href="mailto:kontakt@example\.invalid"/);
+    assert.doesNotMatch(
+      footer,
+      /Mies-van-der-Rohe|rcds-bayern\.de|Telefon:|Telefax:|tel:/,
+    );
+  }
 });

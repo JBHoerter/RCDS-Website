@@ -23,12 +23,21 @@ export interface ExternalLink {
   url: string;
 }
 
+export interface SiteFooter {
+  wordmark: { name: string; chapter: string };
+  addressLines: readonly string[];
+  phone?: { label: string; number: string };
+  fax?: string;
+  email: string;
+}
+
 export interface Site {
   id: string;
   name: string;
   language: string;
   branding: SiteBranding;
   externalLinks: readonly ExternalLink[];
+  footer: SiteFooter;
 }
 
 export interface PageSnapshot<Content = unknown> {

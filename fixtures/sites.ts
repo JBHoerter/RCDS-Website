@@ -60,6 +60,13 @@ export const fixtureSites: readonly SiteSnapshot<
       externalLinks: [
         { label: "RCDS Bundesverband", url: "https://www.rcds.de/" },
       ],
+      footer: {
+        wordmark: { name: "RCDS", chapter: "BAYERN" },
+        addressLines: ["Mies-van-der-Rohe-Straße 1", "80807 München"],
+        phone: { label: "089 / 1243 - 280", number: "+49891243280" },
+        fax: "089 / 1243 - 269",
+        email: "info@rcds-bayern.de",
+      },
     },
     pages: [
       page(
@@ -133,6 +140,11 @@ export const fixtureSites: readonly SiteSnapshot<
         { label: "RCDS Bayern", url: "https://www.rcds-bayern.de/" },
         { label: "TUM", url: "https://www.tum.de/" },
       ],
+      footer: {
+        wordmark: { name: "RCDS", chapter: "TUM" },
+        addressLines: ["Musterstraße 1 (Beispieladresse)", "00000 Musterstadt"],
+        email: "kontakt@example.invalid",
+      },
     },
     pages: [
       page(
