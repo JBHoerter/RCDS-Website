@@ -136,13 +136,17 @@ export const navigationConfig: Config<{
         href: linkField(metadata),
       }),
       defaultProps: { label: "Neuer Eintrag", href: "/" },
-      render: ({ label, href, puck }) => (
-        <NavDropdownLink
-          label={label}
-          href={href}
-          current={isCurrentHref(href, asMetadata(puck.metadata).currentPath)}
-        />
-      ),
+      render: ({ label, href, puck }) => {
+        const { currentPath } = asMetadata(puck.metadata);
+        return (
+          <NavDropdownLink
+            label={label}
+            href={href}
+            active={isActiveHref(href, currentPath)}
+            current={isCurrentHref(href, currentPath)}
+          />
+        );
+      },
     },
   },
 };

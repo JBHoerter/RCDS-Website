@@ -118,19 +118,23 @@ export function NavTab({
 export interface NavDropdownLinkProps {
   label: string;
   href: string;
+  /** The current page is the entry's target or below it. */
+  active?: boolean;
+  /** The current page is exactly the entry's target. */
   current?: boolean;
 }
 
 export function NavDropdownLink({
   label,
   href,
+  active = false,
   current = false,
 }: NavDropdownLinkProps) {
   return (
     <a
       className="rcds-nav-dropdown__link"
       href={href}
-      aria-current={current ? "page" : undefined}
+      aria-current={current ? "page" : active ? "true" : undefined}
     >
       {label}
     </a>
