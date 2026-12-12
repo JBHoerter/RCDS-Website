@@ -55,6 +55,14 @@ test("every local link, navigation target and asset resolves inside the selected
     );
     if (file !== "suche/index.html")
       assert.doesNotMatch(html, /<script\b/i, file);
+    const currentPath = "/" + path.replace(/\/$/, "");
+    for (const [link, href] of html.matchAll(
+      /<a class="rcds-nav-(?:tab|dropdown__link)" href="([^"]+)"[^>]*>/g,
+    )) {
+      if ((href.replace(/\/+$/, "") || "/") === currentPath) {
+        assert.match(link, /aria-current="page"/, file);
+      }
+    }
     assert.doesNotMatch(html, /<a class="rcds-link-card"(?![^>]* href=)/, file);
     const destinations = [];
     for (const [, target] of html.matchAll(
@@ -77,10 +85,11 @@ test("every local link, navigation target and asset resolves inside the selected
       assert.equal(form.match(/<fieldset disabled/g)?.length ?? 0, count, file);
     }
   }
-  // The search index lists every page and would otherwise mask orphaned pages.
+  // The configured menu must reach all pages without search. Published menus
+  // may intentionally leave sections accessible only from the search index.
   const reachable = new Set(["index.html"]);
   for (const file of reachable) {
-    if (file === "suche/index.html") continue;
+    if (file === "suche/index.html" && !process.env.RCDS_API_URL) continue;
     for (const target of links.get(file)) reachable.add(target);
   }
   assert.deepEqual(
@@ -146,7 +155,6 @@ if (siteId === "tum") {
     const board = await read("vorstand/index.html");
     assert.match(board, /Konstantin Berghausen/);
     assert.match(board, /<table>/);
-    assert.match(board, /href="\/vorstand" aria-current="page"/);
     assert.ok(!files.includes("landesvorstand/index.html"));
   });
 }
