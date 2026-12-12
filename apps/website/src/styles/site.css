@@ -227,14 +227,17 @@ body {
   grid-column: 1 / -1;
   width: 100%;
 }
-.rcds-directory {
+:is(.rcds-directory, .rcds-contact) {
   grid-template-rows: max-content auto;
 }
 .rcds-directory .rcds-text:first-child:has(+ .rcds-images) p {
   text-align: justify;
+}
+.rcds-directory .rcds-text:first-child:has(+ .rcds-images) p,
+.rcds-contact .rcds-text:first-child:has(+ .rcds-images) p {
   margin-bottom: 1em;
 }
-.rcds-directory .rcds-text:first-child + .rcds-images {
+:is(.rcds-directory, .rcds-contact) .rcds-text:first-child + .rcds-images {
   order: 0;
 }
 @media (width > 54rem) {

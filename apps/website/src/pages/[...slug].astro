@@ -47,6 +47,10 @@ const { page, site, navigation, pageMetadata, searchPages } = Astro.props;
 const home = page.pathname === "/";
 const chapterDirectory =
   site.id === "bayern" && page.pathname === "/hochschulgruppen";
+const bayernContact =
+  site.id === "bayern" &&
+  page.pathname === "/kontakt" &&
+  import.meta.env.RCDS_DEMO !== "true";
 const hasContactForm = page.content.content.some(
   (block) => block.type === "Form" && block.props.preset === "contact",
 );
@@ -83,9 +87,11 @@ const canonical =
             ? site.hero && site.id !== "bamberg"
             : page.pathname === "/landesvorstand" ||
               page.pathname === "/verband/landesausschuss" ||
-              chapterDirectory,
+              chapterDirectory ||
+              bayernContact,
           "rcds-board": page.pathname === "/landesvorstand",
           "rcds-directory": chapterDirectory,
+          "rcds-contact": bayernContact,
         },
       ]}
     >
