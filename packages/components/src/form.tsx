@@ -1,5 +1,5 @@
 import type { ComponentConfig, Fields } from "@puckeditor/core";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { EntryDetails, type PageDetails } from "./collections";
 import { illustrationField } from "./media";
 import type { PageMetadata } from "./puck-config";
@@ -28,7 +28,10 @@ export type FormProps = {
   questions?: Question[];
   nameRequired?: boolean;
   mandate?: string;
+  showPreviewNote?: boolean;
+  noticeHeading?: string;
   notice?: string;
+  submitLabel?: string;
   confirmation?: string;
 };
 
@@ -107,7 +110,14 @@ function formFields(
         required: { type: "radio", label: "Pflichtfeld", options: yesNo },
       },
     },
+    showPreviewNote: {
+      type: "radio",
+      label: "Vorschauhinweis anzeigen",
+      options: yesNo,
+    },
+    noticeHeading: { type: "text", label: "Überschrift zum Datenschutz" },
     notice: { type: "textarea", label: "Einwilligung zum Datenschutz" },
+    submitLabel: { type: "text", label: "Beschriftung der Schaltfläche" },
     confirmation: { type: "textarea", label: "Bestätigung nach dem Absenden" },
   };
 }
@@ -186,9 +196,10 @@ function Control({
   type = "text",
   required = true,
   options,
-}: InputSpec) {
+  caption,
+}: InputSpec & { caption?: ReactNode }) {
   const attrs = { name, required };
-  const caption = (
+  const labelContent = caption ?? (
     <span>
       {label}
       {required && " *"}
@@ -198,12 +209,12 @@ function Control({
     return (
       <label className="rcds-check">
         <input type="checkbox" {...attrs} />
-        {caption}
+        {labelContent}
       </label>
     );
   return (
     <label>
-      {caption}
+      {labelContent}
       {type === "textarea" ? (
         <textarea {...attrs} rows={4} />
       ) : type === "select" ? (
@@ -245,6 +256,7 @@ export function FormPreview({
   const preset = presets.find((item) => item.value === config.preset);
   const heading =
     config.heading || (eventTitle ? `Anmeldung: ${eventTitle}` : preset?.label);
+  const notice = config.notice || privacyText;
   return (
     <section
       className={`rcds-block rcds-form${eventDetails || config.banner ? " rcds-form--event" : ""}`}
@@ -270,10 +282,12 @@ export function FormPreview({
       ) : (
         config.introduction && <p>{config.introduction}</p>
       )}
-      <p className="rcds-preview-note">
-        Vorschau mit Beispieldaten. Angaben werden weder gespeichert noch
-        versendet.
-      </p>
+      {config.showPreviewNote !== false && (
+        <p className="rcds-preview-note">
+          Vorschau mit Beispieldaten. Angaben werden weder gespeichert noch
+          versendet.
+        </p>
+      )}
       {isEvent && !eventTitle && <p>Bitte einen Termin auswählen.</p>}
       {confirmed ? (
         <div role="status">
@@ -299,11 +313,22 @@ export function FormPreview({
             ))}
             <Control
               name="privacy"
-              label={config.notice || privacyText}
+              label={notice}
+              caption={
+                config.noticeHeading ? (
+                  <span>
+                    <strong>Pflichtfeld {config.noticeHeading}*</strong>
+                    {"\n"}
+                    {notice}
+                  </span>
+                ) : undefined
+              }
               type="checkbox"
             />
             <button type="submit">
-              {interactive ? "Bestätigung testen" : "Absenden"}
+              {interactive
+                ? "Bestätigung testen"
+                : config.submitLabel || "Absenden"}
             </button>
           </fieldset>
         </form>
@@ -333,6 +358,7 @@ export const formConfig: ComponentConfig<FormProps> = {
         options: "Mitglied\nInteressent/in",
       },
     ],
+    showPreviewNote: true,
     notice: privacyText,
     confirmation: confirmationText,
   },
