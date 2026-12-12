@@ -245,6 +245,9 @@ body {
 .rcds-editorial-intro .rcds-text:first-child + .rcds-images {
   order: 0;
 }
+.rcds-press .rcds-text:first-child + .rcds-images {
+  max-width: 20rem;
+}
 @media (width > 54rem) {
   .rcds-split:not(.rcds-home) {
     --intro-layout: grid;

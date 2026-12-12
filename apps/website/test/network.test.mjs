@@ -227,12 +227,15 @@ if (siteId === "bayern") {
       /<li[^>]*data-index="[^"]*geschichte des rcds[^"]*"[^>]*><a href="\/geschichte-des-rcds"[^>]*>RCDS in Bayern e\.V\. – Die Anfänge<\/a>/i,
     );
   });
-  test("press opens with the signed introduction and no photo", async () => {
+  test("press opens with the signed introduction and Lea's portrait", async () => {
     const press = await read("presse/index.html");
     const intro = press
       .split('<section class="rcds-block rcds-list')[0]
       .split("<main")[1];
-    assert.match(intro, /class="rcds-main rcds-split rcds-editorial-intro"/);
+    assert.match(
+      intro,
+      /class="rcds-main rcds-split rcds-editorial-intro rcds-press"/,
+    );
     assert.match(
       intro,
       /<h1>Wir erheben unsere Stimme für Bayerns Studenten!<\/h1>/,
@@ -245,7 +248,10 @@ if (siteId === "bayern") {
       intro,
       /<p><em>Lea<\/em><\/p><p><em>Pressesprecherin des RCDS in Bayern e\.V\.<\/em><\/p>/,
     );
-    assert.doesNotMatch(intro, /<img\b/);
+    assert.match(
+      intro,
+      /<img[^>]+src="\/bayern\/lea-borawski\.webp" alt="Lea Borawski, Pressesprecherin"/,
+    );
     assert.match(press, /<h2>Pressemitteilungen<\/h2>/);
     assert.match(
       press,
