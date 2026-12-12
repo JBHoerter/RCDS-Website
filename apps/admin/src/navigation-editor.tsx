@@ -82,6 +82,21 @@ export function NavigationEditor({
   const [saveStatus, setSaveStatus] = useState<SaveStatus>("saved");
   const [notice, setNotice] = useState<string>();
   const [tabCount, setTabCount] = useState(0);
+  // The tab limit applies to tabs only; dropdown entries can always be added.
+  const config = useMemo(() => {
+    const canAdd = tabCount < MAX_NAV_TABS;
+    const { NavTab } = navigationConfig.components;
+    return {
+      ...navigationConfig,
+      components: {
+        ...navigationConfig.components,
+        NavTab: {
+          ...NavTab,
+          permissions: { insert: canAdd, duplicate: canAdd },
+        },
+      },
+    };
+  }, [tabCount]);
 
   const lastSaved = useRef<{
     json: string;
@@ -233,7 +248,6 @@ export function NavigationEditor({
     );
   }
 
-  const canAdd = tabCount < MAX_NAV_TABS;
   const currentId = lastSaved.current?.revision.id;
 
   return (
@@ -266,10 +280,9 @@ export function NavigationEditor({
       {notice && <p role="status">{notice}</p>}
       <Puck
         key={editor.key}
-        config={navigationConfig}
+        config={config}
         data={editor.data}
         metadata={metadata}
-        permissions={{ insert: canAdd, duplicate: canAdd }}
         viewports={VIEWPORTS}
         headerTitle={`Navigation · ${site.name}`}
         onChange={handleChange}

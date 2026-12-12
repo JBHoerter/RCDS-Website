@@ -82,10 +82,23 @@
 
 .rcds-main-nav {
   display: flex;
-  align-items: center;
+  align-items: stretch;
   gap: 30px;
   height: 100%;
   padding-left: calc(var(--rcds-logo-h) * var(--rcds-logo-wordmark-x));
+}
+
+/* Spans the full bar height so the dropdown meets the bar's lower edge; the editor wraps each tab. */
+.rcds-main-nav > * {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+}
+
+.rcds-nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
 }
 
 .rcds-nav-tab {
@@ -109,7 +122,9 @@
   outline: none;
 }
 
-.rcds-nav-tab[aria-current="page"]::before {
+.rcds-nav-tab[aria-current]::before,
+.rcds-nav-item:has(.rcds-nav-dropdown__link[aria-current])
+  > .rcds-nav-tab::before {
   content: "";
   position: absolute;
   top: 50%;
@@ -121,7 +136,9 @@
   clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
 }
 
-.rcds-nav-tab[aria-current="page"]::after {
+.rcds-nav-tab[aria-current]::after,
+.rcds-nav-item:has(.rcds-nav-dropdown__link[aria-current])
+  > .rcds-nav-tab::after {
   content: "";
   position: absolute;
   right: 0;
@@ -129,6 +146,60 @@
   left: 0;
   height: 2px;
   background: var(--rcds-secondary);
+}
+
+.rcds-nav-dropdown {
+  position: absolute;
+  top: 100%;
+  left: -16px;
+  z-index: 4;
+  display: none;
+  min-width: calc(100% + 32px);
+  padding: 6px 0;
+  background: #fff;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+}
+
+.rcds-nav-dropdown:empty {
+  padding: 0;
+}
+
+.rcds-nav-item:hover > .rcds-nav-dropdown:not(:empty),
+.rcds-nav-item:focus-within > .rcds-nav-dropdown:not(:empty),
+.rcds-nav-item--open > .rcds-nav-dropdown {
+  display: block;
+}
+
+.rcds-nav-dropdown__link {
+  position: relative;
+  display: block;
+  padding: 8px 16px;
+  color: var(--rcds-primary);
+  font-family: "Roboto", sans-serif;
+  font-size: 15px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.rcds-nav-dropdown__link:hover,
+.rcds-nav-dropdown__link:focus-visible {
+  background: color-mix(in srgb, var(--rcds-secondary) 22%, #fff);
+  outline: none;
+}
+
+.rcds-nav-dropdown__link[aria-current]::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 0;
+  width: 3px;
+  background: var(--rcds-secondary);
+}
+
+/* An empty dropdown stays a visible drop target while its tab is selected in the editor. */
+.rcds-header--editing .rcds-nav-dropdown {
+  min-height: 40px;
 }
 
 /* Secondary-blue stripe left of the search and fill to the viewport edge right of it. */
