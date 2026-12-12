@@ -8,7 +8,10 @@
     "typecheck": "tsc"
   },
   "dependencies": {
-    "@puckeditor/core": "0.24.2"
+    "@fontsource/open-sans": "^5.3.1",
+    "@fontsource/roboto": "^5.3.1",
+    "@puckeditor/core": "0.24.2",
+    "@rcds/contracts": "workspace:*"
   },
   "peerDependencies": {
     "react": "^19.0.0"

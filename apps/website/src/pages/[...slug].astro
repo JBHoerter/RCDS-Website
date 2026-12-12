@@ -1,10 +1,12 @@
 ---
 import type { GetStaticPaths } from "astro";
 import { Render } from "@puckeditor/core";
-import { puckConfig } from "@rcds/components";
+import { navigationConfig, puckConfig } from "@rcds/components";
 import { fixtureSites } from "../../../../fixtures/sites";
+import { loadPublishedNavigation } from "../published-navigation";
+import "../styles/site.css";
 
-export const getStaticPaths = (() => {
+export const getStaticPaths = (async () => {
   const siteId = import.meta.env.SITE_ID ?? "bayern";
   const snapshot = fixtureSites.find(({ site }) => site.id === siteId);
 
@@ -14,13 +16,15 @@ export const getStaticPaths = (() => {
     );
   }
 
+  const navigation = await loadPublishedNavigation(snapshot);
+
   return snapshot.pages.map((page) => ({
     params: { slug: page.pathname.slice(1) || undefined },
-    props: { page, site: snapshot.site },
+    props: { page, site: snapshot.site, navigation },
   }));
 }) satisfies GetStaticPaths;
 
-const { page, site } = Astro.props;
+const { page, site, navigation } = Astro.props;
 ---
 
 <!doctype html>
@@ -31,7 +35,16 @@ const { page, site } = Astro.props;
     <title>{page.title}</title>
   </head>
   <body>
-    <main>
+    <Render
+      config={navigationConfig}
+      data={navigation}
+      metadata={{
+        branding: site.branding,
+        currentPath: page.pathname,
+        linkTargets: [],
+      }}
+    />
+    <main class="rcds-main">
       <h1>{page.title}</h1>
       <Render config={puckConfig} data={page.content} />
     </main>

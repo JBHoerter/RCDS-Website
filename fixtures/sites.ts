@@ -1,51 +1,167 @@
-import type { DemoPageData } from "@rcds/components";
-import type { SiteSnapshot } from "@rcds/contracts";
+import type { DemoPageData, NavigationData } from "@rcds/components";
+import type { PageSnapshot, SiteBranding, SiteSnapshot } from "@rcds/contracts";
 
-export const fixtureSites: readonly SiteSnapshot<DemoPageData>[] = [
+const bayernBranding: SiteBranding = {
+  logo: {
+    src: "/branding/rcds-bayern.svg",
+    alt: "RCDS Bayern",
+    aspectRatio: 1.6306,
+    barStart: 0.7022,
+    wordmarkX: 0.8694,
+  },
+  colors: { primary: "#3060aa", secondary: "#86bbe6" },
+};
+
+function page(
+  pathname: `/${string}`,
+  title: string,
+  id: string,
+  heading: string,
+  text: string,
+): PageSnapshot<DemoPageData> {
+  return {
+    pathname,
+    title,
+    content: {
+      root: { props: {} },
+      content: [{ type: "TextBlock", props: { id, heading, text } }],
+    },
+  };
+}
+
+function navigation(
+  siteId: string,
+  tabs: readonly [label: string, href: string][],
+): NavigationData {
+  return {
+    root: {
+      props: {
+        tabs: tabs.map(([label, href], index) => ({
+          type: "NavTab",
+          props: { id: `${siteId}-tab-${index + 1}`, label, href },
+        })),
+      },
+    },
+    content: [],
+  };
+}
+
+export const fixtureSites: readonly SiteSnapshot<
+  DemoPageData,
+  NavigationData
+>[] = [
   {
     schemaVersion: 1,
-    site: { id: "bayern", name: "Beispiel: Landesverband", language: "de" },
+    site: {
+      id: "bayern",
+      name: "Beispiel: Landesverband",
+      language: "de",
+      branding: bayernBranding,
+      externalLinks: [
+        { label: "RCDS Bundesverband", url: "https://www.rcds.de/" },
+      ],
+    },
     pages: [
-      {
-        pathname: "/",
-        title: "Entwicklungsbeispiel Bayern",
-        content: {
-          root: { props: {} },
-          content: [
-            {
-              type: "TextBlock",
-              props: {
-                id: "bayern-text",
-                heading: "Demo für den Landesverband",
-                text: "Dieser Text stammt aus den lokalen Beispieldaten\nfür Bayern.",
-              },
-            },
-          ],
-        },
-      },
+      page(
+        "/",
+        "Entwicklungsbeispiel Bayern",
+        "bayern-text",
+        "Demo für den Landesverband",
+        "Dieser Text stammt aus den lokalen Beispieldaten\nfür Bayern.",
+      ),
+      page(
+        "/ueber-den-rcds",
+        "Über den RCDS",
+        "bayern-about-text",
+        "Über den RCDS",
+        "Beispielseite für die Navigation.",
+      ),
+      page(
+        "/verband",
+        "Verband",
+        "bayern-association-text",
+        "Verband",
+        "Beispielseite für die Navigation.",
+      ),
+      page(
+        "/termine",
+        "Termine",
+        "bayern-events-text",
+        "Termine",
+        "Beispielseite für die Navigation.",
+      ),
+      page(
+        "/presse",
+        "Presse",
+        "bayern-press-text",
+        "Presse",
+        "Beispielseite für die Navigation.",
+      ),
+      page(
+        "/kontakt",
+        "Kontakt",
+        "bayern-contact-text",
+        "Kontakt",
+        "Beispielseite für die Navigation.",
+      ),
+      page(
+        "/mitglied-werden",
+        "Werde Mitglied",
+        "bayern-join-text",
+        "Werde Mitglied",
+        "Beispielseite für die Navigation.",
+      ),
     ],
+    navigation: navigation("bayern", [
+      ["Über den RCDS", "/ueber-den-rcds"],
+      ["Verband", "/verband"],
+      ["Termine", "/termine"],
+      ["Presse", "/presse"],
+      ["Kontakt", "/kontakt"],
+      ["Werde Mitglied", "/mitglied-werden"],
+    ]),
   },
   {
     schemaVersion: 1,
-    site: { id: "tum", name: "Beispiel: Hochschulgruppe TUM", language: "de" },
+    site: {
+      id: "tum",
+      name: "Beispiel: Hochschulgruppe TUM",
+      language: "de",
+      // Development placeholder until the group has its own branding.
+      branding: bayernBranding,
+      externalLinks: [
+        { label: "RCDS Bayern", url: "https://www.rcds-bayern.de/" },
+        { label: "TUM", url: "https://www.tum.de/" },
+      ],
+    },
     pages: [
-      {
-        pathname: "/",
-        title: "Entwicklungsbeispiel TUM",
-        content: {
-          root: { props: {} },
-          content: [
-            {
-              type: "TextBlock",
-              props: {
-                id: "tum-text",
-                heading: "Demo für die Hochschulgruppe TUM",
-                text: "Dieser Text stammt aus den lokalen Beispieldaten\nfür TUM.",
-              },
-            },
-          ],
-        },
-      },
+      page(
+        "/",
+        "Entwicklungsbeispiel TUM",
+        "tum-text",
+        "Demo für die Hochschulgruppe TUM",
+        "Dieser Text stammt aus den lokalen Beispieldaten\nfür TUM.",
+      ),
+      page(
+        "/team",
+        "Team",
+        "tum-team-text",
+        "Team",
+        "Beispielseite für die Navigation.",
+      ),
+      page(
+        "/termine",
+        "Termine",
+        "tum-events-text",
+        "Termine",
+        "Beispielseite für die Navigation.",
+      ),
     ],
+    navigation: navigation("tum", [
+      ["Start", "/"],
+      ["Team", "/team"],
+      ["Termine", "/termine"],
+      ["RCDS Bayern", "https://www.rcds-bayern.de/"],
+    ]),
   },
 ];

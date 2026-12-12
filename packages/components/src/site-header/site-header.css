@@ -1,0 +1,208 @@
+.rcds-header {
+  --rcds-logo-h: 140px;
+  --rcds-logo-top: 16px;
+  --rcds-logo-bar-below: 6px;
+  --rcds-container: 1240px;
+  --rcds-search-zone: 370px;
+  --rcds-search-width: 270px;
+  --rcds-top-h: round(
+    down,
+    calc(
+      var(--rcds-logo-top) + var(--rcds-logo-h) * var(--rcds-logo-bar-start)
+    ),
+    1px
+  );
+  --rcds-nav-h: calc(
+    var(--rcds-logo-top) + var(--rcds-logo-h) + var(--rcds-logo-bar-below) -
+      var(--rcds-top-h)
+  );
+  --rcds-slant: calc(var(--rcds-nav-h) * 0.8);
+
+  position: relative;
+  font-family: "Open Sans", sans-serif;
+}
+
+.rcds-header *,
+.rcds-header *::before,
+.rcds-header *::after {
+  box-sizing: border-box;
+}
+
+.rcds-header__container {
+  position: relative;
+  width: min(var(--rcds-container), 100% - 48px);
+  height: 100%;
+  margin-inline: auto;
+}
+
+.rcds-header__top {
+  height: var(--rcds-top-h);
+  background: #fff;
+}
+
+.rcds-header__logo {
+  position: absolute;
+  top: var(--rcds-logo-top);
+  left: 0;
+  z-index: 3;
+  display: block;
+  width: calc(var(--rcds-logo-h) * var(--rcds-logo-aspect));
+  height: var(--rcds-logo-h);
+}
+
+.rcds-header__logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.rcds-header__bar {
+  position: relative;
+  height: var(--rcds-nav-h);
+  background: var(--rcds-primary);
+  overflow-x: clip;
+}
+
+/* Shadow cast by the white bar onto the blue bar; the logo stays above it. */
+.rcds-header__bar::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 2;
+  height: 10px;
+  background: linear-gradient(rgba(0, 0, 0, 0.32), rgba(0, 0, 0, 0));
+  pointer-events: none;
+}
+
+.rcds-header__nav {
+  height: 100%;
+}
+
+.rcds-main-nav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  height: 100%;
+  padding-left: calc(var(--rcds-logo-h) * var(--rcds-logo-wordmark-x));
+}
+
+.rcds-nav-tab {
+  position: relative;
+  display: block;
+  padding: 4px 0;
+  color: #fff;
+  font-family: "Roboto", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.12s;
+}
+
+.rcds-nav-tab:hover,
+.rcds-nav-tab:focus-visible {
+  color: var(--rcds-secondary);
+  outline: none;
+}
+
+.rcds-nav-tab[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -16px;
+  width: 7px;
+  height: 9px;
+  background: var(--rcds-secondary);
+  transform: translateY(-50%);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+.rcds-nav-tab[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -3px;
+  left: 0;
+  height: 2px;
+  background: var(--rcds-secondary);
+}
+
+/* Secondary-blue stripe left of the search and fill to the viewport edge right of it. */
+.rcds-header__search-flank {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(100% - var(--rcds-search-zone));
+  width: calc(var(--rcds-search-zone) + (100vw - 100%) / 2);
+  background: var(--rcds-secondary);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, var(--rcds-slant) 100%);
+}
+
+.rcds-header__search-wrap {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(100% - var(--rcds-search-zone) + 22px);
+  z-index: 1;
+  width: calc(var(--rcds-search-width) + var(--rcds-slant));
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.3));
+  clip-path: inset(0 -20px -20px -20px);
+}
+
+.rcds-header__search {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  margin: 0;
+  padding: 0 calc(var(--rcds-slant) + 14px) 0 calc(var(--rcds-slant) + 26px);
+  background: #fff;
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--rcds-slant)) 0,
+    100% 100%,
+    var(--rcds-slant) 100%
+  );
+}
+
+.rcds-header__search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--rcds-primary);
+  font: inherit;
+  font-size: 15px;
+  outline: none;
+}
+
+.rcds-header__search input::placeholder {
+  color: #7f9ccb;
+}
+
+.rcds-header__search button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #8a8a8a;
+  cursor: pointer;
+}
+
+.rcds-header__search button:hover {
+  color: var(--rcds-primary);
+}
+
+/* In the editor only the tabs can be selected or dragged. */
+.rcds-header--editing .rcds-header__top,
+.rcds-header--editing .rcds-header__logo,
+.rcds-header--editing .rcds-header__search-flank,
+.rcds-header--editing .rcds-header__search-wrap {
+  pointer-events: none;
+  user-select: none;
+}

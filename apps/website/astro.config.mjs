@@ -3,5 +3,6 @@ import { defineConfig } from "astro/config";
 
 export default defineConfig({
   output: "static",
+  publicDir: "../../fixtures/media",
   integrations: [react()],
 });

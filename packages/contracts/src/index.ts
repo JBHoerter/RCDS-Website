@@ -1,7 +1,34 @@
+export interface SiteLogo {
+  src: string;
+  alt: string;
+  /** Width divided by height of the logo file. */
+  aspectRatio: number;
+  /** Fraction of the logo height at which the navigation bar begins. */
+  barStart: number;
+  /** Fraction of the logo height at which the wordmark begins horizontally; the tabs align to it. */
+  wordmarkX: number;
+}
+
+export interface SiteBranding {
+  logo: SiteLogo;
+  colors: {
+    primary: string;
+    secondary: string;
+  };
+}
+
+/** A preconfigured link target outside the site that editors may choose. */
+export interface ExternalLink {
+  label: string;
+  url: string;
+}
+
 export interface Site {
   id: string;
   name: string;
   language: string;
+  branding: SiteBranding;
+  externalLinks: readonly ExternalLink[];
 }
 
 export interface PageSnapshot<Content = unknown> {
@@ -10,8 +37,9 @@ export interface PageSnapshot<Content = unknown> {
   content: Content;
 }
 
-export interface SiteSnapshot<Content = unknown> {
+export interface SiteSnapshot<Content = unknown, Navigation = unknown> {
   schemaVersion: 1;
   site: Site;
   pages: readonly PageSnapshot<Content>[];
+  navigation: Navigation;
 }

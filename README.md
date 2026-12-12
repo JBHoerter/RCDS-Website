@@ -2,7 +2,7 @@
 
 This monorepo is the technical foundation for independent public sites for RCDS Bayern and its university groups. One implementation serves all sites: the Astro app builds a separate static site for the selected group, one React/Puck admin app edits content, and one Rust/Axum API will eventually manage it. The shared React components render in both Puck and Astro.
 
-This is a development demo, not the new website or its design. All content comes from local fixtures; the admin and API are not connected.
+This is a development demo. Page content comes from local fixtures. The site header (logo, navigation tabs and a search placeholder) is the first agreed design element. Its navigation is edited in the admin, stored as revisions by the API, and can be built into the website from the published revision.
 
 ## Local development
 
@@ -15,14 +15,26 @@ pnpm install
 
 Run the apps in separate terminals from the repository root:
 
-| Command                        | Local URL                      | Purpose                                                                                      |
-| ------------------------------ | ------------------------------ | -------------------------------------------------------------------------------------------- |
-| `pnpm dev:website`             | <http://localhost:4321>        | Astro website for the default `bayern` fixture                                               |
-| `SITE_ID=tum pnpm dev:website` | <http://localhost:4321>        | Same app for the `tum` fixture; stop the first server before switching                       |
-| `pnpm dev:admin`               | <http://localhost:5173>        | One Puck editor with a selector for both fixtures                                            |
-| `pnpm dev:api`                 | <http://127.0.0.1:3001/health> | Axum health endpoint returning `{"status":"ok"}`; override the bind address using `API_ADDR` |
+| Command                        | Local URL                      | Purpose                                                                                    |
+| ------------------------------ | ------------------------------ | ------------------------------------------------------------------------------------------ |
+| `pnpm dev:website`             | <http://localhost:4321>        | Astro website for the default `bayern` fixture                                             |
+| `SITE_ID=tum pnpm dev:website` | <http://localhost:4321>        | Same app for the `tum` fixture; stop the first server before switching                     |
+| `pnpm dev:admin`               | <http://localhost:5173>        | Puck editor with a selector for both fixtures; proxies `/api` to the API                   |
+| `pnpm dev:api`                 | <http://127.0.0.1:3001/health> | Axum API; override the bind address using `API_ADDR` and the database using `DATABASE_URL` |
 
-To try the integration, choose a fixture in the editor and change the Textblock heading or text. Puck's **Publish** button only exposes the resulting JSON under **Lokales JSON-Ergebnis (nicht veröffentlicht)**. It does not save, deploy, or change the website. To see that edit on the public site, manually replace the chosen fixture page's `content` in [fixtures/sites.ts](fixtures/sites.ts) with the JSON, then build that site.
+### Navigation
+
+Start the API and the admin. The **Navigation** area shows the site header in its fixed position. Only the tabs can be selected: edit a tab's label, choose its target from the site's pages or the external links configured for the site (`externalLinks` in [fixtures/sites.ts](fixtures/sites.ts)), drag it within the bar, or add a **Tab** block, up to seven. Every change is saved as a new revision after a short pause; nothing is ever overwritten. **Versionen** lists all revisions of the site's navigation, and **Wiederherstellen** copies an older revision as the newest one. **Publish** marks the current revision as live.
+
+The API stores revisions in SQLite, by default in `rcds.sqlite3` in the working directory (`DATABASE_URL=sqlite://path/to/file.sqlite3` to change it). There is no authentication yet. To build a site with its published navigation, pass the API URL; without it, or before the first publication, the build uses the fixture navigation:
+
+```sh
+RCDS_API_URL=http://127.0.0.1:3001 SITE_ID=bayern pnpm build:website
+```
+
+### Page content
+
+To try page editing, open **Startseite**, choose a fixture and change the Textblock heading or text. Puck's **Publish** button only exposes the resulting JSON under **Lokales JSON-Ergebnis (nicht veröffentlicht)**. It does not save, deploy, or change the website. To see that edit on the public site, manually replace the chosen fixture page's `content` in [fixtures/sites.ts](fixtures/sites.ts) with the JSON, then build that site.
 
 ## Build and check
 
@@ -45,8 +57,8 @@ Website builds write to `apps/website/dist/`. Each build replaces that output; c
 | ---------------------- | -------------------------------------------------------------- |
 | `apps/website/`        | Astro static public-site generator                             |
 | `apps/admin/`          | Vite, React, and Puck development editor                       |
-| `services/api/`        | Rust/Axum API scaffold                                         |
+| `services/api/`        | Rust/Axum API with SQLite revision storage                     |
 | `packages/components/` | Shared React components and Puck configuration                 |
 | `packages/contracts/`  | Renderer-independent site and content snapshot types           |
-| `fixtures/`            | Development site and page data                                 |
+| `fixtures/`            | Development site, page and navigation data, and media          |
 | `docs/`                | [Architecture](docs/architecture.md) and development decisions |
