@@ -1,6 +1,12 @@
-import type { Config, Data, Slot } from "@puckeditor/core";
+import { createUsePuck } from "@puckeditor/core";
+import type { Config, Data, Slot, SlotComponent } from "@puckeditor/core";
 import type { PageSnapshot, Site, SiteBranding } from "@rcds/contracts";
-import { NavTab, SiteHeader } from "./site-header/site-header";
+import {
+  NavDropdownLink,
+  NavTab,
+  SiteHeader,
+  type NavTabProps,
+} from "./site-header/site-header";
 
 export const MAX_NAV_TABS = 7;
 
@@ -17,13 +23,19 @@ export interface NavigationMetadata {
   linkTargets: readonly LinkTarget[];
 }
 
-interface NavTabFields {
+interface NavLinkFields {
   label: string;
   href: string;
 }
 
+interface NavTabFields extends NavLinkFields {
+  /** Entries of the dropdown menu that opens on hover; empty for none. */
+  items: Slot;
+}
+
 type NavigationComponents = {
   NavTab: NavTabFields;
+  NavDropdownItem: NavLinkFields;
 };
 
 type NavigationRoot = {
@@ -34,6 +46,18 @@ export type NavigationData = Data<NavigationComponents, NavigationRoot>;
 
 function asMetadata(metadata: object): NavigationMetadata {
   return metadata as NavigationMetadata;
+}
+
+function normalizePath(path: string): string {
+  return path === "/" ? path : path.replace(/\/+$/, "");
+}
+
+export function isCurrentHref(href: string, currentPath?: string): boolean {
+  return (
+    !!currentPath &&
+    href.startsWith("/") &&
+    normalizePath(href) === normalizePath(currentPath)
+  );
 }
 
 export function isActiveHref(href: string, currentPath?: string): boolean {
@@ -70,27 +94,100 @@ export const navigationConfig: Config<{
       label: "Tab",
       fields: {
         label: { type: "text", label: "Beschriftung" },
-        href: { type: "select", label: "Ziel", options: [] },
+        href: linkField(),
+        items: {
+          type: "slot",
+          label: "Dropdown-Einträge",
+          allow: ["NavDropdownItem"],
+        },
       },
       resolveFields: (_data, { fields, metadata }) => ({
         ...fields,
-        href: {
-          type: "select",
-          label: "Ziel",
-          options: [...asMetadata(metadata).linkTargets],
-        },
+        href: linkField(metadata),
       }),
-      defaultProps: { label: "Neuer Tab", href: "/" },
+      defaultProps: { label: "Neuer Tab", href: "/", items: [] },
+      render: ({ id, label, href, items, puck }) => {
+        const { currentPath } = asMetadata(puck.metadata);
+        const props: EditableNavTabProps = {
+          id,
+          label,
+          href,
+          active: isActiveHref(href, currentPath),
+          current: isCurrentHref(href, currentPath),
+          items,
+        };
+        return puck.isEditing ? (
+          <EditableNavTab {...props} />
+        ) : (
+          <NavTab {...props}>
+            <Items items={items} />
+          </NavTab>
+        );
+      },
+    },
+    NavDropdownItem: {
+      label: "Dropdown-Eintrag",
+      fields: {
+        label: { type: "text", label: "Beschriftung" },
+        href: linkField(),
+      },
+      resolveFields: (_data, { fields, metadata }) => ({
+        ...fields,
+        href: linkField(metadata),
+      }),
+      defaultProps: { label: "Neuer Eintrag", href: "/" },
       render: ({ label, href, puck }) => (
-        <NavTab
+        <NavDropdownLink
           label={label}
           href={href}
-          active={isActiveHref(href, asMetadata(puck.metadata).currentPath)}
+          current={isCurrentHref(href, asMetadata(puck.metadata).currentPath)}
         />
       ),
     },
   },
 };
+
+function linkField(metadata?: object) {
+  return {
+    type: "select" as const,
+    label: "Ziel",
+    options: metadata ? [...asMetadata(metadata).linkTargets] : [],
+  };
+}
+
+function Items({ items: Slot }: { items: SlotComponent }) {
+  return <Slot as="div" className="rcds-nav-dropdown" />;
+}
+
+const usePuck = createUsePuck<typeof navigationConfig>();
+
+interface EditableNavTabProps extends Omit<NavTabProps, "children"> {
+  id: string;
+  items: SlotComponent;
+}
+
+/**
+ * Keeps the dropdown open while the tab or one of its entries is selected, so editors can change it,
+ * and opens every dropdown during a drag, so new entries can be dropped into empty ones.
+ */
+function EditableNavTab({ id, items, ...props }: EditableNavTabProps) {
+  const open = usePuck(({ appState, selectedItem, getSelectorForId }) => {
+    if (appState.ui.isDragging) {
+      return true;
+    }
+    const selectedId = selectedItem?.props.id;
+    return (
+      !!selectedId &&
+      (selectedId === id ||
+        getSelectorForId(selectedId)?.zone === `${id}:items`)
+    );
+  });
+  return (
+    <NavTab {...props} open={open}>
+      <Items items={items} />
+    </NavTab>
+  );
+}
 
 export function countNavTabs(data: NavigationData): number {
   return data.root.props?.tabs.length ?? 0;
