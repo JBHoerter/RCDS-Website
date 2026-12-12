@@ -75,7 +75,7 @@ const { wordmark, addressLines, phone, fax, email } = Astro.props.contact;
   .site-footer {
     container-type: inline-size;
     --angle: 19deg;
-    --contact-slant: clamp(4.75rem, 9.5vw, 7rem);
+    --contact-slant: min(clamp(4.75rem, 9.5vw, 7rem), 17%);
     --ink: #1a3157;
     --sky: #91bae2;
     --blue: #3c5fa5;
@@ -96,15 +96,17 @@ const { wordmark, addressLines, phone, fax, email } = Astro.props.contact;
     width: var(--rcds-site-content-width);
     margin-inline: auto;
     display: grid;
-    grid-template-columns: minmax(0, 1.85fr) minmax(19.5rem, 1fr);
+    grid-template-columns: minmax(0, 1.85fr) minmax(min(19.5rem, 40%), 1fr);
     align-items: center;
     gap: clamp(3rem, 8vw, 7rem);
   }
 
   .contact-card {
+    --contact-padding: calc(var(--contact-slant) + 1.75rem);
     position: relative;
     isolation: isolate;
-    padding: 2.6rem calc(var(--contact-slant) + 1.75rem) 2.8rem;
+    padding-block: 2.6rem 2.8rem;
+    padding-inline: min(var(--contact-padding), 20%);
     color: var(--white);
     filter: drop-shadow(0 5px 7px rgb(26 49 87 / 14%));
     transition: filter 200ms ease;
@@ -284,13 +286,14 @@ const { wordmark, addressLines, phone, fax, email } = Astro.props.contact;
     }
     .footer-grid {
       --angle: 9deg;
-      --contact-slant: 1.75rem;
+      --contact-slant: min(1.75rem, 17%);
       grid-template-columns: minmax(0, 1fr);
       gap: 2.4rem;
     }
 
     .contact-card {
-      padding: 2rem clamp(2.25rem, 6vw, 3rem) 2.25rem;
+      --contact-padding: clamp(2.25rem, 6vw, 3rem);
+      padding-block: 2rem 2.25rem;
     }
 
     .footer-nav {

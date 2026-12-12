@@ -98,6 +98,10 @@ test("the shared footer is sky-blue and the page chrome uses the content rails",
   );
   assert.match(
     styles,
+    /\.contact-card\s*\{[^}]*\bpadding-inline:\s*min\(var\(--contact-padding\),\s*20%\)/,
+  );
+  assert.match(
+    styles,
     /\.footer-nav a::?before\s*\{[^}]*\btransform-origin:\s*(?:right bottom|100% 100%)\s*[;}]/,
   );
   assert.match(
