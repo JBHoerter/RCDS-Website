@@ -19,9 +19,19 @@ export function page(
   const content = blocks.map((block, index) => {
     const copy = structuredClone(block);
     copy.props.id = block.type + "-" + (index + 1);
+    if (copy.type === "Columns") {
+      const children = [...copy.props.left, ...copy.props.right];
+      children.forEach((child, i) => {
+        child.props.id = copy.props.id + "-" + child.type + "-" + (i + 1);
+      });
+    }
     return copy;
   });
   return contentPage(pathname, title, content, details);
+}
+
+export function columns(left: Block[], right: Block[]): Block {
+  return { type: "Columns", props: { id: "", left, right } };
 }
 
 export function text(
@@ -75,11 +85,16 @@ export function cards(links: Destination[], action = "Zur Seite"): Block {
 export function profiles(
   people: Props<"People">["people"],
   heading = "",
+  layout: Props<"People">["layout"] = "cards",
 ): Block {
   return {
     type: "People",
-    props: { id: "", layout: "cards", heading, people },
+    props: { id: "", layout, heading, people },
   };
+}
+
+export function board(people: Props<"People">["people"]): Block {
+  return profiles(people, "", "board");
 }
 
 export function downloads(

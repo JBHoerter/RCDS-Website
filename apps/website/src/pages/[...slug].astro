@@ -45,15 +45,19 @@ export const getStaticPaths = (async () => {
 
 const { page, site, navigation, pageMetadata, searchPages } = Astro.props;
 const home = page.pathname === "/";
+const chapterPage =
+  site.id !== "bayern" &&
+  import.meta.env.RCDS_DEMO !== "true" &&
+  !["/", "/suche", "/impressum", "/datenschutz", "/kontakt"].includes(
+    page.pathname,
+  );
 const editorialIntro =
   site.id === "bayern" &&
   ["/hochschulgruppen", "/geschichte-des-rcds", "/presse"].includes(
     page.pathname,
   );
-const bayernContact =
-  site.id === "bayern" &&
-  page.pathname === "/kontakt" &&
-  import.meta.env.RCDS_DEMO !== "true";
+const contact =
+  page.pathname === "/kontakt" && import.meta.env.RCDS_DEMO !== "true";
 const hasContactForm = page.content.content.some(
   (block) => block.type === "Form" && block.props.preset === "contact",
 );
@@ -86,16 +90,17 @@ const canonical =
         "rcds-main",
         {
           "rcds-home": home && site.hero,
+          "rcds-chapter": chapterPage,
           "rcds-split": home
             ? site.hero && site.id !== "bamberg"
             : page.pathname === "/landesvorstand" ||
               page.pathname === "/verband/landesausschuss" ||
               editorialIntro ||
-              bayernContact,
+              contact,
           "rcds-board": page.pathname === "/landesvorstand",
           "rcds-editorial-intro": editorialIntro,
           "rcds-press": editorialIntro && page.pathname === "/presse",
-          "rcds-contact": bayernContact,
+          "rcds-contact": contact,
         },
       ]}
     >
