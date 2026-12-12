@@ -18,6 +18,17 @@ export function imageField(
   };
 }
 
+export function illustrationField(label: string, metadata?: PageMetadata) {
+  return {
+    type: "object",
+    label,
+    objectFields: {
+      src: imageField(metadata),
+      alt: { type: "text", label: "Alternativtext" },
+    },
+  } as const;
+}
+
 const newImage = { src: "", alt: "", caption: "" };
 export type ImagesProps = {
   layout: "grid" | "strip";

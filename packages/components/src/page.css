@@ -356,3 +356,70 @@
   opacity: 0.6;
   cursor: default;
 }
+
+@media (width > 54rem) {
+  .rcds-text--illustrated:has(+ .rcds-form--event) p {
+    font-size: 15px;
+    text-align: justify;
+    hyphens: auto;
+  }
+}
+
+.rcds-form--event {
+  max-width: none;
+  min-width: 0;
+  margin-block: 0;
+  padding-block: clamp(32px, 5vw, 64px);
+}
+
+.rcds-form--event:has(> img) {
+  /* Extend the background past the content edges without widening the page. */
+  --event-background: #e2e2e2;
+  margin-top: clamp(32px, 5vw, 64px);
+  background: var(--event-background);
+  box-shadow: 0 0 0 100vmax var(--event-background);
+  clip-path: inset(0 -100vmax);
+}
+
+.rcds-form--event > img {
+  display: block;
+  width: 100%;
+}
+
+.rcds-content .rcds-form--event > h2 {
+  margin-bottom: 28px;
+  color: var(--rcds-primary);
+  font-size: clamp(24px, 2.3vw, 32px);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  hyphens: auto;
+}
+
+.rcds-form--event > ul {
+  list-style: square;
+  padding-inline-start: 1.4em;
+}
+
+.rcds-form--event .rcds-preview-note {
+  margin-top: 32px;
+}
+
+.rcds-form--event label {
+  min-width: 0;
+  gap: 4px;
+}
+
+.rcds-form--event label > span {
+  font-size: 14px;
+}
+
+.rcds-form--event :is(input:not([type="checkbox"]), textarea, select) {
+  padding: 6px 10px;
+  border-radius: 2px;
+}
+
+.rcds-form--event :is(input, textarea, select):disabled {
+  color: #4c5e75;
+  opacity: 1;
+}

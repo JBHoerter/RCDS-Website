@@ -3,7 +3,7 @@ import type {
   RichText,
   RichtextField,
 } from "@puckeditor/core";
-import { imageField } from "./media";
+import { illustrationField, imageField } from "./media";
 import type { PageMetadata } from "./puck-config";
 
 type Column = { heading: string; values: string };
@@ -30,17 +30,6 @@ export const richTextField = {
     link: { openOnClick: false },
   },
 } satisfies RichtextField;
-
-function illustrationField(metadata?: PageMetadata) {
-  return {
-    type: "object",
-    label: "Bild neben dem Text",
-    objectFields: {
-      src: imageField(metadata),
-      alt: { type: "text", label: "Alternativtext" },
-    },
-  } as const;
-}
 
 function TextTable({ columns }: { columns: Column[] }) {
   const values = columns.map((column) => column.values.split(/\r?\n/));
@@ -77,7 +66,7 @@ export const textConfig: ComponentConfig<TextBlockProps> = {
     heading: { type: "text", label: "Überschrift" },
     body: { ...richTextField, label: "Text" },
     icon: { ...imageField(), label: "Symbol links (optional)" },
-    illustration: illustrationField(),
+    illustration: illustrationField("Bild neben dem Text"),
     attribution: { type: "text", label: "Quelle des Zitats (optional)" },
     columns: {
       type: "array",
@@ -99,7 +88,10 @@ export const textConfig: ComponentConfig<TextBlockProps> = {
   },
   resolveFields: (_, { fields, metadata }) => ({
     ...fields,
-    illustration: illustrationField(metadata as PageMetadata),
+    illustration: illustrationField(
+      "Bild neben dem Text",
+      metadata as PageMetadata,
+    ),
     icon: {
       ...imageField(metadata as PageMetadata),
       label: "Symbol links (optional)",

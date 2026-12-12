@@ -85,7 +85,10 @@ function buildSite(id: SiteId): Snapshot {
       }
       if (block.type === "TextBlock") {
         if (block.props.icon) images.set(block.props.icon, block.props.heading);
-        const illustration = block.props.illustration;
+      }
+      if (block.type === "TextBlock" || block.type === "Form") {
+        const illustration =
+          block.type === "Form" ? block.props.banner : block.props.illustration;
         if (illustration?.src)
           images.set(illustration.src, illustration.alt || page.title);
       }
