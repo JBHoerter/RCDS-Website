@@ -399,8 +399,12 @@ a.rcds-header__logo::after {
     display: block;
     padding-inline-start: 1em;
   }
-  .rcds-header__bar {
+  /* Empty published menus keep the search bar without a toggle. */
+  .rcds-header__bar:has(.rcds-nav-tab) {
     height: auto;
+    .rcds-menu-toggle {
+      display: flex;
+    }
   }
   /* Both controls can overlap the transparent corner of the home link. */
   .rcds-menu-toggle,
@@ -408,7 +412,6 @@ a.rcds-header__logo::after {
     z-index: 4;
   }
   .rcds-menu-toggle {
-    display: flex;
     align-items: center;
     position: relative;
     width: max-content;
