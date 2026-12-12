@@ -24,20 +24,21 @@ export const bayernBranding: SiteBranding = {
 type NavLink = readonly [label: string, href: string];
 
 // Earlier demo revisions share site IDs with Bayern and TUM but use other page paths.
-export function hasMissingPage(
+export function findMissingPageLink(
   data: NavigationData,
   pages: readonly PageSnapshot<unknown>[],
-): boolean {
+) {
   const paths = new Set<string>(pages.map((page) => page.pathname));
   function missing(href: string) {
     return href.startsWith("/") && !paths.has(href.replace(/\/+$/, "") || "/");
   }
-  return (data.root.props?.tabs ?? []).some(
-    ({ props }) =>
-      missing(props.href) ||
-      ("items" in props &&
-        props.items?.some((item) => missing(item.props.href))),
-  );
+  for (const { props } of data.root.props?.tabs ?? []) {
+    if (missing(props.href)) return props;
+    if ("items" in props) {
+      const item = props.items?.find(({ props }) => missing(props.href));
+      if (item) return item.props;
+    }
+  }
 }
 
 export function navigation(

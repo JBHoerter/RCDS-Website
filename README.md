@@ -37,7 +37,7 @@ RCDS_API_URL=http://127.0.0.1:3001 pnpm build:network
 RCDS_API_URL=http://127.0.0.1:3001 SITE_ID=bayern pnpm build:website
 ```
 
-An older demo revision may point to unavailable pages, such as TUM’s former `/team`. The editor and static build use the configured menu when a tab or dropdown references a missing page. The old revision stays in the version history. Publish the replacement menu from the editor to make it the active revision.
+An older revision may point to unavailable pages, such as TUM’s former `/team`. The editor opens the saved menu and identifies the affected entry. Choose a new target or remove the entry before publishing. If an already published menu references a missing page, the static build uses the configured menu.
 
 ### Page content
 

@@ -3,7 +3,7 @@ import { existsSync } from "node:fs";
 import { readFile, readdir } from "node:fs/promises";
 import { test } from "node:test";
 import { domains } from "../../../sites/domains.ts";
-import { hasMissingPage, navigation } from "../../../sites/snapshot.ts";
+import { findMissingPageLink, navigation } from "../../../sites/snapshot.ts";
 
 const siteId = process.env.SITE_ID ?? "bayern";
 const domain = domains[siteId];
@@ -119,35 +119,18 @@ if (siteId === "bayern") {
   });
 }
 if (siteId === "tum") {
-  test("published menus must reference existing pages, including dropdown entries", () => {
+  test("obsolete targets can be repaired without replacing custom tabs or dropdowns", () => {
     const pages = [{ pathname: "/" }, { pathname: "/vorstand" }];
-    assert.equal(
-      hasMissingPage(navigation("tum", [["Team", "/team"]]), pages),
-      true,
-    );
-    assert.equal(
-      hasMissingPage(
-        navigation("tum", [["Start", "/", [["Team", "/team"]]]]),
-        pages,
-      ),
-      true,
-    );
-    assert.equal(
-      hasMissingPage(
-        navigation("tum", [
-          [
-            "Start",
-            "/",
-            [
-              ["Team", "/vorstand/"],
-              ["Bayern", "https://rcds-bayern.de/"],
-            ],
-          ],
-        ]),
-        pages,
-      ),
-      false,
-    );
+    const menu = navigation("tum", [
+      ["Unser Team", "/team", [["Vorsitz", "/team/vorsitz"]]],
+      ["Bayern", "https://rcds-bayern.de/"],
+    ]);
+    const [team] = menu.root.props.tabs;
+    assert.equal(findMissingPageLink(menu, pages)?.label, "Unser Team");
+    team.props.href = "/";
+    assert.equal(findMissingPageLink(menu, pages)?.label, "Vorsitz");
+    team.props.items[0].props.href = "/vorstand/";
+    assert.equal(findMissingPageLink(menu, pages), undefined);
   });
 
   test("TUM carries its own routes and board", async () => {
