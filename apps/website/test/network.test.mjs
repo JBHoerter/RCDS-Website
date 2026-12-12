@@ -227,6 +227,27 @@ if (siteId === "bayern") {
       /<li[^>]*data-index="[^"]*geschichte des rcds[^"]*"[^>]*><a href="\/geschichte-des-rcds"[^>]*>RCDS in Bayern e\.V\. – Die Anfänge<\/a>/i,
     );
   });
+  test("press opens with the signed introduction and no photo", async () => {
+    const press = await read("presse/index.html");
+    const intro = press
+      .split('<section class="rcds-block rcds-list">')[0]
+      .split("<main")[1];
+    assert.match(intro, /class="rcds-main rcds-split rcds-editorial-intro"/);
+    assert.match(
+      intro,
+      /<h1>Wir erheben unsere Stimme für Bayerns Studenten!<\/h1>/,
+    );
+    assert.match(
+      intro,
+      /<a [^>]*href="mailto:presse@rcds-bayern\.de"[^>]*>Mail<\/a>/,
+    );
+    assert.match(
+      intro,
+      /<p><em>Lea<\/em><\/p><p><em>Pressesprecherin des RCDS in Bayern e\.V\.<\/em><\/p>/,
+    );
+    assert.doesNotMatch(intro, /<img\b/);
+    assert.match(press, /<h2>Pressemitteilungen<\/h2>/);
+  });
   test("directory links directly to every chapter domain", async () => {
     const directory = await read("hochschulgruppen/index.html");
     const cards = [

@@ -232,9 +232,16 @@ export const bayern = [
       ],
     ]),
   ]),
-  page("/presse", "Presse", [
+  page("/presse", "Wir erheben unsere Stimme für Bayerns Studenten!", [
     text(
-      '<p>Anfragen und Interviewwünsche nimmt das Presseteam unter <a href="mailto:presse@rcds-bayern.de">presse@rcds-bayern.de</a> entgegen.</p>',
+      "<p>Liebe Freunde des RCDS in Bayern und solche, die es noch werden wollen!</p>" +
+        "<p>Das politische Wirken eines Verbandes lebt nicht zuletzt auch von seiner Pressearbeit. Um studentische Interessen öffentlichkeitswirksam vertreten zu können und ambitionierte Ideen in hochschulpolitische Diskussionen einzubringen, bedarf es einer starken Stimme in den Medien.</p>" +
+        "<p>Es ist uns ein Anliegen, unseren Mitgliedern und all jenen, die sich für unsere Arbeit interessieren, unsere Standpunkte transparent und greifbar zu machen. Nur wer sich in den öffentlichen Diskurs mit Engagement und konstruktiven Konzepten einbringt, kann zum Fortschritt unseres Bildungssystems beitragen. Wir wollen auch weiterhin viel bewegen und machen uns daher für Eure Interessen in der Öffentlichkeit stark.</p>" +
+        '<p>Gerne könnt Ihr uns auch per <a href="mailto:presse@rcds-bayern.de">Mail</a> erreichen.</p>' +
+        "<p>Ich hoffe, Interesse für unsere Arbeit geweckt zu haben und wünschen viel Freude beim Lesen!</p>" +
+        "<p>Liebe Grüße</p>" +
+        "<p><em>Lea</em></p>" +
+        "<p><em>Pressesprecherin des RCDS in Bayern e.V.</em></p>",
     ),
     list("press", "Pressemitteilungen"),
   ]),
