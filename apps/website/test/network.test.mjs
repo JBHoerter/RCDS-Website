@@ -40,7 +40,7 @@ test("each site owns its root and chapter identity", () => {
   );
 });
 
-test("the shared footer has a solid sky-blue background", async () => {
+test("the shared footer is sky-blue and the page chrome uses the content rails", async () => {
   assert.match(home, /<footer class="site-footer"/);
   const css = [
     ...Array.from(
@@ -57,6 +57,35 @@ test("the shared footer has a solid sky-blue background", async () => {
   assert.match(
     css,
     /\.site-footer(?:\[[^\]]+\])?\s*\{[^}]*\bbackground:\s*var\(--sky\)\s*[;}]/,
+  );
+  const styles = css.replace(/\[data-astro-cid-[\w-]+\]/g, "");
+  for (const selector of [
+    "rcds-main",
+    "rcds-header__container",
+    "footer-grid",
+  ]) {
+    assert.match(
+      styles,
+      new RegExp(
+        `\\.${selector}\\s*\\{[^}]*\\bwidth:\\s*var\\(--rcds-site-content-width\\b`,
+      ),
+    );
+  }
+  assert.match(
+    styles,
+    /\.rcds-header__search-wrap\s*\{[^}]*\bright:\s*0(?:px)?\s*[;}]/,
+  );
+  assert.match(
+    styles,
+    /\.contact-card::?before\s*\{[^}]*\bclip-path:\s*polygon\(0(?:px)?\s+0(?:px)?,/,
+  );
+  assert.match(
+    styles,
+    /\.footer-nav a::?before\s*\{[^}]*\btransform-origin:\s*(?:right bottom|100% 100%)\s*[;}]/,
+  );
+  assert.match(
+    styles,
+    /\.footer-nav ul\s*\{[^}]*\bmargin-inline-start:\s*auto\s*[;}]/,
   );
 });
 
