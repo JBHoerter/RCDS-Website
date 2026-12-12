@@ -1,4 +1,5 @@
 .rcds-header {
+  container: rcds-desktop / inline-size;
   --rcds-logo-h: 132px;
   --rcds-logo-top: 16px;
   --rcds-logo-bar-below: 6px;
@@ -346,6 +347,31 @@ a.rcds-header__logo::after {
   color: var(--rcds-primary);
 }
 
+.rcds-submenu {
+  position: relative;
+}
+.rcds-submenu__links {
+  display: none;
+}
+@container rcds-desktop (width > 0px) {
+  .rcds-submenu > a::after {
+    content: " ›";
+  }
+  .rcds-submenu__links {
+    position: absolute;
+    left: 100%;
+    top: 0;
+    max-height: min(445px, 55vh);
+    overflow: auto;
+    background: white;
+    padding: 0;
+    box-shadow: 0 3px 6px #0003;
+  }
+  .rcds-submenu:is(:hover, :focus-within) .rcds-submenu__links {
+    display: block;
+  }
+}
+
 @media (max-width: 81rem) {
   .rcds-header {
     --rcds-search-zone: 255px;
@@ -359,15 +385,29 @@ a.rcds-header__logo::after {
   }
 }
 
+/* The landing page switches with the aspect ratio. Interior pages keep their width breakpoint. */
 @media (max-width: 72rem) {
   .rcds-header:not(.rcds-header--editing) {
     --rcds-logo-h: 110px;
     --rcds-search-zone: min(54vw, 320px);
     --rcds-search-width: calc(var(--rcds-search-zone) - 55px);
   }
+  .rcds-header:not(.rcds-header--editing, :has(.rcds-hero)) {
+    container-name: rcds-mobile;
+  }
+}
 
-  .rcds-header:not(.rcds-header--editing) .rcds-header__bar {
+@container rcds-mobile (width > 0px) {
+  .rcds-submenu__links {
+    display: block;
+    padding-inline-start: 1em;
+  }
+  /* Empty published menus keep the search bar without a toggle. */
+  .rcds-header__bar:has(.rcds-nav-tab) {
     height: auto;
+    .rcds-menu-toggle {
+      display: flex;
+    }
   }
   /* Both controls can overlap the transparent corner of the home link. */
   .rcds-menu-toggle,
@@ -375,7 +415,6 @@ a.rcds-header__logo::after {
     z-index: 4;
   }
   .rcds-menu-toggle {
-    display: flex;
     align-items: center;
     position: relative;
     width: max-content;

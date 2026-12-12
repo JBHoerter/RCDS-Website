@@ -61,6 +61,11 @@ const { wordmark, addressLines, phone, fax, email } = Astro.props.contact;
         <li>
           <a href="/datenschutz">Datenschutz</a>
         </li>
+        {Astro.props.contact.links?.map(({ label, url }) => (
+          <li>
+            <a href={url}>{label}</a>
+          </li>
+        ))}
       </ul>
     </nav>
   </div>
@@ -68,6 +73,7 @@ const { wordmark, addressLines, phone, fax, email } = Astro.props.contact;
 
 <style>
   .site-footer {
+    container-type: inline-size;
     --angle: 19deg;
     --contact-slant: clamp(4.75rem, 9.5vw, 7rem);
     --ink: #1a3157;
@@ -258,16 +264,27 @@ const { wordmark, addressLines, phone, fax, email } = Astro.props.contact;
   }
 
   @media (max-width: 54rem) {
+    .site-footer {
+      container-name: compact-footer;
+      padding-bottom: 2.5rem;
+    }
+  }
+
+  /* The homepage content width also contracts with viewport height. */
+  @media (max-height: 54rem) {
+    :global(.rcds-home) ~ .site-footer {
+      container-name: compact-footer;
+      padding-bottom: 2.5rem;
+    }
+  }
+
+  @container compact-footer (width > 0px) {
     .footer-message {
       grid-row: 1;
     }
-    .site-footer {
+    .footer-grid {
       --angle: 9deg;
       --contact-slant: 1.75rem;
-      padding-bottom: 2.5rem;
-    }
-
-    .footer-grid {
       grid-template-columns: minmax(0, 1fr);
       gap: 2.4rem;
     }

@@ -24,7 +24,6 @@ export interface LinkTarget {
 export interface NavigationMetadata {
   branding: SiteBranding;
   hero?: Site["hero"];
-  utilityLinks?: Site["utilityLinks"];
   /** Pathname of the rendered page; omitted in the editor. */
   currentPath?: string;
   /** Pages of the site and preconfigured external links. */
@@ -96,7 +95,6 @@ export const navigationConfig: Config<{
       <SiteHeader
         branding={asMetadata(puck.metadata).branding}
         hero={asMetadata(puck.metadata).hero}
-        utilityLinks={asMetadata(puck.metadata).utilityLinks}
         editing={puck.isEditing}
       >
         <Tabs as="div" className="rcds-main-nav" />

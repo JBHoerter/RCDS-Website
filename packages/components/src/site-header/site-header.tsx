@@ -9,7 +9,6 @@ import "./hero.css";
 export interface SiteHeaderProps {
   branding: SiteBranding;
   hero?: Site["hero"];
-  utilityLinks?: Site["utilityLinks"];
   homeHref?: string;
   /** Renders the header inert except for its tabs, as in the editor. */
   editing?: boolean;
@@ -20,17 +19,11 @@ export interface SiteHeaderProps {
 export function SiteHeader({
   branding,
   hero,
-  utilityLinks,
   homeHref = "/",
   editing = false,
   children,
 }: SiteHeaderProps) {
   const { logo, colors } = branding;
-  const serviceLinks = utilityLinks?.map(({ url, label }) => (
-    <a key={url} href={url}>
-      {label}
-    </a>
-  ));
   const mark = (
     <>
       <img src={logo.src} alt={logo.alt} />
@@ -59,11 +52,6 @@ export function SiteHeader({
               {mark}
             </a>
           )}
-          {utilityLinks && (
-            <nav className="rcds-utility" aria-label="Service">
-              {serviceLinks}
-            </nav>
-          )}
         </div>
       </div>
       {hero && <Hero {...hero} />}
@@ -81,9 +69,6 @@ export function SiteHeader({
             aria-label="Hauptnavigation"
           >
             {children}
-            {serviceLinks && (
-              <div className="rcds-mobile-service">{serviceLinks}</div>
-            )}
           </nav>
           <div className="rcds-header__search-flank" aria-hidden="true" />
           <div className="rcds-header__search-wrap" inert={editing}>
@@ -120,10 +105,15 @@ export function SiteHeader({
   );
 }
 
-function Hero({ image, secondImage, panel }: NonNullable<Site["hero"]>) {
+function Hero({ image, focalY, secondImage }: NonNullable<Site["hero"]>) {
   return (
     <div className="rcds-hero">
-      <img src={image} alt="" fetchPriority="high" />
+      <img
+        src={image}
+        alt=""
+        fetchPriority="high"
+        style={{ objectPosition: focalY && `center ${focalY}` }}
+      />
       {secondImage && (
         <>
           <img src={secondImage} alt="" />
@@ -162,13 +152,6 @@ function Hero({ image, secondImage, panel }: NonNullable<Site["hero"]>) {
             </label>
           </div>
         </>
-      )}
-      {panel && (
-        <div className="rcds-hero__panel">
-          <strong>{panel.title}</strong>
-          <p>{panel.description}</p>
-          {panel.href && <a href={panel.href}>weiterlesen …</a>}
-        </div>
       )}
     </div>
   );

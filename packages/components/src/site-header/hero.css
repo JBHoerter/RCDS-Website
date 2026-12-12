@@ -1,25 +1,13 @@
-.rcds-mobile-service {
-  display: none;
-}
-.rcds-utility {
+.rcds-header:has(.rcds-hero) {
+  container-name: rcds-mobile;
   display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  height: 100%;
-  gap: 12px;
-  font-size: 14px;
-}
-.rcds-utility a {
-  color: #585858;
-  text-decoration: none;
-}
-.rcds-utility a:hover {
-  text-decoration: underline;
+  flex-direction: column;
 }
 .rcds-hero {
+  order: 1;
   position: relative;
   isolation: isolate;
-  height: clamp(340px, 35vw, 700px);
+  height: 36vw;
   overflow: hidden;
 }
 .rcds-hero > img {
@@ -58,8 +46,8 @@
 .rcds-hero__controls {
   display: flex;
   position: absolute;
-  bottom: 16px;
-  left: max(16px, (100% - var(--rcds-container)) / 2);
+  bottom: 6px;
+  left: 6px;
   background: #1a3157d9;
   color: white;
 }
@@ -67,8 +55,8 @@
   display: grid;
   place-items: center;
   position: relative;
-  width: 40px;
-  height: 40px;
+  width: 2rem;
+  height: 2rem;
 }
 .rcds-hero__controls input {
   position: absolute;
@@ -86,106 +74,73 @@
   background: var(--rcds-primary);
   box-shadow: inset 0 -4px var(--rcds-secondary);
 }
-.rcds-hero:has(.rcds-hero__panel)::after {
-  content: "";
-  position: absolute;
-  background: rgb(235 238 245 / 52%);
-  inset: 0 0 0 54%;
-  clip-path: polygon(19% 0, 100% 0, 100% 100%, 19% 100%, 0 50%);
-}
-.rcds-hero__panel {
-  position: absolute;
-  z-index: 1;
-  right: max(8%, (100% - var(--rcds-container)) / 2 + 80px);
-  bottom: 9%;
-  width: 300px;
-  padding: 22px 38px;
-  min-height: 145px;
-  font-size: 14px;
-}
-.rcds-hero__panel::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background: white;
-  transform: skewX(20deg);
-}
-.rcds-hero__panel strong {
-  display: block;
-  color: var(--rcds-primary);
-  font:
-    400 21px/1.15 "Roboto",
-    sans-serif;
-}
-.rcds-hero__panel p {
-  margin: 10px 0;
-}
-.rcds-hero__panel a {
-  font-weight: 700;
-  color: var(--rcds-primary);
-}
 .rcds-hero + .rcds-header__bar .rcds-main-nav {
   padding-left: 0;
 }
-.rcds-submenu {
-  position: relative;
-}
-.rcds-submenu__links {
-  padding-inline-start: 16px;
-}
-@media (min-width: 72.01rem) {
-  .rcds-submenu > a::after {
-    content: " ›";
-  }
-  .rcds-submenu__links {
-    display: none;
-    position: absolute;
-    left: 100%;
-    top: 0;
-    max-height: min(445px, 55vh);
-    overflow: auto;
-    background: white;
-    padding: 0;
-    box-shadow: 0 3px 6px #0003;
-  }
-  .rcds-submenu:is(:hover, :focus-within) .rcds-submenu__links {
-    display: block;
-  }
-}
-@media (max-width: 72rem) {
-  .rcds-utility {
-    display: none;
-  }
-  .rcds-mobile-service {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    padding: 12px 0;
-  }
-  .rcds-mobile-service a {
-    color: white;
-  }
-}
-@media (max-width: 48rem) {
+/* Match the welcome section. Short landscape phones keep the mobile layout. */
+@media (aspect-ratio >= 1/1) and ((height >= 40rem) or (not (pointer: coarse))) {
   .rcds-header:has(.rcds-hero) {
-    display: flex;
-    flex-direction: column;
+    container-name: rcds-desktop;
+    display: block;
+    --rcds-logo-h: 10.5dvh;
+    --rcds-logo-top: 1.5dvh;
+    --rcds-logo-bar-below: 0.45dvh;
+    --rcds-logo-lift: 0.3dvh;
+    --rcds-top-h: 8.9dvh;
+    --rcds-search-zone: calc(
+      var(--rcds-search-width) + var(--rcds-slant) + 2dvh
+    );
+    --rcds-search-width: 22dvh;
+    font-size: 1.25dvh;
   }
   .rcds-hero {
-    order: 1;
-    height: 36vw;
+    height: 40.25dvh;
   }
-  .rcds-hero:has(.rcds-hero__panel)::after,
-  .rcds-hero__panel {
-    display: none;
+  /* Crop the sides of the reference photo as the window approaches square. */
+  .rcds-hero > img {
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 178dvh;
   }
   .rcds-hero__controls {
-    left: 6px;
-    bottom: 6px;
+    bottom: 1.25dvh;
+    left: calc((100% - var(--rcds-site-content-width, 95dvh)) / 2);
   }
   .rcds-hero__controls label {
-    width: 32px;
-    height: 32px;
+    width: 3.5dvh;
+    height: 3.5dvh;
+  }
+  .rcds-hero + .rcds-header__bar {
+    &::before {
+      height: 0.75dvh;
+    }
+    .rcds-main-nav {
+      gap: 2.7dvh;
+    }
+    .rcds-nav-tab,
+    .rcds-header__search input {
+      font-size: inherit;
+      padding: 0;
+    }
+    .rcds-nav-dropdown {
+      left: -1em;
+      min-width: calc(100% + 2em);
+      padding-block: 0.4em;
+    }
+    .rcds-nav-dropdown__link {
+      font-size: 1em;
+      padding: 0.5em 1em;
+    }
+    .rcds-header__search {
+      padding-inline: 4.5dvh 3.5dvh;
+    }
+    .rcds-header__search button {
+      width: 2.5dvh;
+      height: 2.5dvh;
+    }
+    .rcds-header__search svg {
+      width: 1.8dvh;
+      height: 1.8dvh;
+    }
   }
 }
