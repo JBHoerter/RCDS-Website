@@ -269,12 +269,36 @@ if (siteId === "bayern") {
         .filter((d) => d !== domain)
         .map((d) => "https://" + d + "/"),
     );
-    const events = await read("termine/index.html");
-    assert.equal((events.match(/<fieldset disabled/g) ?? []).length, 2);
-    assert.match(events, /Staatsangehörigkeit/);
-    assert.match(events, /FFK-Mitglied/);
     const press = await read("presse/index.html");
     assert.equal((press.match(/<article>/g) ?? []).length, 65);
+  });
+  test("Termine pairs the collage with the intro and the banner with the USA registration", async () => {
+    const events = await read("termine/index.html");
+    const [intro, trip, meeting] = events.split(
+      '<section class="rcds-block rcds-form rcds-form--event">',
+    );
+    assert.match(intro, /<h1>Anmeldung für Termine<\/h1>/);
+    assert.match(intro, /href="\/hochschulgruppen"[^>]*>Hochschulgruppen<\/a>/);
+    assert.match(
+      intro,
+      /class="rcds-text__illustration"[\s\S]*?src="\/bayern\/termine-1\.webp"/,
+    );
+    assert.doesNotMatch(intro, /termine-2\.webp|rcds-images--strip/);
+    assert.match(
+      trip,
+      /src="\/bayern\/termine-2\.webp"[^>]*><h2>Voranmeldung Delegationsreise USA<\/h2>/,
+    );
+    assert.match(trip, /Delegationsreise in die USA<\/p>/);
+    assert.match(meeting, /Mitgliederversammlung des Fördervereins<\/p>/);
+    assert.match(
+      trip,
+      /2027-04-04[\s\S]*?2027-04-11[\s\S]*?Hinweise zur Anmeldung[\s\S]*?<fieldset disabled[\s\S]*?Staatsangehörigkeit/,
+    );
+    assert.match(
+      meeting,
+      /2026-11-07[\s\S]*?18:00[\s\S]*?<fieldset disabled[\s\S]*?FFK-Mitglied/,
+    );
+    assert.equal((events.match(/<fieldset disabled/g) ?? []).length, 2);
   });
   test("Themen renders the illustrated intro, download and linked topic cards in order", async () => {
     const topics = await read("themen/index.html");

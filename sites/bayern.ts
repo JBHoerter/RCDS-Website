@@ -1,13 +1,4 @@
-import {
-  photos,
-  page,
-  text,
-  cards,
-  downloads,
-  list,
-  profiles,
-  form,
-} from "./content";
+import { photos, page, text, downloads, list, profiles, form } from "./content";
 
 export const bayern = [
   page("/landesvorstand", "Der Landesvorstand", [
@@ -297,20 +288,33 @@ export const bayern = [
       collection: "events",
       date: "2026-11-07",
       time: "18:00",
-      location: "München",
+      location: "CSU-Landesleitung, Mies-van-der-Rohe-Straße 1, 80807 München",
       backLink: "/termine",
     },
   ),
-  page("/termine", "Termine", [
-    photos(
-      "Veranstaltungen",
-      "/bayern/termine-1.webp",
-      "/bayern/termine-2.webp",
-    ),
-    list("events"),
+  page("/termine", "Anmeldung für Termine", [
+    {
+      type: "TextBlock",
+      props: {
+        id: "",
+        heading: "",
+        body: '<p>Der RCDS in Bayern e.V. hat eine Vielzahl an Veranstaltungen aufzubieten. Zu den Höhepunkten, die jedes Jahr mit dabei sind und auf denen es neben der wichtigen inhaltlichen Arbeit außerdem ein famoses Rahmenprogramm gibt, gehören u.a. die Landesausschüsse (z.B. Wiesn-LA in München, Winterball-LA in Passau, etc.), die Gruppenvorsitzendenkonferenz (GVK), die Landesdelegiertenversammlung (LDV) und die Südkonferenz. Aber auch darüber hinaus gibt es bei uns genügend interessante Termine, zu denen Ihr vorbeischauen könnt!</p><p>Die einzelnen <a href="/hochschulgruppen">Hochschulgruppen</a> informieren Euch zudem über ihre Kanäle über weitere Veranstaltungen, die an den jeweiligen Hochschulen ausgerichtet werden.</p>',
+        illustration: {
+          src: "/bayern/termine-1.webp",
+          alt: "Gruppenfotos von Veranstaltungen des RCDS in Bayern und Tanz beim Winterball",
+        },
+      },
+    },
     form("event", {
       event: "/termine/delegationsreise-usa",
-      heading: "Voranmeldung zur Delegationsreise",
+      heading: "Voranmeldung Delegationsreise USA",
+      showEventDetails: true,
+      banner: {
+        src: "/bayern/termine-2.webp",
+        alt: "Delegationsreise USA – Washington, D.C. & New York",
+      },
+      introduction:
+        "Bei dieser Anmeldung handelt es sich zunächst um eine Voranmeldung. Eine verbindliche Platzzusage kann daher nicht für jede Person garantiert werden.",
       questions: [
         {
           label: "Straße und Hausnummer",
@@ -367,6 +371,7 @@ export const bayern = [
     form("event", {
       event: "/termine/foerderverein",
       heading: "Versammlung des Fördervereins",
+      showEventDetails: true,
       questions: [
         {
           label: "Status",
@@ -383,7 +388,8 @@ export const bayern = [
         },
       ],
     }),
-    cards([["Unterlagen zum Winter-Kongress", "/downloader"]]),
+    list("events", "Alle Termine"),
+    text('<p><a href="/downloader">Unterlagen zum Winter-Kongress</a></p>'),
   ]),
   page(
     "/presse-details/wer-den-campus-zum-tatort-macht-hat-an-der-hochschule-nichts-verloren-rcds-bayern-begruesst-die-geplante-bayhig-novelle-zur-erleichterten-exmatrikulation",
