@@ -119,7 +119,8 @@ export const fixtureSites: readonly SiteSnapshot<
                   },
                   {
                     title: "Bundesverband",
-                    description: "Entdecke die Arbeit des RCDS auf Bundesebene.",
+                    description:
+                      "Entdecke die Arbeit des RCDS auf Bundesebene.",
                     image: "/cards/berlin.webp",
                     alt: "Reichstagsgebäude in Berlin",
                     action: "Zum Bundesverband",
