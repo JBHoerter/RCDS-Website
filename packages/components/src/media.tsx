@@ -103,12 +103,25 @@ export const imagesConfig: ComponentConfig<ImagesProps> = {
   },
 };
 
-const newDownload = { src: "", label: "" };
-export type DownloadsProps = { heading: string; files: (typeof newDownload)[] };
+type Download = { src: string; label: string; title?: string };
+const newDownload: Download = { src: "", label: "" };
+export type DownloadsProps = {
+  heading: string;
+  files: Download[];
+  layout?: "stacked" | "columns";
+};
 
 function downloadFields(metadata?: PageMetadata): Fields<DownloadsProps> {
   return {
     heading: { type: "text", label: "Überschrift" },
+    layout: {
+      type: "radio",
+      label: "Anordnung",
+      options: [
+        { label: "Untereinander", value: "stacked" },
+        { label: "Nebeneinander", value: "columns" },
+      ],
+    },
     files: {
       type: "array",
       label: "Dateien",
@@ -131,6 +144,7 @@ function downloadFields(metadata?: PageMetadata): Fields<DownloadsProps> {
           ],
         },
         label: { type: "text", label: "Eigene Beschriftung (optional)" },
+        title: { type: "text", label: "Titel über dem Link (optional)" },
       },
     },
   };
@@ -140,14 +154,20 @@ export const downloadsConfig: ComponentConfig<DownloadsProps> = {
   label: "Downloads",
   fields: downloadFields(),
   resolveFields: (_, { metadata }) => downloadFields(metadata as PageMetadata),
-  defaultProps: { heading: "Downloads", files: [newDownload] },
-  render: ({ heading, files, puck }) => {
+  defaultProps: {
+    heading: "Downloads",
+    files: [newDownload],
+    layout: "stacked",
+  },
+  render: ({ heading, files, layout, puck }) => {
     const metadata = puck.metadata as PageMetadata;
     return (
-      <section className="rcds-block rcds-downloads">
+      <section
+        className={`rcds-block rcds-downloads${layout === "columns" ? " rcds-downloads--columns" : ""}`}
+      >
         {heading && <h2>{heading}</h2>}
         <ul>
-          {files.map(({ src, label }, index) => {
+          {files.map(({ src, label, title }, index) => {
             const file = metadata.files.find((item) => item.src === src);
             if (!file)
               return puck.isEditing ? (
@@ -156,6 +176,7 @@ export const downloadsConfig: ComponentConfig<DownloadsProps> = {
             const format = file.src.split(".").pop()?.toUpperCase();
             return (
               <li key={index}>
+                {title && (heading ? <h3>{title}</h3> : <h2>{title}</h2>)}
                 <a
                   href={metadata.context === "website" ? file.src : undefined}
                   download

@@ -82,13 +82,18 @@ export function profiles(
   };
 }
 
-export function downloads(files: [label: string, src: string][]): Block {
+export function downloads(
+  files: [label: string, src: string, title?: string][],
+  heading = "",
+  layout?: Props<"Downloads">["layout"],
+): Block {
   return {
     type: "Downloads",
     props: {
       id: "",
-      heading: "",
-      files: files.map(([label, src]) => ({ label, src })),
+      heading,
+      layout,
+      files: files.map(([label, src, title]) => ({ label, src, title })),
     },
   };
 }
@@ -97,6 +102,7 @@ export function list(
   collection: Props<"CollectionList">["collection"],
   heading = "",
   limit = 0,
+  layout?: Props<"CollectionList">["layout"],
 ): Block {
   return {
     type: "CollectionList",
@@ -106,6 +112,7 @@ export function list(
       collection,
       order: collection === "events" ? "asc" : "desc",
       limit,
+      layout,
       empty:
         collection === "events"
           ? "Zurzeit sind keine Termine angekündigt."

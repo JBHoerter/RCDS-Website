@@ -16,6 +16,7 @@ type Collection = (typeof collections)[number]["value"];
 export type PageDetails = {
   collection?: Collection | "";
   summary?: string;
+  highlights?: { label: string }[];
   date?: string;
   endDate?: string;
   time?: string;
@@ -70,20 +71,22 @@ function EntryDetails({ entry }: { entry: PageDetails }) {
   const hasEnd = end || (event && entry.endTime);
   return (
     <>
-      <div className="rcds-entry-details">
-        {start && <time dateTime={entry.date}>{start}</time>}
-        {event && entry.time && <span> {entry.time} Uhr</span>}
-        {hasEnd && (hasStart ? " – " : "Bis ")}
-        {end && <time dateTime={entry.endDate}>{end}</time>}
-        {event && entry.endTime && <span> {entry.endTime} Uhr</span>}
-        {detail && (
-          <span>
-            {(hasStart || hasEnd) && " · "}
-            {detail}
-          </span>
-        )}
-      </div>
-      {entry.summary && <p>{entry.summary}</p>}
+      {(hasStart || hasEnd || detail) && (
+        <div className="rcds-entry-details">
+          {start && <time dateTime={entry.date}>{start}</time>}
+          {event && entry.time && <span> {entry.time} Uhr</span>}
+          {hasEnd && (hasStart ? " – " : "Bis ")}
+          {end && <time dateTime={entry.endDate}>{end}</time>}
+          {event && entry.endTime && <span> {entry.endTime} Uhr</span>}
+          {detail && (
+            <span>
+              {(hasStart || hasEnd) && " · "}
+              {detail}
+            </span>
+          )}
+        </div>
+      )}
+      {entry.summary && <p className="rcds-entry-summary">{entry.summary}</p>}
     </>
   );
 }
@@ -96,6 +99,13 @@ export const pageRoot: RootConfig<PageDetails> = {
       options: [{ label: "Keine Liste", value: "" }, ...collections],
     },
     summary: { type: "textarea", label: "Kurzbeschreibung" },
+    highlights: {
+      type: "array",
+      label: "Themen für die Übersicht",
+      defaultItemProps: { label: "" },
+      getItemSummary: (item) => item.label || "Thema",
+      arrayFields: { label: { type: "text", label: "Thema" } },
+    },
     date: dateField("Datum"),
     byline: { type: "text", label: "Autorin oder Autor" },
     endDate: dateField("Enddatum"),
@@ -112,8 +122,9 @@ export const pageRoot: RootConfig<PageDetails> = {
     const options = [{ label: "Kein Link", value: "" }, ...site.linkTargets];
     return {
       collection: fields.collection,
+      summary: fields.summary,
       ...(props?.collection && {
-        summary: fields.summary,
+        ...(props.collection === "topics" && { highlights: fields.highlights }),
         date: fields.date,
         ...(event
           ? {
@@ -150,7 +161,9 @@ export const pageRoot: RootConfig<PageDetails> = {
           }
         }}
       >
-        {entry.collection && <EntryDetails entry={entry} />}
+        <EntryDetails
+          entry={entry.collection ? entry : { summary: entry.summary }}
+        />
         {registration && (
           <a href={site.context === "website" ? registration.value : undefined}>
             Zur Anmeldung
@@ -173,12 +186,21 @@ export type ListProps = {
   order: "asc" | "desc";
   limit: number;
   empty: string;
+  layout?: "rows" | "cards";
 };
 
 export const listConfig: ComponentConfig<ListProps> = {
   label: "Liste",
   fields: {
     heading: { type: "text", label: "Überschrift" },
+    layout: {
+      type: "radio",
+      label: "Anordnung",
+      options: [
+        { label: "Liste", value: "rows" },
+        { label: "Karten", value: "cards" },
+      ],
+    },
     collection: { type: "select", label: "Sammlung", options: collections },
     order: {
       type: "select",
@@ -197,8 +219,9 @@ export const listConfig: ComponentConfig<ListProps> = {
     order: "desc",
     limit: 0,
     empty: "Aktuell gibt es keine Einträge.",
+    layout: "rows",
   },
-  render: ({ heading, collection, order, limit, empty, puck }) => {
+  render: ({ heading, collection, order, limit, empty, layout, puck }) => {
     const site = puck.metadata as PageMetadata;
     const entries = site.entries.filter(
       (entry) => entry.collection === collection,
@@ -215,20 +238,52 @@ export const listConfig: ComponentConfig<ListProps> = {
       );
     });
     const Heading = heading ? "h3" : "h2";
-    return (
-      <section className="rcds-block rcds-list">
-        {heading && <h2>{heading}</h2>}
-        {!entries.length && <p>{empty}</p>}
-        {entries.slice(0, limit > 0 ? limit : undefined).map((entry) => (
+    const cards = layout === "cards";
+    const articles = entries
+      .slice(0, limit > 0 ? limit : undefined)
+      .map((entry) => {
+        const href = site.context === "website" ? entry.pathname : undefined;
+        const highlights = cards
+          ? entry.highlights?.filter(({ label }) => label.trim())
+          : undefined;
+        return (
           <article key={entry.pathname}>
             <Heading>
-              <a href={site.context === "website" ? entry.pathname : undefined}>
-                {entry.title}
-              </a>
+              <a href={href}>{entry.title}</a>
             </Heading>
-            <EntryDetails entry={entry} />
+            {highlights?.length ? (
+              <>
+                <p>
+                  <strong>Themen:</strong>
+                </p>
+                <ul className="rcds-list__highlights">
+                  {highlights.map(({ label }, index) => (
+                    <li key={index}>{label}</li>
+                  ))}
+                </ul>
+              </>
+            ) : (
+              <EntryDetails entry={entry} />
+            )}
+            {cards && (
+              <a
+                className="rcds-list__more"
+                href={href}
+                aria-label={`${entry.title}: weiterlesen`}
+              >
+                weiterlesen …
+              </a>
+            )}
           </article>
-        ))}
+        );
+      });
+    return (
+      <section
+        className={`rcds-block rcds-list${cards ? " rcds-list--cards" : ""}`}
+      >
+        {heading && <h2>{heading}</h2>}
+        {!entries.length && <p>{empty}</p>}
+        {cards ? <div className="rcds-list__grid">{articles}</div> : articles}
       </section>
     );
   },

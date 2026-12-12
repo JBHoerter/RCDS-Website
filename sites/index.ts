@@ -83,8 +83,11 @@ function buildSite(id: SiteId): Snapshot {
         for (const image of block.props.images)
           images.set(image.src, image.alt);
       }
-      if (block.type === "TextBlock" && block.props.icon) {
-        images.set(block.props.icon, block.props.heading);
+      if (block.type === "TextBlock") {
+        if (block.props.icon) images.set(block.props.icon, block.props.heading);
+        const illustration = block.props.illustration;
+        if (illustration?.src)
+          images.set(illustration.src, illustration.alt || page.title);
       }
       if (block.type === "People") {
         for (const person of block.props.people) {

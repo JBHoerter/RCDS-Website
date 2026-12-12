@@ -29,7 +29,10 @@ function indexText({ content }: PageSnapshot<DemoPageData>) {
       case "LinkCards":
         return block.props.cards.map((c) => c.title + " " + c.description);
       case "Downloads":
-        return [heading, ...block.props.files.map((f) => f.label)];
+        return [
+          heading,
+          ...block.props.files.flatMap((f) => [f.title, f.label]),
+        ];
       case "Images":
         return block.props.images.map((image) => image.caption);
       default:
@@ -37,7 +40,12 @@ function indexText({ content }: PageSnapshot<DemoPageData>) {
     }
   });
   const entry = content.root.props;
-  return [entry?.summary, entry?.location, ...terms]
+  return [
+    entry?.summary,
+    entry?.location,
+    ...(entry?.highlights ?? []).map(({ label }) => label),
+    ...terms,
+  ]
     .join(" ")
     .replace(/<[^>]*>/g, " ")
     .replace(/\s+/g, " ");
