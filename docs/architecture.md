@@ -3,7 +3,7 @@
 ## Application boundaries
 
 - **Website:** Astro generates a static artifact for one site at a time. It reads only published editorial data at build time in the intended architecture. Static delivery is independent of the API and admin editor.
-- **Admin:** One standalone Vite/React app hosts Puck. It has two areas per site: **Navigation**, which saves every change as a revision through the API, and **Startseite**, which edits a fixture homepage and only surfaces the result as JSON. There is no authorization yet.
+- **Admin:** One standalone Vite/React app hosts Puck. **Navigation** saves every change as a revision through the API. **Seiten** edits fixture pages in memory and exposes the result as JSON. There is no authorization yet.
 - **API:** The separately runnable Axum service exposes `GET /health` and an append-only revision store per site and document in SQLite, using `sqlx` with embedded migrations. The intended backend also owns authentication, permissions, media storage, and build orchestration.
 - **Shared packages:** `@rcds/components` owns the React components (the demo `TextBlock` and the site header), prop types, default values, and Puck configurations. `@rcds/contracts` defines the versioned snapshot envelope without importing Puck. The payload is opaque to the envelope; the consuming frontends type it using Puck. These are compile-time contracts, not runtime validation of untrusted input.
 
@@ -19,7 +19,7 @@ Application-owned structures such as navigation, page layouts, headers, and foot
 
 The header is rendered by a separate Puck configuration, `navigationConfig`. Its root renders the fixed `SiteHeader` (logo, bar and search placeholder) and one slot, `tabs`, that only accepts `NavTab` components. Because the root is not a component, Puck cannot select, move or delete the header; the only drop zone is the tab slot, so tabs cannot leave the bar. In the editor the non-tab parts of the header are inert. Tab targets are a select field whose options come from Puck metadata: the site's pages plus the site's `externalLinks`; editors cannot enter free URLs. The header's colours and logo geometry come from the site's `branding` as CSS custom properties. Astro renders the same configuration with the current pathname, which marks the active tab with `aria-current="page"`; hover and the active marker are CSS only. The search box is a visual placeholder.
 
-Puck edits the shared React `TextBlock`; Astro uses the same configuration and Puck's `Render` component at build time without any hydration directive. The built example contains HTML and no client scripts. One React render tree is not implicitly a collection of Astro islands.
+Puck edits the shared React `TextBlock` and `LinkCards` components. Link cards use the site's configured images and the same destination options as navigation. Astro uses the same configuration and Puck's `Render` component at build time without any hydration directive. The built example contains HTML and no client scripts. One React render tree is not implicitly a collection of Astro islands.
 
 Before introducing dynamic content blocks, choose and prove a rendering boundary that the public app owns. A candidate is for Astro to dispatch interactive blocks to explicit islands using the shared React components while handing static content to an unhydrated renderer. Validate support for nested content, ordering, editor parity, and minimum shipped JavaScript before committing to that approach. Do not hydrate the whole Puck tree simply to enable one dynamic block.
 

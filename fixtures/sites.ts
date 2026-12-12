@@ -1,6 +1,12 @@
 import type { DemoPageData, NavigationData } from "@rcds/components";
 import type { PageSnapshot, SiteBranding, SiteSnapshot } from "@rcds/contracts";
 
+const sampleImages = [
+  { label: "Innenhof der Universität", src: "/cards/campus.webp" },
+  { label: "Vortrag im Hörsaal", src: "/cards/lecture.webp" },
+  { label: "Reichstag in Berlin", src: "/cards/berlin.webp" },
+];
+
 const bayernBranding: SiteBranding = {
   logo: {
     src: "/branding/rcds-bayern.svg",
@@ -57,6 +63,7 @@ export const fixtureSites: readonly SiteSnapshot<
       name: "Beispiel: Landesverband",
       language: "de",
       branding: bayernBranding,
+      images: sampleImages,
       externalLinks: [
         { label: "RCDS Bundesverband", url: "https://www.rcds.de/" },
       ],
@@ -83,13 +90,47 @@ export const fixtureSites: readonly SiteSnapshot<
         "Über den RCDS",
         "Beispielseite für die Navigation.",
       ),
-      page(
-        "/verband",
-        "Verband",
-        "bayern-association-text",
-        "Verband",
-        "Beispielseite für die Navigation.",
-      ),
+      {
+        pathname: "/verband",
+        title: "Verband",
+        content: {
+          root: { props: {} },
+          content: [
+            {
+              type: "LinkCards",
+              props: {
+                id: "bayern-association-cards",
+                cards: [
+                  {
+                    title: "Über den RCDS",
+                    description: "Lerne unseren Landesverband kennen.",
+                    image: "/cards/campus.webp",
+                    alt: "Studierende im Innenhof einer Universität",
+                    action: "Mehr erfahren",
+                    href: "/ueber-den-rcds",
+                  },
+                  {
+                    title: "Veranstaltungen",
+                    description: "Hier findest du unsere nächsten Termine.",
+                    image: "/cards/lecture.webp",
+                    alt: "Vortrag in einem Hörsaal",
+                    action: "Zu den Terminen",
+                    href: "/termine",
+                  },
+                  {
+                    title: "Bundesverband",
+                    description: "Entdecke die Arbeit des RCDS auf Bundesebene.",
+                    image: "/cards/berlin.webp",
+                    alt: "Reichstagsgebäude in Berlin",
+                    action: "Zum Bundesverband",
+                    href: "https://www.rcds.de/",
+                  },
+                ],
+              },
+            },
+          ],
+        },
+      },
       page(
         "/termine",
         "Termine",
@@ -136,6 +177,7 @@ export const fixtureSites: readonly SiteSnapshot<
       language: "de",
       // Development placeholder until the group has its own branding.
       branding: bayernBranding,
+      images: sampleImages,
       externalLinks: [
         { label: "RCDS Bayern", url: "https://www.rcds-bayern.de/" },
         { label: "TUM", url: "https://www.tum.de/" },

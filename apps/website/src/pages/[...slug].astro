@@ -1,7 +1,11 @@
 ---
 import type { GetStaticPaths } from "astro";
 import { Render } from "@puckeditor/core";
-import { navigationConfig, puckConfig } from "@rcds/components";
+import {
+  navigationConfig,
+  pageMetadataForSite,
+  puckConfig,
+} from "@rcds/components";
 import { fixtureSites } from "../../../../fixtures/sites";
 import SiteFooter from "../components/SiteFooter.astro";
 import { loadPublishedNavigation } from "../published-navigation";
@@ -18,14 +22,15 @@ export const getStaticPaths = (async () => {
   }
 
   const navigation = await loadPublishedNavigation(snapshot);
+  const pageMetadata = pageMetadataForSite(snapshot.site, snapshot.pages);
 
   return snapshot.pages.map((page) => ({
     params: { slug: page.pathname.slice(1) || undefined },
-    props: { page, site: snapshot.site, navigation },
+    props: { page, site: snapshot.site, navigation, pageMetadata },
   }));
 }) satisfies GetStaticPaths;
 
-const { page, site, navigation } = Astro.props;
+const { page, site, navigation, pageMetadata } = Astro.props;
 ---
 
 <!doctype html>
@@ -47,7 +52,7 @@ const { page, site, navigation } = Astro.props;
     />
     <main class="rcds-main">
       <h1>{page.title}</h1>
-      <Render config={puckConfig} data={page.content} />
+      <Render config={puckConfig} data={page.content} metadata={pageMetadata} />
     </main>
     <SiteFooter contact={site.footer} />
   </body>

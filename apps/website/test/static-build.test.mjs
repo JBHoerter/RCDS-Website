@@ -60,6 +60,27 @@ test("every page renders the shared header with the site navigation", async () =
   assert.doesNotMatch(active, /<(?:script|astro-island)\b/i);
 });
 
+if (siteId === "bayern") {
+  test("each link card is one static link around its image, title and action", async () => {
+    const html = await read("verband/index.html");
+    const cards = [
+      ...html.matchAll(
+        /<a class="rcds-link-card" href="([^"]+)">([\s\S]*?)<\/a>/g,
+      ),
+    ];
+    assert.deepEqual(
+      cards.map(([, href]) => href),
+      ["/ueber-den-rcds", "/termine", "https://www.rcds.de/"],
+    );
+    for (const [, , content] of cards) {
+      assert.match(content, /<img [^>]*alt="[^"]+"/);
+      assert.match(content, /<h2>[^<]+<\/h2>/);
+      assert.match(content, /<span>[^<]+<\/span>/);
+    }
+    assert.doesNotMatch(html, /<(?:script|astro-island)\b/i);
+  });
+}
+
 test("the shared footer renders the selected site's contact and fixed links", async () => {
   const siteId = process.env.SITE_ID ?? "bayern";
   const html = await readFile(

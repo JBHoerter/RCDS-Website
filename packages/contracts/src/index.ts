@@ -37,6 +37,7 @@ export interface Site {
   language: string;
   branding: SiteBranding;
   externalLinks: readonly ExternalLink[];
+  images?: readonly { label: string; src: string }[];
   footer: SiteFooter;
 }
 

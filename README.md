@@ -34,7 +34,9 @@ RCDS_API_URL=http://127.0.0.1:3001 SITE_ID=bayern pnpm build:website
 
 ### Page content
 
-To try page editing, open **Startseite**, choose a fixture and change the Textblock heading or text. Puck's **Publish** button only exposes the resulting JSON under **Lokales JSON-Ergebnis (nicht veröffentlicht)**. It does not save, deploy, or change the website. To see that edit on the public site, manually replace the chosen fixture page's `content` in [fixtures/sites.ts](fixtures/sites.ts) with the JSON, then build that site.
+Open **Seiten** and choose a page. The Bayern **Verband** page demonstrates **Linkkarten**. Add, reorder or remove cards and choose each destination from the same options as the navigation. Images come from the site's configured `images`. Drafts stay in memory while switching pages within this area and reset when leaving it or switching sites.
+
+Puck's **Publish** button exposes the resulting JSON under **Lokales JSON-Ergebnis (nicht veröffentlicht)**. To see that edit on the public site, manually replace the chosen fixture page's `content` in [fixtures/sites.ts](fixtures/sites.ts) with the JSON, then build that site.
 
 ## Build and check
 
