@@ -1,5 +1,5 @@
 import type { ComponentConfig, Fields } from "@puckeditor/core";
-import { useState, type ReactNode } from "react";
+import { Fragment, useState, type ReactNode } from "react";
 import { EntryDetails, type PageDetails } from "./collections";
 import { illustrationField } from "./media";
 import type { PageMetadata } from "./puck-config";
@@ -27,7 +27,10 @@ export type FormProps = {
   banner?: { src: string; alt: string };
   questions?: Question[];
   nameRequired?: boolean;
+  contribution?: string;
+  mandateDetails?: string;
   mandate?: string;
+  showMandateConsent?: boolean;
   showPreviewNote?: boolean;
   noticeHeading?: string;
   notice?: string;
@@ -54,9 +57,25 @@ function formFields(
       options: yesNo,
       visible: preset === "contact",
     },
+    contribution: {
+      type: "textarea",
+      label: "Mitgliedsbeitrag",
+      visible: preset === "supporter",
+    },
+    mandateDetails: {
+      type: "textarea",
+      label: "Informationen zum Lastschriftmandat",
+      visible: preset === "supporter",
+    },
     mandate: {
       type: "textarea",
-      label: "Beitrag und SEPA-Lastschriftmandat",
+      label: "Text zur SEPA-Einwilligung",
+      visible: preset === "supporter",
+    },
+    showMandateConsent: {
+      type: "radio",
+      label: "Kontrollkästchen zur SEPA-Einwilligung anzeigen",
+      options: yesNo,
       visible: preset === "supporter",
     },
     event: {
@@ -130,9 +149,25 @@ type InputSpec = {
   options?: string;
 };
 
-function controls(props: FormProps): InputSpec[] {
+type ControlGroup = {
+  heading?: string;
+  body?: string;
+  fields: InputSpec[];
+};
+
+function controlGroups(props: FormProps): ControlGroup[] {
   const email = { name: "email", label: "E-Mail", type: "email" } as const;
   const phone = { name: "phone", label: "Telefon", type: "tel" } as const;
+  const nameFields = [
+    { name: "firstName", label: "Vorname" },
+    { name: "lastName", label: "Nachname" },
+  ];
+  const birthDate = {
+    name: "birthDate",
+    label: "Geburtsdatum",
+    type: "date",
+    required: false,
+  } as const;
   const note = {
     name: "note",
     label: "Anmerkungen",
@@ -141,51 +176,97 @@ function controls(props: FormProps): InputSpec[] {
   } as const;
   if (props.preset === "contact")
     return [
-      { name: "name", label: "Name", required: props.nameRequired ?? true },
-      email,
-      { name: "message", label: "Nachricht", type: "textarea" },
+      {
+        fields: [
+          { name: "name", label: "Name", required: props.nameRequired ?? true },
+          email,
+          { name: "message", label: "Nachricht", type: "textarea" },
+        ],
+      },
     ];
   if (props.preset === "event")
     return [
-      { name: "name", label: "Vor- und Nachname" },
-      email,
-      phone,
-      ...(props.questions ?? []).map((question, index) => ({
-        ...question,
-        name: "question-" + index,
-      })),
-      note,
+      {
+        fields: [
+          { name: "name", label: "Vor- und Nachname" },
+          email,
+          phone,
+          ...(props.questions ?? []).map((question, index) => ({
+            ...question,
+            name: "question-" + index,
+          })),
+          note,
+        ],
+      },
     ];
-  const fields: InputSpec[] = [
-    { name: "firstName", label: "Vorname" },
-    { name: "lastName", label: "Nachname" },
-    { name: "street", label: "Straße und Hausnummer" },
-    { name: "postalCode", label: "Postleitzahl" },
-    { name: "city", label: "Ort" },
-    email,
-    phone,
-    { name: "birthDate", label: "Geburtsdatum", type: "date", required: false },
-  ];
   if (props.preset === "membership")
     return [
-      ...fields,
-      { name: "university", label: "Hochschule" },
-      { name: "subject", label: "Studienfach" },
-      note,
+      {
+        fields: [
+          ...nameFields,
+          { name: "street", label: "Straße und Hausnummer" },
+          { name: "postalCode", label: "Postleitzahl" },
+          { name: "city", label: "Ort" },
+          email,
+          phone,
+          birthDate,
+          { name: "university", label: "Hochschule" },
+          { name: "subject", label: "Studienfach" },
+          note,
+        ],
+      },
     ];
   return [
-    ...fields,
-    { name: "chapter", label: "Aktuelle oder ehemalige Hochschulgruppe" },
-    { name: "offices", label: "Frühere Ämter", required: false },
-    { name: "occupation", label: "Beruf", required: false },
-    { name: "accountHolder", label: "Kontoinhaber" },
-    { name: "iban", label: "IBAN" },
-    { name: "bic", label: "BIC", required: false },
-    note,
     {
-      name: "mandate",
-      type: "checkbox",
-      label: props.mandate || "Ich erteile das SEPA-Lastschriftmandat.",
+      fields: [
+        ...nameFields,
+        birthDate,
+        { name: "street", label: "Straße/Hausnummer" },
+        { name: "postalCodeAndCity", label: "PLZ und Ort" },
+        { ...email, label: "E-Mail-Adresse" },
+        { ...phone, label: "Telefonnummer" },
+      ],
+    },
+    ...(props.contribution
+      ? [
+          {
+            heading: "Mitgliedsbeitrag",
+            body: props.contribution,
+            fields: [],
+          },
+        ]
+      : []),
+    {
+      heading: "Lastschriftmandat",
+      body: props.mandateDetails,
+      fields: [
+        { name: "accountHolder", label: "Kontoinhaber" },
+        { name: "iban", label: "IBAN" },
+        { name: "bic", label: "BIC", required: false },
+        ...(props.showMandateConsent !== false
+          ? [
+              {
+                name: "mandate",
+                type: "checkbox" as const,
+                label:
+                  props.mandate || "Ich erteile das SEPA-Lastschriftmandat.",
+              },
+            ]
+          : []),
+      ],
+    },
+    {
+      heading: "Freiwillige Angaben",
+      fields: [
+        { name: "chapter", label: "Deine (ehemalige) RCDS Gruppe" },
+        {
+          name: "offices",
+          label: "Deine (ehemalige) RCDS Ämter",
+          required: false,
+        },
+        { name: "occupation", label: "Beruf", required: false },
+        { ...note, label: "Anmerkung zum Antrag" },
+      ],
     },
   ];
 }
@@ -310,8 +391,16 @@ export function FormPreview({
         >
           <fieldset disabled={!interactive || (isEvent && !eventTitle)}>
             <legend>* Pflichtfeld</legend>
-            {controls(config).map((field) => (
-              <Control key={field.name} {...field} />
+            {controlGroups(config).map(({ heading, body, fields }) => (
+              <Fragment key={heading ?? "fields"}>
+                {heading && <h3>{heading}</h3>}
+                {body?.split(/\r?\n\s*\r?\n/).map((paragraph, i) => (
+                  <p key={i}>{paragraph}</p>
+                ))}
+                {fields.map((field) => (
+                  <Control key={field.name} {...field} />
+                ))}
+              </Fragment>
             ))}
             <Control
               name="privacy"
@@ -350,6 +439,7 @@ export const formConfig: ComponentConfig<FormProps> = {
     introduction: "",
     nameRequired: true,
     mandate: "",
+    showMandateConsent: true,
     event: "",
     showEventDetails: false,
     questions: [

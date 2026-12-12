@@ -1,5 +1,4 @@
 import { photos, page, text, downloads, list, profiles, form } from "./content";
-import { chapters } from "./chapters";
 
 export const bayern = [
   page("/landesvorstand", "Der Landesvorstand", [
@@ -224,9 +223,35 @@ export const bayern = [
       },
     },
     text(
-      `<p>Bei Anfragen an den Förderverein könnt Ihr uns gerne eine <a href="mailto:${chapters.bayern.email}">Mail</a> schicken.</p>`,
+      '<p>Bei Anfragen an den Förderverein könnt Ihr uns gerne eine <a href="mailto:forderverein@rcds-bayern.de">Mail</a> schicken.</p>',
     ),
-    form("supporter", { heading: "Fördermitgliedschaft" }),
+    form("supporter", {
+      heading: "Werde Mitglied im Freunde- und FördererVerein!",
+      introduction:
+        "Ich will Mitglied im Freunde- und Fördererverein für den Ring Christlich-Demokratischer Studenten in Bayern e.V. werden. Die Satzung des FFK erkenne ich an.",
+      contribution:
+        "Der Mitgliedsbeitrag beläuft sich auf 25 Euro im Jahr.\n\n" +
+        "Im Laufe der nächsten Wochen erhalten Sie entweder per Post oder per E-Mail einen Lastschriftmandat. Ihre Mitgliedschaft wird erst nach Erteilung dieses Mandats vollwertig.",
+      mandateDetails:
+        "Ich ermächtige den Freunde- und Fördererverein für den Ring Christlich-Demokratischer Studenten (RCDS) in Bayern e.V., Zahlungen von meinem Konto mittels Lastschrift einzuziehen. Zugleich weise ich mein Kreditinstitut an, die vom FFK auf mein Konto gezogenen Lastschriften einzulösen.\n\n" +
+        "Hinweis: Ich kann innerhalb von acht Wochen (beginnend mit dem Belastungsdatum) die Erstattung des belasteten Betrages verlangen. Es gelten dabei die mit meinem Kreditinstitut vereinbarten Bedingungen. Der Jahresbeitrag in Höhe von derzeit 25 Euro wird jeweils jährlich, derzeit zum 1. Juli (bzw. dem nächstfolgenden Banktag) abgebucht. Über Änderungen des Mitgliedsbeitrages entscheidet die Mitgliederversammlung. Infos zum Zahlungsempfänger: Freunde- und Fördererverein für den Ring Christlich-Demokratischer Studenten (RCDS) in Bayern e.V., Gläubiger-ID: DE50ZZZ00000222557, Mandatsreferenznummer: wird vom FFK mitgeteilt.",
+      showMandateConsent: false,
+      noticeHeading: "Datenschutzerklärung",
+      notice:
+        "Ich bin mit der Erhebung, Speicherung und Nutzung der vorstehenden personenbezogenen Daten sowie der besonderen Daten (§ 3 Abs. 9 BDSG z. B. politische Meinungen) einverstanden. Meine Daten werden nur für die Zwecke der Arbeit erhoben, gespeichert und genutzt. Die E-Mail-Adresse kann für den Versand von Einladungen zu satzungsgemäßen Versammlungen genutzt werden. Der Versand der Einladungen auf elektronischem Wege steht in diesem Fall dem Postweg gleich. Ich stimme hiermit auch der Weitergabe an den RCDS in Bayern e.V. zu.\n\n" +
+        "Bei den oben genannten Pflichtangaben, die zum Nachweis und der Anerkennung einer Mitgliedschaft erforderlich sind, handelt es sich um besondere Kategorien personenbezogener Daten gemäß Art. 9 Abs. 1 Datenschutz-Grundverordnung (politische Meinung). Diese Pflichtangaben werden gemäß Art. 9 Abs. 2 lit. d) Datenschutz-Grundverordnung auf der Grundlage geeigneter Garantien im Rahmen ihrer rechtmäßigen Tätigkeiten verarbeitet.",
+      submitLabel: "Mitgliedsantrag absenden",
+    }),
+    text(
+      "<p>Das Kuratorium des Fördervereins der RCDS in Bayern e.V. besteht aus fünf Persönlichkeiten aus Politik, Wirtschaft oder Wissenschaft und hat die Aufgabe, dem Landesvorstand des RCDS in Bayern e.V. bei seiner Arbeit beratend zur Seite zu stehen. Es wird von der Mitgliederversammlung der Freunde und Förderer des RCDS in Bayern e.V. auf sechs Jahre gewählt.</p>" +
+        "<p>Aktuell gehören dem Kuratorium des Fördervereins an:</p>" +
+        "<h3>Joachim Herrmann, MdL</h3><p>Bayerischer Staatsminister des Innern, für Sport und Integration</p><p>Ehemaliger Landesvorsitzender des RCDS in Bayern e.V. (1979-1980)</p>" +
+        "<h3>Markus Blume, MdL</h3><p>Bayerischer Staatsminister für Wissenschaft und Kunst</p><p>Ehemaliger Generalsekretär der CSU</p><p>Ehemaliger Landesvorsitzender des RCDS in Bayern e.V. (1999-2001)</p>" +
+        "<h3>Dorothee Bär, MdB</h3><p>Bundesministerin für Forschung, Technologie und Raumfahrt</p><p>Staatsministerin und Beauftragte der Bundesregierung für Digitales a.D.</p><p>Ehemalige Landesvorsitzende des RCDS in Bayern e.V. (2001-2003)</p>" +
+        "<h3>Prof. Ursula Männle</h3><p>Bayerische Staatsministerin für Bundesangelegenheiten a.D.</p><p>Ehemalige Vorsitzende der Hanns-Seidel-Stiftung</p><p>Ehemalige Landesvorsitzende des RCDS in Bayern e.V. (1966-1967)</p>" +
+        "<h3>Oliver Jörg</h3><p>Generalsekretär der Hanns-Seidel-Stiftung a.D.</p><p>Ehemaliges Mitglied des Bayerischen Landtags (2008-2018)</p><p>Ehemaliger Landesvorsitzender des RCDS in Bayern e.V. (1997-1998)</p>",
+      "Kuratorium",
+    ),
   ]),
   page("/downloader", "Winter-Kongress", [
     downloads([
