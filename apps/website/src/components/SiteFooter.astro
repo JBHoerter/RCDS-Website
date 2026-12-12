@@ -1,0 +1,240 @@
+---
+import type { SiteFooter } from "@rcds/contracts";
+
+interface Props {
+  contact: SiteFooter;
+}
+
+const { wordmark, addressLines, phone, fax, email } = Astro.props.contact;
+---
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <section class="contact-card" aria-labelledby="site-footer-organisation">
+      <h2 id="site-footer-organisation" class="wordmark">
+        <strong>{wordmark.name}</strong> <span>{wordmark.chapter}</span>
+      </h2>
+      <address>
+        <p>
+          {addressLines.map((line, index) => (
+            <>
+              {index > 0 && <br />}
+              {line}
+            </>
+          ))}
+        </p>
+        {(phone || fax) && (
+          <p>
+            {phone && (
+              <>
+                Telefon: <a href={`tel:${phone.number}`}>{phone.label}</a>
+              </>
+            )}
+            {phone && fax && <br />}
+            {fax && <>Telefax: {fax}</>}
+          </p>
+        )}
+        <p>
+          <a href={`mailto:${email}`}>{email}</a>
+        </p>
+      </address>
+    </section>
+
+    <nav class="footer-nav" aria-label="Weitere Informationen">
+      <ul>
+        <li>
+          <a href="/kontakt">Kontakt</a>
+        </li>
+        <li>
+          <a href="/impressum">Impressum</a>
+        </li>
+        <li>
+          <a href="/datenschutz">Datenschutz</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    --angle: 19deg;
+    --ink: #1a3157;
+    --grey: #e0e0e0;
+    --sky: #91bae2;
+    --blue: #3c5fa5;
+    --white: #fff;
+    --shape-shadow: 0 5px 14px rgb(26 49 87 / 14%);
+    --shape-shadow-hover: 0 6px 17px rgb(26 49 87 / 20%);
+    background: linear-gradient(var(--grey) 0 3.25rem, var(--sky) 3.25rem 100%);
+    padding-block: 1rem 3.75rem;
+    font-family:
+      system-ui,
+      -apple-system,
+      "Segoe UI",
+      sans-serif;
+  }
+
+  .footer-grid {
+    box-sizing: border-box;
+    width: min(100% - 3rem, 69rem);
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1.85fr) minmax(19.5rem, 1fr);
+    align-items: center;
+    gap: clamp(3rem, 8vw, 7rem);
+    padding-inline: clamp(2.5rem, 5vw, 4.5rem) 1rem;
+  }
+
+  .contact-card {
+    position: relative;
+    isolation: isolate;
+    padding: 2.6rem clamp(2rem, 6.2vw, 5.25rem) 2.8rem;
+    color: var(--white);
+  }
+
+  .contact-card::before,
+  .footer-nav a::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    transform: skewX(var(--angle));
+    background: var(--blue);
+    box-shadow: var(--shape-shadow);
+    transition: box-shadow 200ms ease;
+  }
+
+  .contact-card:is(:hover, :focus-within)::before,
+  .footer-nav a:is(:hover, :focus-visible)::before {
+    box-shadow: var(--shape-shadow-hover);
+  }
+
+  .wordmark {
+    display: inline-grid;
+    max-width: 100%;
+    margin: 0 0 1.25rem;
+    line-height: 1;
+    overflow-wrap: anywhere;
+  }
+
+  .wordmark strong {
+    font-size: 2.6rem;
+    font-weight: 850;
+    letter-spacing: -0.02em;
+  }
+
+  .wordmark span {
+    border-top: 2px solid currentColor;
+    padding-top: 0.27em;
+    font-size: 1.18rem;
+    font-weight: 550;
+    letter-spacing: 0.115em;
+  }
+
+  address {
+    font-style: normal;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+
+  address p {
+    margin: 0;
+  }
+
+  address p + p {
+    margin-top: 0.875rem;
+  }
+
+  address a {
+    color: inherit;
+    text-decoration: underline #ffffff80;
+    text-underline-offset: 0.21em;
+    transition:
+      text-decoration-color 180ms ease,
+      text-underline-offset 180ms ease;
+  }
+
+  address a:is(:hover, :focus-visible) {
+    text-decoration-color: currentColor;
+    text-underline-offset: 0.36em;
+  }
+
+  a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+
+  .footer-nav {
+    padding-top: 2.25rem;
+    padding-inline-start: clamp(1rem, 2.5vw, 2.5rem);
+  }
+
+  .footer-nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    width: max-content;
+    gap: 0.65rem;
+  }
+
+  .footer-nav a {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding-inline: 0.6rem;
+    color: var(--white);
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .footer-nav a:is(:hover, :focus-visible) {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  .footer-nav a:focus-visible {
+    outline-color: var(--ink);
+  }
+
+  @media (max-width: 54rem) {
+    .site-footer {
+      --angle: 9deg;
+      padding-bottom: 2.5rem;
+    }
+
+    .footer-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2.4rem;
+      padding-inline: 1.15rem;
+    }
+
+    .contact-card {
+      padding: 2rem clamp(1.2rem, 6vw, 3rem) 2.25rem;
+    }
+
+    .footer-nav {
+      padding: 0;
+    }
+  }
+
+  @media (max-width: 23rem) {
+    .footer-grid {
+      width: calc(100% - 2rem);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .contact-card::before,
+    address a,
+    .footer-nav a::before {
+      transition: none;
+    }
+  }
+</style>
