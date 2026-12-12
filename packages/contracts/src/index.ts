@@ -1,7 +1,16 @@
+export interface SiteFooter {
+  wordmark: { name: string; chapter: string };
+  addressLines: readonly string[];
+  phone?: { label: string; number: string };
+  fax?: string;
+  email: string;
+}
+
 export interface Site {
   id: string;
   name: string;
   language: string;
+  footer: SiteFooter;
 }
 
 export interface PageSnapshot<Content = unknown> {
