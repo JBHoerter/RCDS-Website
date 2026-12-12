@@ -54,6 +54,13 @@ test("the selected site includes only its own demo and ships no client scripts",
   assert.doesNotMatch(html, /<(?:script|astro-island)\b/i);
 });
 
+test("the demo header submits to its site search index", async () => {
+  assert.match(await read("index.html"), /action="\/suche\/"/);
+  const search = await read("suche/index.html");
+  assert.match(search, /class="rcds-block search-results"/);
+  assert.ok(search.includes(expected.heading));
+});
+
 test("every page renders the shared header with the site navigation", async () => {
   const html = await read("index.html");
   assert.match(html, /<header class="rcds-header"/);

@@ -64,6 +64,7 @@ export const fixtureSites: readonly SiteSnapshot<
       },
     },
     pages: [
+      contentPage("/suche", "Suche", []),
       page(
         "/",
         "Entwicklungsbeispiel Bayern",
@@ -390,6 +391,7 @@ export const fixtureSites: readonly SiteSnapshot<
       },
     },
     pages: [
+      contentPage("/suche", "Suche", []),
       page(
         "/",
         "Entwicklungsbeispiel TUM",
