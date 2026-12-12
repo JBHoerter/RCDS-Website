@@ -1,4 +1,12 @@
-import { photos, page, text, cards, downloads, profiles } from "./content";
+import {
+  photos,
+  page,
+  text,
+  cards,
+  downloads,
+  profiles,
+  board,
+} from "./content";
 
 const membershipApplication =
   "https://www.rcds-bayern.de/files/user_upload/user_folder_hochschulgruppen/hochschulgruppe_passau/Dokumente/RCDS%20Beitrittserkla%CC%88rung.pdf";
@@ -17,7 +25,7 @@ export const passau = [
         "<p>Das bedeutet in erster Linie, dass viel ehrenamtliches Engagement gefordert ist, um die Gruppe vor Ort zu koordinieren und sie gegenüber der Universität, dem Landes- und Bundesverband des RCDS und der Öffentlichkeit zu vertreten. Daher setzt sich unser aktueller Vorstand auch aus zehn Personen zusammen, die von der Mitgliederversammlung für ein Jahr gewählt wurden und alle unterschiedliche Arbeitsschwerpunkte haben.</p>" +
         "<p>Solltet ihr Fragen, Anregungen oder Kritik haben, steht euch der gesamte Vorstand jederzeit gerne zur Verfügung.</p>",
     ),
-    profiles([
+    board([
       {
         personId: "",
         name: "Maximilian Becker",

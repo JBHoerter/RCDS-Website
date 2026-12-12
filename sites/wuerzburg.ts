@@ -1,4 +1,4 @@
-import { page, text, downloads, profiles } from "./content";
+import { page, text, downloads, board } from "./content";
 
 export const wuerzburg = [
   page("/unser-vorstand", "Der Vorstand", [
@@ -16,7 +16,7 @@ export const wuerzburg = [
         },
       },
     },
-    profiles([
+    board([
       {
         personId: "",
         name: "Fabian Kotschenreuther",

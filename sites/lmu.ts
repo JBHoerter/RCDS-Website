@@ -1,16 +1,13 @@
-import { page, text, cards, downloads, profiles } from "./content";
+import { page, text, cards, downloads, profiles, board } from "./content";
 
 // Show the complete election posters, including list numbers and positions.
 function candidates(people: Parameters<typeof profiles>[0]) {
-  return {
-    type: "People",
-    props: { id: "", layout: "profile", heading: "", people },
-  } as const;
+  return profiles(people, "", "profile");
 }
 
 export const lmu = [
   page("/unser-vorstand", "Der Vorstand und seine Mitglieder", [
-    profiles([
+    board([
       {
         personId: "",
         name: "Maja Bergemann",

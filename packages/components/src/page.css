@@ -307,6 +307,38 @@
   flex: 1 1 320px;
 }
 
+.rcds-people--board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 470px), 1fr));
+  gap: clamp(24px, 4vw, 60px);
+}
+
+.rcds-people--board article {
+  flex-wrap: wrap;
+  align-content: start;
+  gap: 12px 24px;
+  padding: clamp(18px, 2.25vw, 32px);
+  box-shadow: 0 4px 20px rgb(15 43 80 / 12%);
+}
+
+.rcds-people--board article > :is(h2, h3) {
+  flex-basis: 100%;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.rcds-people--board img {
+  width: min(100%, 200px);
+  aspect-ratio: auto;
+  border-radius: 0;
+}
+
+.rcds-people--board article > div {
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+
 .rcds-form {
   max-width: 760px;
   margin-inline: 0;

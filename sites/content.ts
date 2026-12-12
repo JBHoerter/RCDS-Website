@@ -75,11 +75,16 @@ export function cards(links: Destination[], action = "Zur Seite"): Block {
 export function profiles(
   people: Props<"People">["people"],
   heading = "",
+  layout: Props<"People">["layout"] = "cards",
 ): Block {
   return {
     type: "People",
-    props: { id: "", layout: "cards", heading, people },
+    props: { id: "", layout, heading, people },
   };
+}
+
+export function board(people: Props<"People">["people"]): Block {
+  return profiles(people, "", "board");
 }
 
 export function downloads(

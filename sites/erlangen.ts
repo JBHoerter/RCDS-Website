@@ -1,4 +1,4 @@
-import { photos, page, text, downloads, list, profiles } from "./content";
+import { photos, page, text, downloads, list, board } from "./content";
 
 function justifiedText(body: string, heading = "") {
   return {
@@ -40,7 +40,7 @@ export const erlangen = [
         justify: true,
       },
     },
-    profiles([
+    board([
       {
         personId: "",
         name: "Lukas Jall",

@@ -16,7 +16,7 @@ type Profile = {
 
 export type PeopleProps = {
   heading: string;
-  layout: "rows" | "cards" | "profile";
+  layout: "rows" | "cards" | "profile" | "board";
   people: Profile[];
 };
 
@@ -40,6 +40,7 @@ function peopleFields(metadata?: PageMetadata): Fields<PeopleProps> {
       options: [
         { label: "Kompakte Liste", value: "rows" },
         { label: "Karten", value: "cards" },
+        { label: "Vorstand in zwei Spalten", value: "board" },
         { label: "Ausführliches Profil", value: "profile" },
       ],
     },
@@ -108,6 +109,11 @@ export const peopleConfig: ComponentConfig<PeopleProps> = {
               (image) => image.src === (item.image || person?.image),
             );
             const email = item.email?.trim() || person?.email;
+            const title = (
+              <Heading>
+                {name || "Bitte Person auswählen oder Namen eintragen"}
+              </Heading>
+            );
             const details = [
               item.role,
               item.chapter || person?.chapter,
@@ -117,12 +123,12 @@ export const peopleConfig: ComponentConfig<PeopleProps> = {
               .join(" · ");
             return (
               <article key={index}>
+                {layout === "board" && title}
                 {image && <img src={image.src} loading="lazy" alt="" />}
                 <div>
-                  <Heading>
-                    {name || "Bitte Person auswählen oder Namen eintragen"}
-                  </Heading>
+                  {layout !== "board" && title}
                   {details && <p>{details}</p>}
+                  {layout === "board" && item.biography}
                   {email && (
                     <a
                       href={
@@ -134,7 +140,7 @@ export const peopleConfig: ComponentConfig<PeopleProps> = {
                       {email}
                     </a>
                   )}
-                  {item.biography}
+                  {layout !== "board" && item.biography}
                 </div>
               </article>
             );

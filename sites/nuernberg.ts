@@ -1,4 +1,4 @@
-import { page, text, profiles } from "./content";
+import { page, text, board } from "./content";
 
 export const nuernberg = [
   page("/unser-vorstand", "Unser Vorstand", [
@@ -16,7 +16,7 @@ export const nuernberg = [
         justify: true,
       },
     },
-    profiles([
+    board([
       { personId: "", name: "Finn Wirner", role: "Vorsitzender" },
       {
         personId: "",
