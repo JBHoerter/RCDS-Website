@@ -266,6 +266,30 @@ if (siteId === "bayern") {
     const press = await read("presse/index.html");
     assert.equal((press.match(/<article>/g) ?? []).length, 65);
   });
+  test("Themen renders the illustrated intro, download and linked topic cards in order", async () => {
+    const topics = await read("themen/index.html");
+    assert.match(
+      topics,
+      /<h1>Unsere Themen<\/h1>[\s\S]*?class="rcds-text__copy"[\s\S]*?class="rcds-text__illustration"[\s\S]*?<img src="\/bayern\/themen-1.webp"[\s\S]*?rcds-downloads--columns"><h2>Unsere Grundsatzbeschlüsse<\/h2>[\s\S]*?\.pdf" download=""[\s\S]*?rcds-list--cards"><h2>Themen<\/h2>/,
+    );
+    const cards = [...topics.matchAll(/<article>[\s\S]*?<\/article>/g)].map(
+      ([article]) => article,
+    );
+    const details = files.filter((file) => file.startsWith("themen-details/"));
+    assert.equal(cards.length, details.length);
+    assert.match(cards[0], /Beschlussmappe der 78\. LDV 2025/);
+    assert.match(
+      cards[0],
+      /class="rcds-list__highlights"><li>Studentisches Mietrecht<\/li>/,
+    );
+    assert.match(cards.at(-1), /<p class="rcds-entry-summary">[^<]+<\/p>/);
+    for (const card of cards) {
+      assert.match(
+        card,
+        /class="rcds-list__more" href="\/themen-details\/[^"]+"/,
+      );
+    }
+  });
 }
 if (siteId === "lmu") {
   test("candidate links belong to the menu revision and participate in target validation", () => {

@@ -246,17 +246,30 @@ export const bayern = [
     list("press", "Pressemitteilungen"),
   ]),
   page("/themen", "Unsere Themen", [
-    text(
-      "<p>Auf den Landesdelegiertenversammlungen beschließen die Hochschulgruppen gemeinsame Positionen zur bayerischen Hochschulpolitik.</p>",
-    ),
-    photos("Hochschulpolitik", "/bayern/themen-1.webp"),
-    downloads([
+    {
+      type: "TextBlock",
+      props: {
+        id: "",
+        heading: "",
+        body: '<p>Auf den Landesdelegiertenversammlungen beschließen die Hochschulgruppen gemeinsame Positionen zur bayerischen Hochschulpolitik. Dabei geht es etwa um die Finanzierung des Studiums, die Qualität der Lehre und die studentische Mitbestimmung.</p><p>Die Beschlussmappen geben einen Überblick über die Anträge und Entscheidungen der einzelnen Versammlungen. Unsere Grundsatzerklärung und die Positionen zu einzelnen Hochschulthemen findet ihr ebenfalls auf dieser Seite.</p><p>Fehlt euch ein Thema? Dann <a href="/kontakt">schreibt uns</a> und erzählt uns, was euch an eurer Hochschule beschäftigt.</p>',
+        illustration: {
+          src: "/bayern/themen-1.webp",
+          alt: "Delegierte stimmen mit blau-weißen Stimmkarten ab",
+        },
+      },
+    },
+    downloads(
       [
-        "Banzer Grundsatzerklärung für ideologiefreie Hochschulen",
-        "https://www.rcds-bayern.de/files/user_upload/user_folder_bayern/Beschl%C3%BCsse/Banzer%20Grunsatzerkl%C3%A4rung%20f%C3%BCr%20ideologiefreie%20Hochschulen.pdf",
+        [
+          "Banzer Grundsatzerklärung für ideologiefreie Hochschulen",
+          "https://www.rcds-bayern.de/files/user_upload/user_folder_bayern/Beschl%C3%BCsse/Banzer%20Grunsatzerkl%C3%A4rung%20f%C3%BCr%20ideologiefreie%20Hochschulen.pdf",
+          "2022: Banzer Grundsatzerklärung für ideologiefreie Hochschulen",
+        ],
       ],
-    ]),
-    list("topics", "Positionen und Beschlüsse"),
+      "Unsere Grundsatzbeschlüsse",
+      "columns",
+    ),
+    list("topics", "Themen", 0, "cards"),
   ]),
   page(
     "/termine/delegationsreise-usa",
@@ -1031,9 +1044,6 @@ export const bayern = [
     "/themen-details/beschlussmappe-der-78-ldv-2025",
     "Beschlussmappe der 78. LDV 2025",
     [
-      text(
-        "<p>Die Delegierten berieten über studentisches Mietrecht, die Psychotherapieausbildung, Bibliotheksetats und Nachteilsausgleiche für chronisch kranke Studierende.</p>",
-      ),
       downloads([
         [
           "Beschlussmappe LDV 2025",
@@ -1041,156 +1051,211 @@ export const bayern = [
         ],
       ]),
     ],
-    { collection: "topics", backLink: "/themen" },
+    {
+      collection: "topics",
+      backLink: "/themen",
+      summary:
+        "Die Delegierten berieten über studentisches Mietrecht, die Psychotherapieausbildung, Bibliotheksetats und Nachteilsausgleiche für chronisch kranke Studierende.",
+      highlights: [
+        { label: "Studentisches Mietrecht" },
+        { label: "Ausbildung in der Psychotherapie" },
+        { label: "Finanzierung von Hochschulbibliotheken" },
+        { label: "Nachteilsausgleiche für chronisch kranke Studierende" },
+      ],
+    },
   ),
   page(
     "/themen-details/beschlussmappe-der-77-ldv-2024",
     "Beschlussmappe der 77. LDV 2024",
-    [
-      text(
-        "<p>Die digitale Lehre war Schwerpunkt des Leitantrags. Weitere Beschlüsse betreffen akademische Abschlüsse.</p>",
-      ),
-    ],
-    { collection: "topics", backLink: "/themen" },
+    [],
+    {
+      collection: "topics",
+      backLink: "/themen",
+      summary:
+        "Die digitale Lehre war Schwerpunkt des Leitantrags. Weitere Beschlüsse betreffen akademische Abschlüsse.",
+      highlights: [
+        { label: "Digitale Lehre als Schwerpunkt des Leitantrags" },
+        { label: "Akademische Abschlüsse" },
+      ],
+    },
   ),
   page(
     "/themen-details/beschlussmappe-der-76-ldv-2023",
     "Beschlussmappe der 76. LDV 2023",
-    [
-      text(
-        "<p>Die Versammlung befasste sich mit der Fernleihe, der Qualifikation von Studierenden und einem teilweise integrierten juristischen Bachelor.</p>",
-      ),
-    ],
-    { collection: "topics", backLink: "/themen" },
+    [],
+    {
+      collection: "topics",
+      backLink: "/themen",
+      summary:
+        "Die Versammlung befasste sich mit der Fernleihe, der Qualifikation von Studierenden und einem teilweise integrierten juristischen Bachelor.",
+      highlights: [
+        { label: "Fernleihe" },
+        { label: "Qualifikation von Studierenden" },
+        { label: "Teilweise integrierter juristischer Bachelor" },
+      ],
+    },
   ),
   page(
     "/themen-details/beschlussmappe-der-75-ldv-2022",
     "Beschlussmappe der 75. LDV 2022",
-    [
-      text(
-        "<p>Neben der Banzer Erklärung standen die Absetzbarkeit von Studienmitteln, duale Studiengänge und Präsenzveranstaltungen auf der Tagesordnung.</p>",
-      ),
-    ],
-    { collection: "topics", backLink: "/themen" },
+    [],
+    {
+      collection: "topics",
+      backLink: "/themen",
+      summary:
+        "Neben der Banzer Erklärung standen die Absetzbarkeit von Studienmitteln, duale Studiengänge und Präsenzveranstaltungen auf der Tagesordnung.",
+      highlights: [
+        { label: "Banzer Grundsatzerklärung" },
+        { label: "Absetzbarkeit von Studienmitteln" },
+        { label: "Duale Studiengänge" },
+        { label: "Präsenzveranstaltungen" },
+      ],
+    },
   ),
   page(
     "/themen-details/beschlussmappe-der-74-ldv-2021",
     "Beschlussmappe der 74. LDV 2021",
-    [
-      text(
-        "<p>Zu den Themen gehörten studentische Beteiligung, die juristische Ausbildung und der Transfer von Forschungsergebnissen.</p>",
-      ),
-    ],
-    { collection: "topics", backLink: "/themen" },
+    [],
+    {
+      collection: "topics",
+      backLink: "/themen",
+      summary:
+        "Zu den Themen gehörten studentische Beteiligung, die juristische Ausbildung und der Transfer von Forschungsergebnissen.",
+      highlights: [
+        { label: "Studentische Beteiligung" },
+        { label: "Juristische Ausbildung" },
+        { label: "Transfer von Forschungsergebnissen" },
+      ],
+    },
   ),
   page(
     "/themen-details/beschlussmappe-der-74-ldv-2021-kopie",
     "Beschlussmappe der 73. LDV 2020",
-    [
-      text(
-        "<p>Die Gruppen diskutierten unter anderem Abschlussprämien und die Möglichkeit, Hochschulwahlen online abzuhalten.</p>",
-      ),
-    ],
-    { collection: "topics", backLink: "/themen" },
+    [],
+    {
+      collection: "topics",
+      backLink: "/themen",
+      summary:
+        "Die Gruppen diskutierten unter anderem Abschlussprämien und die Möglichkeit, Hochschulwahlen online abzuhalten.",
+      highlights: [
+        { label: "Abschlussprämien" },
+        { label: "Online-Hochschulwahlen" },
+      ],
+    },
   ),
   page(
     "/themen-details/beschlussmappe-der-72-ldv-2019",
     "Beschlussmappe der 72. LDV 2019",
-    [
-      text(
-        "<p>Die Beschlüsse behandeln die Lehramtsprüfung, juristische Praktika und Urlaubssemester für Unternehmensgründungen.</p>",
-      ),
-    ],
-    { collection: "topics", backLink: "/themen" },
+    [],
+    {
+      collection: "topics",
+      backLink: "/themen",
+      summary:
+        "Die Beschlüsse behandeln die Lehramtsprüfung, juristische Praktika und Urlaubssemester für Unternehmensgründungen.",
+      highlights: [
+        { label: "Lehramtsprüfung" },
+        { label: "Juristische Praktika" },
+        { label: "Urlaubssemester für Unternehmensgründungen" },
+      ],
+    },
   ),
   page(
     "/themen-details/ausbau-und-vermehrte-foerderung-der-psychosozialen-beratungsstellen-an-deutschen-universitaeten-ehem-h05-ldv-2017",
     "Ausbau und vermehrte Förderung der psychosozialen Beratungsstellen an deutschen Universitäten (ehem. H05 LDV 2017)",
-    [
-      text(
-        "<p>Universitäten sollen mehr psychosoziale Beratung anbieten und dafür zusätzliche Mittel erhalten.</p>",
-      ),
-    ],
-    { collection: "topics", backLink: "/themen" },
+    [],
+    {
+      collection: "topics",
+      backLink: "/themen",
+      summary:
+        "Universitäten sollen mehr psychosoziale Beratung anbieten und dafür zusätzliche Mittel erhalten.",
+    },
   ),
   page(
     "/themen-details/entzug-der-akkreditierung-fuer-extremistische-hochschulgruppen",
     "Entzug der Akkreditierung für extremistische Hochschulgruppen",
-    [
-      text(
-        "<p>Der Verband fordert Konsequenzen für die Anerkennung von Gruppen, die der Verfassungsschutz als extremistisch führt.</p>",
-      ),
-    ],
-    { collection: "topics", backLink: "/themen" },
+    [],
+    {
+      collection: "topics",
+      backLink: "/themen",
+      summary:
+        "Der Verband fordert Konsequenzen für die Anerkennung von Gruppen, die der Verfassungsschutz als extremistisch führt.",
+    },
   ),
   page(
     "/themen-details/erleichterter-zugang-zu-zulassungsbeschraenkten-studiengaengen-durch-wehr-und-zivildienst",
     "Erleichterter Zugang zu zulassungsbeschränkten Studiengängen durch Wehr- und Zivildienst",
-    [
-      text(
-        "<p>Der RCDS möchte bei der Studienplatzvergabe geleistete Dienste berücksichtigen, darunter den Bundesfreiwilligendienst und das freiwillige soziale oder ökologische Jahr.</p>",
-      ),
-    ],
-    { collection: "topics", backLink: "/themen" },
+    [],
+    {
+      collection: "topics",
+      backLink: "/themen",
+      summary:
+        "Der RCDS möchte bei der Studienplatzvergabe geleistete Dienste berücksichtigen, darunter den Bundesfreiwilligendienst und das freiwillige soziale oder ökologische Jahr.",
+    },
   ),
   page(
     "/themen-details/etablierung-von-start-up-centern",
     "Etablierung von Start-Up-Centern",
-    [
-      text(
-        "<p>Gründungszentren an den Hochschulen sollen Gründern in ganz Bayern nach einheitlichen Regeln Unterstützung bieten.</p>",
-      ),
-    ],
-    { collection: "topics", backLink: "/themen" },
+    [],
+    {
+      collection: "topics",
+      backLink: "/themen",
+      summary:
+        "Gründungszentren an den Hochschulen sollen Gründern in ganz Bayern nach einheitlichen Regeln Unterstützung bieten.",
+    },
   ),
   page(
     "/themen-details/fristgerechte-ankuendigung-von-pruefungsterminen",
     "Fristgerechte Ankündigung von Prüfungsterminen",
-    [
-      text(
-        "<p>Studierende sollen den genauen Prüfungstag innerhalb einer landesweit verbindlichen Frist erfahren.</p>",
-      ),
-    ],
-    { collection: "topics", backLink: "/themen" },
+    [],
+    {
+      collection: "topics",
+      backLink: "/themen",
+      summary:
+        "Studierende sollen den genauen Prüfungstag innerhalb einer landesweit verbindlichen Frist erfahren.",
+    },
   ),
   page(
     "/themen-details/pflicht-zur-offenlegung-staatlicher-gelder-durch-studentische-gremien",
     "Pflicht zur Offenlegung staatlicher Gelder durch studentische Gremien",
-    [
-      text(
-        "<p>Studentische Hochschulorgane sollen offenlegen, wie sie öffentliche Mittel verwenden.</p>",
-      ),
-    ],
-    { collection: "topics", backLink: "/themen" },
+    [],
+    {
+      collection: "topics",
+      backLink: "/themen",
+      summary:
+        "Studentische Hochschulorgane sollen offenlegen, wie sie öffentliche Mittel verwenden.",
+    },
   ),
   page(
     "/themen-details/selbststaendige-anmeldung-zu-wiederholungspruefungen",
     "Selbstständige Anmeldung zu Wiederholungsprüfungen",
-    [
-      text(
-        "<p>Über die Anmeldung zu einem weiteren Prüfungsversuch sollen die Studierenden selbst entscheiden.</p>",
-      ),
-    ],
-    { collection: "topics", backLink: "/themen" },
+    [],
+    {
+      collection: "topics",
+      backLink: "/themen",
+      summary:
+        "Über die Anmeldung zu einem weiteren Prüfungsversuch sollen die Studierenden selbst entscheiden.",
+    },
   ),
   page(
     "/themen-details/verzoegerung-des-eintritts-in-die-studentische-krankenversicherung",
     "Verzögerung des Eintritts in die studentische Krankenversicherung",
-    [
-      text(
-        "<p>Eine vor dem Studium abgeschlossene Berufsausbildung soll die Dauer der Familienversicherung über den 25. Geburtstag hinaus verlängern.</p>",
-      ),
-    ],
-    { collection: "topics", backLink: "/themen" },
+    [],
+    {
+      collection: "topics",
+      backLink: "/themen",
+      summary:
+        "Eine vor dem Studium abgeschlossene Berufsausbildung soll die Dauer der Familienversicherung über den 25. Geburtstag hinaus verlängern.",
+    },
   ),
   page(
     "/themen-details/zertifikatsstudium-start-up-und-gruendertum",
     "Zertifikatsstudium Start-Up und Gründertum",
-    [
-      text(
-        "<p>Studierende sollen ihre Teilnahme an einem Gründungskurs mit einem Hochschulzertifikat nachweisen können.</p>",
-      ),
-    ],
-    { collection: "topics", backLink: "/themen" },
+    [],
+    {
+      collection: "topics",
+      backLink: "/themen",
+      summary:
+        "Studierende sollen ihre Teilnahme an einem Gründungskurs mit einem Hochschulzertifikat nachweisen können.",
+    },
   ),
 ];

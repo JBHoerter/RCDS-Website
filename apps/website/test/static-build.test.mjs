@@ -134,6 +134,19 @@ if (siteId === "bayern") {
     assert.ok(event.includes(`(PDF, ${Math.ceil(file.length / 1024)} KB)`));
   });
 
+  test("unlisted pages still display their summary without collection details", async () => {
+    const detail = await readContent("presse/hochschulpolitik");
+    assert.match(
+      detail,
+      /<p class="rcds-entry-summary">Wir vertreten studentische Interessen an den Hochschulen\.<\/p>/,
+    );
+    assert.doesNotMatch(detail, /Presse-Team|Zurück zur Übersicht/);
+    assert.doesNotMatch(
+      await readContent("presse"),
+      /href="\/presse\/hochschulpolitik"/,
+    );
+  });
+
   test("the four form presets stay disabled on static pages and isolate event questions", async () => {
     const join = await readContent("mitglied-werden");
     const supporter = await readContent("foerdermitgliedschaft");

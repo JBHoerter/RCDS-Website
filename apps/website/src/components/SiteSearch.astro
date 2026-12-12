@@ -29,7 +29,10 @@ function indexText({ pathname, content }: PageSnapshot<DemoPageData>) {
       case "LinkCards":
         return block.props.cards.map((c) => c.title + " " + c.description);
       case "Downloads":
-        return [heading, ...block.props.files.map((f) => f.label)];
+        return [
+          heading,
+          ...block.props.files.flatMap((f) => [f.title, f.label]),
+        ];
       case "Images":
         return block.props.images.map((image) => image.caption);
       default:
@@ -41,6 +44,7 @@ function indexText({ pathname, content }: PageSnapshot<DemoPageData>) {
     pathname.replace(/[/_-]+/g, " ").trim(),
     entry?.summary,
     entry?.location,
+    ...(entry?.highlights ?? []).map(({ label }) => label),
     ...terms,
   ]
     .join(" ")

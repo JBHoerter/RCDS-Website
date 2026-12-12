@@ -69,6 +69,50 @@ body {
   transform: skewX(-35deg);
 }
 
+.rcds-main:has(
+  > .rcds-content > div:only-child > .rcds-text--illustrated:first-child
+) {
+  > h1 {
+    font-size: clamp(26px, 2.3vw, 32px);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin: 0 0 24px;
+  }
+  > h1::after {
+    display: none;
+  }
+  > .rcds-content > div > .rcds-text--illustrated:first-child {
+    margin-top: 0;
+  }
+  @media (width > 54rem) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto 1fr;
+    column-gap: 5%;
+    align-items: start;
+
+    > .rcds-content,
+    > .rcds-content > div,
+    > .rcds-content > div > .rcds-text--illustrated:first-child {
+      display: contents;
+    }
+    > .rcds-content > div > .rcds-text--illustrated:first-child {
+      > .rcds-text__copy {
+        grid-column: 1;
+        grid-row: 2;
+      }
+      > .rcds-text__illustration {
+        grid-column: 2;
+        grid-row: 1 / 3;
+      }
+    }
+    > .rcds-content > div > .rcds-text--illustrated:first-child ~ * {
+      grid-column: 1 / -1;
+      width: 100%;
+    }
+  }
+}
+
 .rcds-main .rcds-link-cards {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
