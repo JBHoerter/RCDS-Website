@@ -52,6 +52,23 @@
   height: var(--rcds-logo-h);
 }
 
+/* Only the diamond extends into the bar. Keep the transparent area above
+   the first navigation tab out of the home link's hit target. */
+a.rcds-header__logo {
+  --bar-edge: calc(
+    var(--rcds-top-h) - var(--rcds-logo-top) + var(--rcds-logo-lift)
+  );
+  --diamond-edge: calc(var(--rcds-logo-h) * var(--rcds-logo-wordmark-x));
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% var(--bar-edge),
+    var(--diamond-edge) var(--bar-edge),
+    var(--diamond-edge) 100%,
+    0 100%
+  );
+}
+
 .rcds-header__logo img {
   display: block;
   width: 100%;
