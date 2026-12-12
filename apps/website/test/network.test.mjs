@@ -220,6 +220,13 @@ if (siteId === "bayern") {
       /<img[^>]+src="\/bayern\/geschichte-des-rcds-1\.webp"[\s\S]*<h2>Ein gemeinsamer Verband<\/h2>/,
     );
   });
+  test("search finds the history page by Geschichte", async () => {
+    const search = await read("suche/index.html");
+    assert.match(
+      search,
+      /<li[^>]*data-index="[^"]*geschichte des rcds[^"]*"[^>]*><a href="\/geschichte-des-rcds"[^>]*>RCDS in Bayern e\.V\. – Die Anfänge<\/a>/i,
+    );
+  });
   test("directory links directly to every chapter domain", async () => {
     const directory = await read("hochschulgruppen/index.html");
     const cards = [
