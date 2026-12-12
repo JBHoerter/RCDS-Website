@@ -1,5 +1,6 @@
 import type { NavigationData } from "@rcds/components";
 import type { SiteSnapshot } from "@rcds/contracts";
+import { hasMissingPage } from "../../../sites/snapshot";
 
 /**
  * Returns the site's published navigation from the API when `RCDS_API_URL` is set,
@@ -30,5 +31,11 @@ export async function loadPublishedNavigation(
     );
   }
   const { data } = (await response.json()) as { data: NavigationData };
+  if (hasMissingPage(data, snapshot.pages)) {
+    console.warn(
+      `Published navigation for "${snapshot.site.id}" links to unavailable pages. Using configured navigation.`,
+    );
+    return snapshot.navigation;
+  }
   return data;
 }

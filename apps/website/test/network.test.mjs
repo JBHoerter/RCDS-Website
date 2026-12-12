@@ -3,6 +3,7 @@ import { existsSync } from "node:fs";
 import { readFile, readdir } from "node:fs/promises";
 import { test } from "node:test";
 import { domains } from "../../../sites/domains.ts";
+import { hasMissingPage, navigation } from "../../../sites/snapshot.ts";
 
 const siteId = process.env.SITE_ID ?? "bayern";
 const domain = domains[siteId];
@@ -109,6 +110,37 @@ if (siteId === "bayern") {
   });
 }
 if (siteId === "tum") {
+  test("published menus must reference existing pages, including dropdown entries", () => {
+    const pages = [{ pathname: "/" }, { pathname: "/vorstand" }];
+    assert.equal(
+      hasMissingPage(navigation("tum", [["Team", "/team"]]), pages),
+      true,
+    );
+    assert.equal(
+      hasMissingPage(
+        navigation("tum", [["Start", "/", [["Team", "/team"]]]]),
+        pages,
+      ),
+      true,
+    );
+    assert.equal(
+      hasMissingPage(
+        navigation("tum", [
+          [
+            "Start",
+            "/",
+            [
+              ["Team", "/vorstand/"],
+              ["Bayern", "https://rcds-bayern.de/"],
+            ],
+          ],
+        ]),
+        pages,
+      ),
+      false,
+    );
+  });
+
   test("TUM carries its own routes and board", async () => {
     assert.match(home, /href="\/vorstand"/);
     const board = await read("vorstand/index.html");

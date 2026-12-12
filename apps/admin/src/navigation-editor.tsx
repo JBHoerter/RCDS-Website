@@ -10,11 +10,12 @@ import {
   type NavigationMetadata,
 } from "@rcds/components";
 import type { SiteSnapshot } from "@rcds/contracts";
+import { hasMissingPage } from "../../../sites/snapshot";
 import { documentApi, type Revision, type RevisionSummary } from "./api";
 
 const AUTOSAVE_DELAY_MS = 800;
 
-// The header has no mobile layout yet, so the editor previews desktop widths only.
+// A desktop viewport exposes all tabs for drag and drop.
 const VIEWPORTS = [
   {
     width: 1440,
@@ -106,17 +107,27 @@ export function NavigationEditor({
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const queue = useRef<Promise<unknown>>(Promise.resolve());
 
-  const showRevision = useCallback((revision: Revision<NavigationData>) => {
-    lastSaved.current = { json: serialize(revision.data), revision };
-    pending.current = undefined;
-    setTabCount(countNavTabs(revision.data));
-    setEditor((previous) => ({
-      status: "ready",
-      data: revision.data,
-      key: previous.status === "ready" ? previous.key + 1 : 0,
-    }));
-    setSaveStatus("saved");
-  }, []);
+  const showRevision = useCallback(
+    (revision: Revision<NavigationData>, message?: string) => {
+      lastSaved.current = { json: serialize(revision.data), revision };
+      pending.current = undefined;
+      const incompatible = hasMissingPage(revision.data, pages);
+      const data = incompatible ? snapshot.navigation : revision.data;
+      setNotice(
+        incompatible
+          ? "Diese Version verweist auf fehlende Seiten. Du siehst die Standardnavigation. Die gespeicherte Version bleibt im Verlauf verfügbar."
+          : message,
+      );
+      setTabCount(countNavTabs(data));
+      setEditor((previous) => ({
+        status: "ready",
+        data,
+        key: previous.status === "ready" ? previous.key + 1 : 0,
+      }));
+      setSaveStatus("saved");
+    },
+    [pages, snapshot.navigation],
+  );
 
   const refreshRevisions = useCallback(async () => {
     setRevisions(await api.list());
@@ -208,11 +219,11 @@ export function NavigationEditor({
       await flush();
       try {
         const revision = await api.restore(id);
-        showRevision(revision);
-        await refreshRevisions();
-        setNotice(
+        showRevision(
+          revision,
           `Version ${id} wurde als neue Version ${revision.id} wiederhergestellt.`,
         );
+        await refreshRevisions();
       } catch {
         setNotice("Wiederherstellen fehlgeschlagen.");
       }

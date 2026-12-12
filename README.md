@@ -34,8 +34,10 @@ The API stores revisions in SQLite, by default in `rcds.sqlite3` in the working 
 
 ```sh
 RCDS_API_URL=http://127.0.0.1:3001 pnpm build:network
-SITE_ID=bayern pnpm build:website
+RCDS_API_URL=http://127.0.0.1:3001 SITE_ID=bayern pnpm build:website
 ```
+
+An older demo revision may point to unavailable pages, such as TUM’s former `/team`. The editor and static build use the configured menu when a tab or dropdown references a missing page. The old revision stays in the version history. Publish the replacement menu from the editor to make it the active revision.
 
 ### Page content
 
@@ -48,6 +50,7 @@ Puck's **Publish** button exposes the resulting JSON under **Lokales JSON-Ergebn
 ## Build and check
 
 ```sh
+pnpm build:network
 SITE_ID=bayern pnpm build:website && SITE_ID=bayern pnpm test:website
 SITE_ID=tum pnpm build:website && SITE_ID=tum pnpm test:website
 pnpm build:admin
