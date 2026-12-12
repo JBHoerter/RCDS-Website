@@ -74,6 +74,7 @@ export const augsburg = [
           "<p>Wir treffen uns jeden zweiten Dienstag im Monat um 19:00 Uhr zum Stammtisch.</p>" +
           "<p>Aufgrund der momentanen Situation treffen wir uns über Zoom.</p>" +
           "<p>Für weitere Informationen könnt ihr uns gerne anschreiben.</p>",
+        imageLeft: true,
         illustration: {
           src: "/augsburg/willkommen-1.webp",
           alt: "Mitglieder des RCDS Augsburg",

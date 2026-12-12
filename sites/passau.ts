@@ -1,4 +1,5 @@
 import {
+  columns,
   photos,
   page,
   text,
@@ -279,41 +280,53 @@ export const passau = [
     ),
     text(
       "<p>Der RCDS Passau e.V. beehrt sich, seine Mitglieder, Förderer und Freunde herzlich zum traditionellen Winterball am Samstag, den 05.12.2026 auf der MS Regina Danubia mit Zwei-Gänge-Menü, Spendentombola und anschließender Afterparty einzuladen.</p>" +
-        '<h2><a href="https://forms.gle/o98MEpnwNLpF9Tq56"><strong>Jetzt hier Karten bestellen!</strong></a></h2>' +
-        "<p><strong>Karten können ab sofort über das verlinkte Formular bestellt werden!</strong><br>Der Preis beträgt 45,00 € pro Karte. Darin enthalten sind die Schifffahrt, das Zwei-Gänge-Menü sowie der Eintritt zur Afterparty mit Mitternachtssnack.</p>" +
-        "<p>Da nur eine begrenzte Anzahl an Karten verfügbar ist, empfehlen wir eine frühzeitige Anmeldung! Vorbehaltlich eines vorherigen Ausverkaufs aller Karten, ist eine Anmeldung bis zum <strong>26.11.2026</strong> möglich. Spätere Anmeldungen können aus organisatorischen Gründen leider nicht mehr berücksichtigt werden. Im Zweifel gilt das Windhund-Prinzip. Buchungsbestätigungen können erst verschickt werden, nachdem der vollständige Kartenpreis auf dem Konto des RCDS Passau e.V. eingegangen ist. Weitere Hinweise dazu stehen im verlinkten Anmeldeformular.</p>" +
+        '<p><strong>Die Anmeldefrist endete am 26.11.2026.</strong> <a href="https://forms.gle/o98MEpnwNLpF9Tq56">Zum damaligen Buchungsformular</a></p>' +
+        "<p>Der Preis betrug 45,00 € pro Karte. Darin enthalten waren die Schifffahrt, das Zwei-Gänge-Menü sowie der Eintritt zur Afterparty mit Mitternachtssnack.</p>" +
+        "<p>Da nur eine begrenzte Anzahl an Karten verfügbar war, galt das Windhund-Prinzip. Spätere Anmeldungen konnten aus organisatorischen Gründen leider nicht mehr berücksichtigt werden. Buchungsbestätigungen konnten erst verschickt werden, nachdem der vollständige Kartenpreis auf dem Konto des RCDS Passau e.V. eingegangen war. Weitere Hinweise dazu stehen im verlinkten Anmeldeformular.</p>" +
         '<p><strong>Für Rückfragen steht der Gruppenvorstand jederzeit gerne unter <a href="mailto:winterball@rcds-passau.de">winterball@rcds-passau.de</a> zur Verfügung.</strong></p>',
     ),
-    text(
-      "<p>Das Boarding beginnt um 19 Uhr an der Anlegestelle A12 und das Schiff legt um Punkt 19:30 Uhr ab. Nach einer kurzen Begrüßung auf dem Schiff folgt ein Zwei-Gänge-Menü, der Verkauf von Tombola-Losen zugunsten der Passauer Tafel und der feierliche Ballabend.</p>" +
-        "<p>Der festliche Teil wird traditionell durch einen Tanz des Gruppenvorsitzenden des RCDS Passau sowie des Landesvorsitzenden des RCDS Bayern eröffnet. Anschließend bleibt für alle Gäste bis zum Anlegen des Schiffs in Passau gegen Mitternacht genug Zeit, selbst das Tanzbein zu schwingen, Fotos zu machen und den Abend bei guter Stimmung an der Bar zu genießen.</p>" +
-        "<p>Danach geht es traditionell noch zu einer Afterparty, deren Ort auf dem Schiff bekanntgegeben wird.</p>",
-      "Ablaufplan",
+    columns(
+      [
+        text(
+          "<p>Das Boarding beginnt um 19 Uhr an der Anlegestelle A12 und das Schiff legt um Punkt 19:30 Uhr ab. Nach einer kurzen Begrüßung auf dem Schiff folgt ein Zwei-Gänge-Menü, der Verkauf von Tombola-Losen zugunsten der Passauer Tafel und der feierliche Ballabend.</p>" +
+            "<p>Der festliche Teil wird traditionell durch einen Tanz des Gruppenvorsitzenden des RCDS Passau sowie des Landesvorsitzenden des RCDS Bayern eröffnet. Anschließend bleibt für alle Gäste bis zum Anlegen des Schiffs in Passau gegen Mitternacht genug Zeit, selbst das Tanzbein zu schwingen, Fotos zu machen und den Abend bei guter Stimmung an der Bar zu genießen.</p>" +
+            "<p>Danach geht es traditionell noch zu einer Afterparty, deren Ort auf dem Schiff bekanntgegeben wird.</p>",
+          "Ablaufplan",
+        ),
+      ],
+      [
+        text(
+          "<p>Die Anfänge des Passauer Winterballs reichen in die frühen 2000er Jahre zurück.</p>" +
+            '<p>Auf der RCDS-Bundesdelegiertenversammlung in Berlin im Oktober 2025 wurde der Winterball des RCDS Passau mit dem <a href="https://www.gerd-langguth-preis.de/">Gerd-Langguth-Preis</a> des Rings Christlich-Demokratischer Akademiker (RCDA) in der Kategorie Gold ausgezeichnet.</p>',
+          "Die Geschichte des Winterballs",
+        ),
+      ],
     ),
-    text(
-      "<p>Die Anfänge des Passauer Winterballs reichen in die frühen 2000er Jahre zurück.</p>" +
-        '<p>Auf der RCDS-Bundesdelegiertenversammlung in Berlin im Oktober 2025 wurde der Winterball des RCDS Passau mit dem <a href="https://www.gerd-langguth-preis.de/">Gerd-Langguth-Preis</a> des Rings Christlich-Demokratischer Akademiker (RCDA) in der Kategorie Gold ausgezeichnet.</p>',
-      "Die Geschichte des Winterballs",
-    ),
-    text(
-      "<p><strong>1. Was ist der Winterball?</strong></p>" +
-        "<p>Der Winterball ist ein Gala-Abend, auf welchem neben schönem Essen besonders auf Tanz – insbesondere Standardtänze – viel Wert gelegt wird. Der Winterball wird vom RCDS Passau schon seit vielen Jahren ausgerichtet, zunächst an Land und seit nunmehr über 15 Jahren auf einem Donauschiff.</p>" +
-        "<p><strong>2. Wie ist der Dresscode?</strong></p>" +
-        "<p>Da der Winterball eine gehobene Festivität ist, bitten wir grundsätzlich um Abendgarderobe bzw. Black Tie. Das heißt für die Damen ein Abendkleid, für den Mann einen Smoking. Falls nicht vorhanden, ist selbstverständlich auch ein dunkler Anzug gestattet.</p>" +
-        "<p><strong>3. Was genau ist die Tombola?</strong></p>" +
-        "<p>Auf dem Winterball gibt es traditionell auch immer eine Spendensammlung für einen guten Zweck. Daher werden nach dem Essen Tombola-Lose verkauft, wobei der gesamte Erlös hieraus der Passauer Tafel e.V. gespendet wird. Zu gewinnen gibt es Preise, welche von Passauer Unternehmen gestiftet wurden.</p>" +
-        "<p><strong>4. Muss ich gut tanzen können?</strong></p>" +
-        "<p>Nein! Viele der Gäste tanzen nicht oft. Es wird also keiner ausgelacht oder komisch angeschaut, wenn die eine oder andere Figur nicht ganz gelingen will. Hauptsache, ihr habt Spaß dabei! Wer gar nicht tanzen will, kann sich auch an die Bar im Obergeschoss gesellen und dort den Abend in festlicher Atmosphäre bei einem guten Cocktail und/oder einer Zigarre verbringen.</p>" +
-        "<p><strong>5. Ist der Winterball eine politische Veranstaltung?</strong></p>" +
-        '<p>Nein, der Winterball ist eine reine Vergnügungsfahrt. Obgleich traditionell viele namhafte Mandats- und Funktionsträger zu unseren Gästen zählen, wollen wir niemanden mit Reden oder Grußworten langweilen, weshalb es lediglich eine kurze Begrüßung durch den Gruppen- und den Landesvorsitzenden gibt. Der politische Teil wird am Samstag und Sonntag auf dem Landesausschuss des RCDS in Bayern e.V. diskutiert, welcher in der Universität Passau stattfindet. Zum Winter-LA kannst du dich zu gegebener Zeit auf der Internetseite des <a href="https://www.rcds-bayern.de/termine/">RCDS Bayern</a> anmelden.</p>',
-      "FAQ",
-    ),
-    text("", "Bildergalerie"),
-    photos(
-      "Passauer Winterball 2025",
-      "/passau/winterball-2.webp",
-      "/passau/winterball-3.webp",
-      "/passau/winterball-4.webp",
+    columns(
+      [
+        text(
+          "<p><strong>1. Was ist der Winterball?</strong></p>" +
+            "<p>Der Winterball ist ein Gala-Abend, auf welchem neben schönem Essen besonders auf Tanz – insbesondere Standardtänze – viel Wert gelegt wird. Der Winterball wird vom RCDS Passau schon seit vielen Jahren ausgerichtet, zunächst an Land und seit nunmehr über 15 Jahren auf einem Donauschiff.</p>" +
+            "<p><strong>2. Wie ist der Dresscode?</strong></p>" +
+            "<p>Da der Winterball eine gehobene Festivität ist, bitten wir grundsätzlich um Abendgarderobe bzw. Black Tie. Das heißt für die Damen ein Abendkleid, für den Mann einen Smoking. Falls nicht vorhanden, ist selbstverständlich auch ein dunkler Anzug gestattet.</p>" +
+            "<p><strong>3. Was genau ist die Tombola?</strong></p>" +
+            "<p>Auf dem Winterball gibt es traditionell auch immer eine Spendensammlung für einen guten Zweck. Daher werden nach dem Essen Tombola-Lose verkauft, wobei der gesamte Erlös hieraus der Passauer Tafel e.V. gespendet wird. Zu gewinnen gibt es Preise, welche von Passauer Unternehmen gestiftet wurden.</p>" +
+            "<p><strong>4. Muss ich gut tanzen können?</strong></p>" +
+            "<p>Nein! Viele der Gäste tanzen nicht oft. Es wird also keiner ausgelacht oder komisch angeschaut, wenn die eine oder andere Figur nicht ganz gelingen will. Hauptsache, ihr habt Spaß dabei! Wer gar nicht tanzen will, kann sich auch an die Bar im Obergeschoss gesellen und dort den Abend in festlicher Atmosphäre bei einem guten Cocktail und/oder einer Zigarre verbringen.</p>" +
+            "<p><strong>5. Ist der Winterball eine politische Veranstaltung?</strong></p>" +
+            '<p>Nein, der Winterball ist eine reine Vergnügungsfahrt. Obgleich traditionell viele namhafte Mandats- und Funktionsträger zu unseren Gästen zählen, wollen wir niemanden mit Reden oder Grußworten langweilen, weshalb es lediglich eine kurze Begrüßung durch den Gruppen- und den Landesvorsitzenden gibt. Der politische Teil wird am Samstag und Sonntag auf dem Landesausschuss des RCDS in Bayern e.V. diskutiert, welcher in der Universität Passau stattfindet. Zum Winter-LA kannst du dich zu gegebener Zeit auf der Internetseite des <a href="https://www.rcds-bayern.de/termine/">RCDS Bayern</a> anmelden.</p>',
+          "FAQ",
+        ),
+      ],
+      [
+        text("", "Bildergalerie"),
+        photos(
+          "Passauer Winterball 2025",
+          "/passau/winterball-2.webp",
+          "/passau/winterball-3.webp",
+          "/passau/winterball-4.webp",
+        ),
+      ],
     ),
   ]),
   page("/dokumente", "Dokumente", [

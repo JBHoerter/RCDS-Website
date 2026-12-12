@@ -6,6 +6,7 @@ import {
   cards,
   downloads,
   profiles,
+  board,
 } from "./content";
 
 export const tum = [
@@ -24,7 +25,7 @@ export const tum = [
         },
       },
     },
-    profiles([
+    board([
       {
         personId: "",
         name: "Konstantin Berghausen",

@@ -1,4 +1,4 @@
-import { photos, page, text, downloads, list, profiles } from "./content";
+import { photos, page, text, downloads, list, board } from "./content";
 
 export const regensburg = [
   page("/unser-vorstand", "Unser Vorstand", [
@@ -21,7 +21,7 @@ export const regensburg = [
         justify: true,
       },
     },
-    profiles([
+    board([
       {
         personId: "",
         name: "Leonie Kaßeckert",

@@ -1,8 +1,8 @@
-import { page, text, cards, downloads, list, profiles } from "./content";
+import { page, text, cards, downloads, list, profiles, board } from "./content";
 
 export const bayreuth = [
   page("/wir-ueber-uns/vorstand", "Vorstand", [
-    profiles([
+    board([
       {
         personId: "",
         name: "Daria Rauschelbach",
@@ -261,7 +261,7 @@ export const bayreuth = [
       type: "Images",
       props: {
         id: "",
-        layout: "strip",
+        layout: "posters",
         enlarge: true,
         images: [
           {
@@ -536,6 +536,7 @@ export const bayreuth = [
         images: [
           {
             src: "/bayreuth/mitmachen-1.webp",
+            href: "/mitmachen/mitgliedsformular",
             alt: "Hier geht’s zum Beitrittsformular",
             caption: "",
           },

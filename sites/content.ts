@@ -19,9 +19,19 @@ export function page(
   const content = blocks.map((block, index) => {
     const copy = structuredClone(block);
     copy.props.id = block.type + "-" + (index + 1);
+    if (copy.type === "Columns") {
+      const children = [...copy.props.left, ...copy.props.right];
+      children.forEach((child, i) => {
+        child.props.id = copy.props.id + "-" + child.type + "-" + (i + 1);
+      });
+    }
     return copy;
   });
   return contentPage(pathname, title, content, details);
+}
+
+export function columns(left: Block[], right: Block[]): Block {
+  return { type: "Columns", props: { id: "", left, right } };
 }
 
 export function text(

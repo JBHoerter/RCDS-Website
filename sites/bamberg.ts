@@ -3,38 +3,42 @@ import { photos, page, text, list, profiles } from "./content";
 export const bamberg = [
   page("/unser-vorstand", "Unser aktueller Vorstand", [
     photos("Vorstand des RCDS Bamberg", "/bamberg/unser-vorstand-1.webp"),
-    profiles([
-      {
-        personId: "",
-        name: "Lea Pralle",
-        role: "Gruppenvorsitzende",
-        biography: "<p>(dritte von links)</p>",
-      },
-      {
-        personId: "",
-        name: "Annika Reichel",
-        role: "Stellvertretende Vorsitzende",
-        biography: "<p>(fünfte von links)</p>",
-      },
-      {
-        personId: "",
-        name: "Tim Grubert",
-        role: "Schatzmeister",
-        biography: "<p>(erster von links)</p>",
-      },
-      {
-        personId: "",
-        name: "Malte Benda",
-        role: "Geschäftsführer",
-        biography: "<p>(Bild folgt noch)</p>",
-      },
-      {
-        personId: "",
-        name: "Marek Trukenbrod",
-        role: "Schriftführer",
-        biography: "<p>(zweiter von links)</p>",
-      },
-    ]),
+    profiles(
+      [
+        {
+          personId: "",
+          name: "Lea Pralle",
+          role: "Gruppenvorsitzende",
+          biography: "<p>(dritte von links)</p>",
+        },
+        {
+          personId: "",
+          name: "Annika Reichel",
+          role: "Stellvertretende Vorsitzende",
+          biography: "<p>(fünfte von links)</p>",
+        },
+        {
+          personId: "",
+          name: "Tim Grubert",
+          role: "Schatzmeister",
+          biography: "<p>(erster von links)</p>",
+        },
+        {
+          personId: "",
+          name: "Malte Benda",
+          role: "Geschäftsführer",
+          biography: "<p>(Bild folgt noch)</p>",
+        },
+        {
+          personId: "",
+          name: "Marek Trukenbrod",
+          role: "Schriftführer",
+          biography: "<p>(zweiter von links)</p>",
+        },
+      ],
+      "",
+      "rows",
+    ),
   ]),
   page("/hochschulwahl", "Unsere Arbeit Studierendenparlament", [
     text(

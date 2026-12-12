@@ -53,6 +53,9 @@ export const home: Record<SiteId, ReturnType<typeof page>> = {
       '<p>Wir sind der "Ring Christlich-Demokratischer-Studenten Augsburg e.V.", auch als RCDS Augsburg abgekürzt. Wir sind eine der politischen Hochschulgruppen an der Universität Augsburg.</p> <p>Wir vertreten Euch aktiv im Konvent und ermöglichen den studienübergreifenden Austausch unter den Studenten und veranstalten zum Beispiel Vorträge und Diskussionen zu unterschiedlichen politischen und aktuellen Themen.</p> <p>Wir treffen uns jeden ersten Dienstag eines Monats um 19:00 Uhr zum Stammtisch.</p> <p>Für weitere Informationen könnt ihr uns gerne anschreiben.</p>',
     ),
     photos("Mitglieder des RCDS Augsburg", "/augsburg/willkommen-1.webp"),
+    text(
+      '<p>Hier erfahrt ihr mehr über uns. <a href="/aktuelles">weiterlesen</a></p>',
+    ),
   ]),
   bamberg: page("/", "Herzlich Willkommen beim RCDS Bamberg!", [
     text(
@@ -81,14 +84,16 @@ export const home: Record<SiteId, ReturnType<typeof page>> = {
     text(
       "<h3>OFFENER BRIEF</h3><p>Wir - der RCDS Bayreuth - wenden uns mit einem offenen Brief an die Universitätsleitung um unsere Kritik über die nach unserer Auffassung unverhältnismäßigen Maßnahmen zum Infektionsschutz und Einschränkungen zum Ausdruck zu bringen. Gleichzeitig fordern wir die Hochschulleitung zur Umsetzung der Verordnung unter minimaler Belastung für Studenten auf. </p>",
     ),
-    text(
-      '<p><a href="https://rcds-bayern.de/presse/">Pressemitteilungen</a></p>',
-    ),
+    text('<p><a href="/presse">Pressemitteilungen</a></p>'),
     text("<p>Aktuell sind keine Termine vorhanden.</p>", "Termine"),
   ]),
   eichstaett: page("/", "Herzlich Willkommen beim RCDS Eichstätt!", [
     text(
       '<p>Liebe Besucher, liebe Mitglieder,</p> <p>hier findet ihr aktuelle Informationen zum RCDS Eichstätt und anstehenden Veranstaltungen.</p> <p>Die barocke Stadt Eichstätt ist nicht nur bekannt für ihre Architektur und die beeindruckende Lage inmitten des Altmühltals, hier befindet sich auch die Katholische Universität Eichstätt-Ingolstadt, die einzige katholische Universität im deutschsprachigen Raum, und mittendrin der RCDS Eichstätt. Wie auch beim RCDS steht für die staatlich anerkannte Universität in kirchlicher Trägerschaf besonders die Freiheit von Forschung und Lehre im Vordergrund.</p> <p>Interessant ist: Um Präsidentin oder Präsident unserer Universität zu werden, braucht es die kirchliche Unbedenklichkeitserklärung "Nihil obstat", lateinisch für "Nichts steht entgegen". Wenn für dich auch nichts entgegen einer Beteiligung am RCDS und somit für die Vertretung unserer Werte steht, dann bist DU hier genau richtig!<br>Deshalb erkunde gerne unsere Webseite und engagiere dich!</p> <p>Dein Vorstand des RCDS Eichstätt</p>',
+    ),
+    text(
+      '<p>Hier findet Ihr wichtige Informationen über den RCDS in Bayern. <a href="https://rcds-bayern.de/themen/">weiterlesen</a></p>',
+      "Der RCDS in Bayern",
     ),
     text("<p>Aktuell sind keine Termine vorhanden.</p>", "Termine"),
   ]),
@@ -97,20 +102,34 @@ export const home: Record<SiteId, ReturnType<typeof page>> = {
       "<p>Wir, der Ring Christlich-Demokratischer Studenten Erlangen e.V., sind eine gemeinnützige politische Hochschulgruppe. Frei nach dem Motto Party &amp; Politics veranstalten wir sowohl Seminare &amp; Veranstaltungen zur politischen Bildung als auch gesellige Abende, Partys und vieles mehr. Treffen könnt Ihr uns außerdem jeden Dienstag im Semester um 20:00 Uhr in unseren Räumlichkeiten im Adenauer-Haus, Neue Straße 34, 91054 Erlangen.</p> <p>Schaut vorbei! </p> <p>Liebe Grüße </p> <p>Der Vorstand des RCDS Erlangen e.V </p>",
     ),
     photos("Mitglieder des RCDS Erlangen", "/erlangen/willkommen-1.webp"),
+    text(
+      '<p>Hier erfahrt ihr mehr über uns. <a href="/aktuelles">weiterlesen</a></p>',
+    ),
   ]),
   hfp: page("/", "Herzlich willkommen beim RCDS HfP", [
     text(
       "<p>Liebe Studentinnen und Studenten,</p> <p>Ihr studiert an der Hochschule für Politik München und möchtet Euch auch in diesem Zusammenhang politisch betätigen, Anschluss finden oder einfach nur ein paar Tipps zum Studium? Dann meldet Euch gerne bei uns und wir kommen miteinander ins Gespräch.</p> <p>Euer RCDS HfP e.V.</p>",
     ),
+    text(
+      '<p>Hier erfahrt Ihr mehr über uns: <a href="https://rcds-bayern.de/themen/">weiterlesen</a></p>',
+      "Der RCDS in Bayern",
+    ),
   ]),
   lmu: page("/", "Willkommen beim RCDS an der LMU!", [
     text(
-      '<p>Hallo und herzlich willkommen auf der Website des Rings christlich-demokratischer Studenten an der LMU!</p> <p>Parallel zu Studium oder Promotion engagieren sich bei uns über 100 Mitglieder. Auf der Grundlage christlich-sozialer, liberaler und konservativer Werte gestalten wir gemeinsam Hochschulpolitik. Wir treten bei den Hochschulwahlen mit eigenen Listen an und organisieren Vortragsveranstaltungen zu tagesaktuellen Fragen. Bei Universitätsverwaltung und Politik setzen wir uns für studentische Belange, wie zum Beispiel ein 365€-Ticket für den MVV, ein. Hinzu kommen regelmäßige Stammtische und Ausflüge. Gemeinsame Konferenzen und Veranstaltungen wie der traditionelle Winterball in Passau garantieren zudem einen produktiven Austausch mit anderen bayerischen RCDS-Gruppen.</p> <p>Dein Interesse ist geweckt? Dann kontaktiere uns gerne auf <a href="mailto:rcds.lmu@gmail.com">rcds.lmu@gmail.com</a> oder tritt uns direkt über folgenden Link bei: <a href="https://rcds-bayern.de/werde-mitglied/">https://rcds-bayern.de/werde-mitglied/</a>. Einen Einblick in aktuelle Aktivitäten erhältst du zudem auf Instagram<strong> @rcds.lmu.</strong></p> <p>Wir starten ins neue Semester! Hier sind unsere kommenden Veranstaltungen:</p> <ul> <li>Jeden Mittwoch um 12:15 Uhr | Mensastammtisch: Treffpunkt vor der Mensa Leopoldstraße. Kommt gerne spontan vorbei!</li> </ul> <p>Für alle Veranstaltungen außer den Mensastammtisch bitten wir um Anmeldung per Instagram oder E-Mail.</p> <p>Wir freuen uns auf dich!</p> <p>Maja Bergemann</p> <p>Vorsitzender des RCDS an der LMU e.V.</p>',
+      '<p>Hallo und herzlich willkommen auf der Website des Rings christlich-demokratischer Studenten an der LMU!</p> <p>Parallel zu Studium oder Promotion engagieren sich bei uns über 100 Mitglieder. Auf der Grundlage christlich-sozialer, liberaler und konservativer Werte gestalten wir gemeinsam Hochschulpolitik. Wir treten bei den Hochschulwahlen mit eigenen Listen an und organisieren Vortragsveranstaltungen zu tagesaktuellen Fragen. Bei Universitätsverwaltung und Politik setzen wir uns für studentische Belange, wie zum Beispiel ein 365€-Ticket für den MVV, ein. Hinzu kommen regelmäßige Stammtische und Ausflüge. Gemeinsame Konferenzen und Veranstaltungen wie der traditionelle Winterball in Passau garantieren zudem einen produktiven Austausch mit anderen bayerischen RCDS-Gruppen.</p> <p>Dein Interesse ist geweckt? Dann kontaktiere uns gerne auf <a href="mailto:rcds.lmu@gmail.com">rcds.lmu@gmail.com</a> oder tritt uns direkt über folgenden Link bei: <a href="https://www.rcds-bayern.de/Werde-Mitglied/">https://www.rcds-bayern.de/Werde-Mitglied/</a>. Einen Einblick in aktuelle Aktivitäten erhältst du zudem auf Instagram<strong> @rcds.lmu.</strong></p> <p>Wir starten ins neue Semester! Hier sind unsere kommenden Veranstaltungen:</p> <ul> <li>Jeden Mittwoch um 12:15 Uhr | Mensastammtisch: Treffpunkt vor der Mensa Leopoldstraße. Kommt gerne spontan vorbei!</li> </ul> <p>Für alle Veranstaltungen außer den Mensastammtisch bitten wir um Anmeldung per Instagram oder E-Mail.</p> <p>Wir freuen uns auf dich!</p> <p>Maja Bergemann</p> <p>Vorsitzender des RCDS an der LMU e.V.</p>',
+    ),
+    text(
+      '<p>Hier erfahrt Ihr mehr über uns: <a href="https://rcds-bayern.de/themen/">weiterlesen</a></p>',
+      "Der RCDS in Bayern",
     ),
   ]),
   nuernberg: page("/", "Herzlich Willkommen beim RCDS Nürnberg e.V.!", [
     text(
       "<p>Der Ring Christlich-Demokratischer Studenten Nürnberg e.V. ist eine gemeinnützige politische Hochschulgruppe der Wirtschaftswissenschaftlichen Fakultät der FAU. Wir wollen Hochschulpolitik an unserer Uni aktiv mitgestaltet und deshalb treten wir jedes Jahr bei den Hochschulwahlen an. Darüber hinaus treffen wir uns zu regelmäßigen Treffen, um uns über aktuelle Themen auszutauschen. Außerdem organisieren wir für die Studenten verschiedene Veranstaltungen wie die Kneipentour, den Erstsemester Infoabend oder Semesteropening Partys.</p> <p>Wenn du Interesse hast bei uns mitzumachen, schreibe uns einfach an. Wir freuen uns auf dich!</p>",
+    ),
+    text(
+      '<p>Hier erfahrt ihr mehr über uns. <a href="/wir-ueber-uns">weiterlesen</a></p>',
     ),
     text(
       '<p><a href="/aktuelles/aktuelles-details/beerpong-regeln">Beerpong Regeln</a></p><p>Schaue dir die Beerpong Regeln an...</p>',
@@ -147,7 +166,7 @@ export const home: Record<SiteId, ReturnType<typeof page>> = {
   ]),
   wuerzburg: page("/", "Willkommen beim RCDS Würzburg!", [
     text(
-      '<p>Liebe Mitglieder, liebe Studentinnen und Studenten,</p> <p>wir, als <strong>Ring Christlich-Demokratischer Studenten Würzburg e.V.</strong> (kurz: <strong>RCDS Würzburg</strong>) sind eine Hochschulgruppe, die die <strong>Hochschulpolitik</strong> der <strong>Julius Maximilians Universität </strong>aktivauf der Grundlage<strong> christlich-sozialer, liberaler </strong>und<strong> konservativer Werte mitgestaltet. </strong>Deshalb treten wir jedes Jahr bei den Hochschulwahlen bzw. der Wahl zum studentischen Konvent an. Darüber hinaus treffen wir uns zu Stammtischen, um uns über aktuelle Themen an der JMU und darüberhinaus auszutauschen.</p> <p>Der <strong>RCDS Würzburg</strong> ist <strong>ein parteipolitisch unabhängiger und eigenständiger eingetragener Verein</strong>. Wir sehen es nicht als unsere Aufgabe an, die Allgemeinpolitik an die Universität zu tragen. Vielmehr wollen wir hochschulpolitische Belange mithilfe eines großen, bayern- und bundesweit aktiven Netzwerks lösen. Dabei sind wir Teil des <strong><a href="https://rcds.de/">RCDS</a></strong>, des größten Studentenverbands in Deutschland, sowie unseres bayerischen Landesverbands <strong><a href="https://rcds-bayern.de/">RCDS in Bayern e.V.</a></strong>. Wir profitieren von der <strong>Vernetzung mit Studenten </strong>vieler anderer Universitäten. Besonders mit den bayerischen RCDS-Gruppen tauschen wir uns auf regelmäßigen gemeinsamen Konferenzen und Veranstaltungen, wie dem traditionellen Winterball in Passau, aus<strong>. </strong></p> <p>Du hast Lust auf diesen <strong>politischen Austausch</strong>, deine <strong>eigenen Ideen einzubringen</strong> und damit die <strong>Hochschulpolitik aktiv mitzugestalten</strong>? Dann schau gerne bei uns vorbei. <br>Wir freuen uns auf dich!</p>',
+      '<p>Liebe Mitglieder, liebe Studentinnen und Studenten,</p> <p>wir, als <strong>Ring Christlich-Demokratischer Studenten Würzburg e.V.</strong> (kurz: <strong>RCDS Würzburg</strong>) sind eine Hochschulgruppe, die die <strong>Hochschulpolitik</strong> der <strong>Julius Maximilians Universität </strong>aktiv auf der Grundlage<strong> christlich-sozialer, liberaler </strong>und<strong> konservativer Werte mitgestaltet. </strong>Deshalb treten wir jedes Jahr bei den Hochschulwahlen bzw. der Wahl zum studentischen Konvent an. Darüber hinaus treffen wir uns zu Stammtischen, um uns über aktuelle Themen an der JMU und darüberhinaus auszutauschen.</p> <p>Der <strong>RCDS Würzburg</strong> ist <strong>ein parteipolitisch unabhängiger und eigenständiger eingetragener Verein</strong>. Wir sehen es nicht als unsere Aufgabe an, die Allgemeinpolitik an die Universität zu tragen. Vielmehr wollen wir hochschulpolitische Belange mithilfe eines großen, bayern- und bundesweit aktiven Netzwerks lösen. Dabei sind wir Teil des <strong><a href="https://rcds.de/">RCDS</a></strong>, des größten Studentenverbands in Deutschland, sowie unseres bayerischen Landesverbands <strong><a href="https://rcds-bayern.de/">RCDS in Bayern e.V.</a></strong>. Wir profitieren von der <strong>Vernetzung mit Studenten </strong>vieler anderer Universitäten. Besonders mit den bayerischen RCDS-Gruppen tauschen wir uns auf regelmäßigen gemeinsamen Konferenzen und Veranstaltungen, wie dem traditionellen Winterball in Passau, aus<strong>. </strong></p> <p>Du hast Lust auf diesen <strong>politischen Austausch</strong>, deine <strong>eigenen Ideen einzubringen</strong> und damit die <strong>Hochschulpolitik aktiv mitzugestalten</strong>? Dann schau gerne bei uns vorbei. <br>Wir freuen uns auf dich!</p>',
     ),
     photos("Mitglieder des RCDS Würzburg", "/wuerzburg/willkommen-1.webp"),
   ]),

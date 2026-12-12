@@ -17,9 +17,11 @@ import {
   type ListProps,
 } from "./collections";
 import { formConfig, type FormProps } from "./form";
+import { columnsConfig, type ColumnsProps } from "./columns";
 import "./page.css";
 
 type DemoComponents = {
+  Columns: ColumnsProps;
   TextBlock: TextBlockProps;
   LinkCards: LinkCardsProps;
   Images: ImagesProps;
@@ -72,6 +74,7 @@ export type PageMetadata = ReturnType<typeof pageMetadataForSite>;
 export const puckConfig: Config<DemoComponents, PageDetails> = {
   root: pageRoot,
   components: {
+    Columns: columnsConfig,
     TextBlock: textConfig,
     Images: imagesConfig,
     LinkCards: linkCardsConfig,

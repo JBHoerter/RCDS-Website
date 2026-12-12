@@ -1,4 +1,4 @@
-import { page, text, downloads, board } from "./content";
+import { columns, page, text, downloads, board } from "./content";
 
 export const wuerzburg = [
   page("/unser-vorstand", "Der Vorstand", [
@@ -140,18 +140,24 @@ export const wuerzburg = [
     text(
       "<p>Als studentische Hochschulgruppe wirkt auch der RCDS in den Selbstverwaltungsgremien der Julius-Maximilians-Universität Würzburg mit. Wir setzen uns im Studenten Parlament, dem Senat und Universitätsrat für eure Belange ein - und das ideologiefrei und pragmatisch. Wir stehen für eine Hochschule, an der ein freier akademischer Diskurs im Zentrum steht und die die besten Voraussetzungen für Studium und Lehre bildet.</p>",
     ),
-    text(
-      "<p>Der <strong>Senat</strong> hat eine Vielzahl von Aufgaben. Er bestimmt zum Beispiel <strong>Forschungsschwerpunkte</strong>, beschließt Vorschläge für die <strong>Einrichtung, Änderung und Aufhebung von Studiengängen</strong> oder nimmt zu den Vorschlägen zur <strong>Berufung neuer Professoren</strong> Stellung.</p>" +
-        "<p>Der <strong>Universitätsrat</strong> besteht neben den gewählten Senatsmitgliedern noch aus externen Personen aus Wissenschaft und Kultur. Der Universitätsrat <strong>wählt</strong> unter anderem den <strong>Uni-Präsidenten</strong> und die weiteren Mitglieder der <strong>Hochschulleitung</strong> (nicht den Kanzler) und entscheidet über deren Abwahl, beschließt über die <strong>Einrichtung, Änderung und Aufhebung von Studiengängen</strong> und stellt den <strong>Körperschaftshaushalt</strong> fest.</p>" +
-        "<p><strong>Für den RCDS sitzen in der Legislaturperiode 2024/2025 im Senat und Universitätsrat:</strong></p>" +
-        "<p><strong>-</strong></p>",
-      "Senat und Universitätsrat",
-    ),
-    text(
-      "<p>Das <strong>Studentenparlament</strong> ist die offizielle studentische Vertretung der Studenten an der JMU Würzburg. Er wird jedes Jahr in den Hochschulwahlen von den Studenten gewählt. Aufgabe ist es, der <strong>Studentenschaft eine Stimme zu geben</strong> und sie zu vertreten, sowie im Sinne der Studentenschaft <strong>Diskussionen zu führen</strong> und <strong>Beschlüsse zu fassen</strong>. Außerdem <strong>wählt</strong> das Parlament den <strong>Studentischen Sprecherrat</strong>, das ausführende Organ der studentischen Vertretung.</p>" +
-        "<p><strong>Für den RCDS sitzen in der Legislaturperiode 2025/2026 im Studentenparlament:</strong></p>" +
-        "<p><strong>Jonathan Maier und David Mettenborg</strong></p>",
-      "Studentenparlament",
+    columns(
+      [
+        text(
+          "<p>Der <strong>Senat</strong> hat eine Vielzahl von Aufgaben. Er bestimmt zum Beispiel <strong>Forschungsschwerpunkte</strong>, beschließt Vorschläge für die <strong>Einrichtung, Änderung und Aufhebung von Studiengängen</strong> oder nimmt zu den Vorschlägen zur <strong>Berufung neuer Professoren</strong> Stellung.</p>" +
+            "<p>Der <strong>Universitätsrat</strong> besteht neben den gewählten Senatsmitgliedern noch aus externen Personen aus Wissenschaft und Kultur. Der Universitätsrat <strong>wählt</strong> unter anderem den <strong>Uni-Präsidenten</strong> und die weiteren Mitglieder der <strong>Hochschulleitung</strong> (nicht den Kanzler) und entscheidet über deren Abwahl, beschließt über die <strong>Einrichtung, Änderung und Aufhebung von Studiengängen</strong> und stellt den <strong>Körperschaftshaushalt</strong> fest.</p>" +
+            "<p><strong>Für den RCDS sitzen in der Legislaturperiode 2024/2025 im Senat und Universitätsrat:</strong></p>" +
+            "<p><strong>-</strong></p>",
+          "Senat und Universitätsrat",
+        ),
+      ],
+      [
+        text(
+          "<p>Das <strong>Studentenparlament</strong> ist die offizielle studentische Vertretung der Studenten an der JMU Würzburg. Er wird jedes Jahr in den Hochschulwahlen von den Studenten gewählt. Aufgabe ist es, der <strong>Studentenschaft eine Stimme zu geben</strong> und sie zu vertreten, sowie im Sinne der Studentenschaft <strong>Diskussionen zu führen</strong> und <strong>Beschlüsse zu fassen</strong>. Außerdem <strong>wählt</strong> das Parlament den <strong>Studentischen Sprecherrat</strong>, das ausführende Organ der studentischen Vertretung.</p>" +
+            "<p><strong>Für den RCDS sitzen in der Legislaturperiode 2025/2026 im Studentenparlament:</strong></p>" +
+            "<p><strong>Jonathan Maier und David Mettenborg</strong></p>",
+          "Studentenparlament",
+        ),
+      ],
     ),
   ]),
 ];

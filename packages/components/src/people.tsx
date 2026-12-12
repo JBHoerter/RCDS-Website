@@ -127,7 +127,14 @@ export const peopleConfig: ComponentConfig<PeopleProps> = {
                 {image && <img src={image.src} loading="lazy" alt="" />}
                 <div>
                   {layout !== "board" && title}
-                  {details && <p>{details}</p>}
+                  {details && (
+                    <p>
+                      {layout === "board" && item.role && (
+                        <strong>Funktion: </strong>
+                      )}
+                      {details}
+                    </p>
+                  )}
                   {layout === "board" && item.biography}
                   {email && (
                     <a

@@ -1,6 +1,11 @@
 import type { DemoPageData, NavigationData } from "@rcds/components";
 import type { SiteSnapshot } from "@rcds/contracts";
-import { bayernBranding, contentPage, navigation } from "./snapshot";
+import {
+  bayernBranding,
+  contentPage,
+  navigation,
+  pageBlocks,
+} from "./snapshot";
 import { heroes } from "./home";
 import { domains, type SiteId } from "./domains";
 import { chapters } from "./chapters";
@@ -75,7 +80,7 @@ function buildSite(id: SiteId): Snapshot {
   if (hero.secondImage)
     images.set(hero.secondImage, "Startseite · Titelbild 2");
   for (const page of pages) {
-    for (const block of page.content.content) {
+    for (const block of pageBlocks(page.content)) {
       if (block.type === "Downloads") {
         for (const file of block.props.files) files.set(file.src, file);
       }
