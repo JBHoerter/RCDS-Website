@@ -243,7 +243,7 @@ export const bayern = [
         "<p><em>Lea</em></p>" +
         "<p><em>Pressesprecherin des RCDS in Bayern e.V.</em></p>",
     ),
-    list("press", "Pressemitteilungen"),
+    list("press", "Pressemitteilungen", 0, "cards"),
   ]),
   page("/themen", "Unsere Themen", [
     {

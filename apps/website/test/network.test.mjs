@@ -230,7 +230,7 @@ if (siteId === "bayern") {
   test("press opens with the signed introduction and no photo", async () => {
     const press = await read("presse/index.html");
     const intro = press
-      .split('<section class="rcds-block rcds-list">')[0]
+      .split('<section class="rcds-block rcds-list')[0]
       .split("<main")[1];
     assert.match(intro, /class="rcds-main rcds-split rcds-editorial-intro"/);
     assert.match(
@@ -247,6 +247,10 @@ if (siteId === "bayern") {
     );
     assert.doesNotMatch(intro, /<img\b/);
     assert.match(press, /<h2>Pressemitteilungen<\/h2>/);
+    assert.match(
+      press,
+      /rcds-list--cards"><h2>Pressemitteilungen<\/h2><div class="rcds-list__grid"><article>/,
+    );
   });
   test("directory links directly to every chapter domain", async () => {
     const directory = await read("hochschulgruppen/index.html");
