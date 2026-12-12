@@ -7,15 +7,11 @@ body {
 
 .rcds-social {
   display: flex;
-  position: absolute;
-  right: 0;
-  top: 200px;
-  flex-direction: column;
 }
 .rcds-social a {
   display: grid;
   place-items: center;
-  width: 42px;
+  flex: 1;
   height: 42px;
   color: white;
   font:
@@ -44,16 +40,6 @@ body {
   width: 8px;
   height: 8px;
 }
-@media (aspect-ratio < 1/1) {
-  .rcds-social {
-    position: static;
-    flex-direction: row;
-  }
-  .rcds-social a {
-    flex: 1;
-  }
-}
-
 .rcds-main {
   width: min(1240px, 100% - 48px);
   margin-inline: auto;
@@ -110,8 +96,8 @@ body {
   font-size: 15px;
 }
 .rcds-home .rcds-link-cards {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
-  gap: 6%;
+  grid-template-columns: 1fr;
+  gap: 2em 6%;
   margin-block: clamp(32px, 8vw, 115px) 16px;
 }
 .rcds-home .rcds-link-card {
@@ -212,16 +198,9 @@ body {
     row-gap: 36px;
   }
 }
-@media (aspect-ratio < 1/1) {
-  .rcds-home .rcds-link-cards {
-    grid-template-columns: 1fr;
-    row-gap: 2em;
-  }
-}
-
 /* A centered viewport-height square with a 2.5% inset on either side.
    The header ends at 52.7%, the introduction starts at 58%. */
-@media (aspect-ratio >= 1/1) {
+@media (aspect-ratio >= 1/1) and ((height >= 40rem) or (not (pointer: coarse))) {
   body:has(.rcds-home) {
     --rcds-frame-width: 95dvh;
   }
@@ -277,10 +256,14 @@ body {
     font-size: 1.4em;
   }
   .rcds-social {
+    position: absolute;
+    flex-direction: column;
+    right: 0;
     top: 20dvh;
     font-size: 1.8dvh;
   }
   .rcds-social a {
+    flex: none;
     width: 2.25em;
     height: 1.65em;
     font-size: inherit;

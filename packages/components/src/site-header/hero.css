@@ -1,7 +1,13 @@
+.rcds-header:has(.rcds-hero) {
+  container-name: rcds-mobile;
+  display: flex;
+  flex-direction: column;
+}
 .rcds-hero {
+  order: 1;
   position: relative;
   isolation: isolate;
-  height: 40.25dvh;
+  height: 36vw;
   overflow: hidden;
 }
 .rcds-hero > img {
@@ -40,8 +46,8 @@
 .rcds-hero__controls {
   display: flex;
   position: absolute;
-  bottom: 16px;
-  left: max(16px, (100% - var(--rcds-container)) / 2);
+  bottom: 6px;
+  left: 6px;
   background: #1a3157d9;
   color: white;
 }
@@ -49,8 +55,8 @@
   display: grid;
   place-items: center;
   position: relative;
-  width: 40px;
-  height: 40px;
+  width: 2rem;
+  height: 2rem;
 }
 .rcds-hero__controls input {
   position: absolute;
@@ -71,9 +77,11 @@
 .rcds-hero + .rcds-header__bar .rcds-main-nav {
   padding-left: 0;
 }
-/* Landscape uses the same 95% inner width as the welcome section. */
-@media (aspect-ratio >= 1/1) {
+/* Match the welcome section. Short landscape phones keep the mobile layout. */
+@media (aspect-ratio >= 1/1) and ((height >= 40rem) or (not (pointer: coarse))) {
   .rcds-header:has(.rcds-hero) {
+    container-name: rcds-desktop;
+    display: block;
     --rcds-container: var(--rcds-frame-width, 95dvh);
     --rcds-logo-h: 10.5dvh;
     --rcds-logo-top: 1.5dvh;
@@ -86,6 +94,9 @@
   }
   .rcds-header:has(.rcds-hero) .rcds-header__container {
     width: min(100%, var(--rcds-container));
+  }
+  .rcds-hero {
+    height: 40.25dvh;
   }
   /* Crop the sides of the reference photo as the window approaches square. */
   .rcds-hero > img {
@@ -136,23 +147,5 @@
       width: 1.8dvh;
       height: 1.8dvh;
     }
-  }
-}
-@media (aspect-ratio < 1/1) {
-  .rcds-header:has(.rcds-hero) {
-    display: flex;
-    flex-direction: column;
-  }
-  .rcds-hero {
-    order: 1;
-    height: 36vw;
-  }
-  .rcds-hero__controls {
-    left: 6px;
-    bottom: 6px;
-  }
-  .rcds-hero__controls label {
-    width: 32px;
-    height: 32px;
   }
 }

@@ -394,11 +394,6 @@ a.rcds-header__logo::after {
   }
 }
 
-@media (aspect-ratio < 1/1) {
-  .rcds-header:has(.rcds-hero) {
-    container-name: rcds-mobile;
-  }
-}
 @container rcds-mobile (width > 0px) {
   .rcds-submenu__links {
     display: block;
