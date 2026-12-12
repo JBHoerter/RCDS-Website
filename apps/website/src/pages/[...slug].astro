@@ -45,8 +45,11 @@ export const getStaticPaths = (async () => {
 
 const { page, site, navigation, pageMetadata, searchPages } = Astro.props;
 const home = page.pathname === "/";
-const chapterDirectory =
-  site.id === "bayern" && page.pathname === "/hochschulgruppen";
+const editorialIntro =
+  site.id === "bayern" &&
+  ["/hochschulgruppen", "/geschichte-des-rcds", "/presse"].includes(
+    page.pathname,
+  );
 const bayernContact =
   site.id === "bayern" &&
   page.pathname === "/kontakt" &&
@@ -87,10 +90,11 @@ const canonical =
             ? site.hero && site.id !== "bamberg"
             : page.pathname === "/landesvorstand" ||
               page.pathname === "/verband/landesausschuss" ||
-              chapterDirectory ||
+              editorialIntro ||
               bayernContact,
           "rcds-board": page.pathname === "/landesvorstand",
-          "rcds-directory": chapterDirectory,
+          "rcds-editorial-intro": editorialIntro,
+          "rcds-press": editorialIntro && page.pathname === "/presse",
           "rcds-contact": bayernContact,
         },
       ]}

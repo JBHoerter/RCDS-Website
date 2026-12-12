@@ -8,7 +8,7 @@ interface Props {
 
 const results = Astro.props.pages.filter((page) => page.pathname !== "/suche");
 
-function indexText({ content }: PageSnapshot<DemoPageData>) {
+function indexText({ pathname, content }: PageSnapshot<DemoPageData>) {
   const terms = content.content.flatMap((block) => {
     const heading = "heading" in block.props ? block.props.heading : "";
     switch (block.type) {
@@ -41,6 +41,7 @@ function indexText({ content }: PageSnapshot<DemoPageData>) {
   });
   const entry = content.root.props;
   return [
+    pathname.replace(/[/_-]+/g, " ").trim(),
     entry?.summary,
     entry?.location,
     ...(entry?.highlights ?? []).map(({ label }) => label),

@@ -196,8 +196,9 @@ body {
 .rcds-board .rcds-people--cards p {
   margin: 0;
 }
-/* Pair only the opening text and photo. Other content flows below both. */
-.rcds-split:has(.rcds-text:first-child + .rcds-images) {
+/* Split the opening text and optional photo. Other content flows below. */
+.rcds-split:has(.rcds-text:first-child + .rcds-images),
+.rcds-editorial-intro {
   display: var(--intro-layout, flex);
   flex-direction: column;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -205,13 +206,16 @@ body {
   align-items: start;
 }
 .rcds-split .rcds-content:has(.rcds-text:first-child + .rcds-images),
-.rcds-split div:has(> .rcds-text:first-child + .rcds-images) {
+.rcds-split div:has(> .rcds-text:first-child + .rcds-images),
+.rcds-editorial-intro .rcds-content,
+.rcds-editorial-intro div:has(> .rcds-text:first-child) {
   display: contents;
 }
 .rcds-split h1 {
   order: -2;
 }
-.rcds-split .rcds-text:first-child:has(+ .rcds-images) {
+.rcds-split .rcds-text:first-child:has(+ .rcds-images),
+.rcds-editorial-intro .rcds-text:first-child {
   grid-column: 1;
   margin: 1.25em 0;
 }
@@ -223,22 +227,31 @@ body {
   width: 100%;
   max-width: var(--intro-max-width, 32.5rem);
 }
-.rcds-split .rcds-text:first-child + .rcds-images ~ * {
+.rcds-split .rcds-text:first-child + .rcds-images ~ *,
+.rcds-editorial-intro .rcds-text:first-child ~ :not(.rcds-text + .rcds-images) {
   grid-column: 1 / -1;
   width: 100%;
 }
-:is(.rcds-directory, .rcds-contact) {
+:is(.rcds-editorial-intro, .rcds-contact) {
   grid-template-rows: max-content auto;
 }
-.rcds-directory .rcds-text:first-child:has(+ .rcds-images) p {
-  text-align: justify;
+.rcds-editorial-intro h1 {
+  grid-column: 1;
 }
-.rcds-directory .rcds-text:first-child:has(+ .rcds-images) p,
+.rcds-editorial-intro .rcds-text:first-child p {
+  text-align: justify;
+  margin-bottom: 1em;
+}
 .rcds-contact .rcds-text:first-child:has(+ .rcds-images) p {
   margin-bottom: 1em;
 }
-:is(.rcds-directory, .rcds-contact) .rcds-text:first-child + .rcds-images {
+:is(.rcds-editorial-intro, .rcds-contact)
+  .rcds-text:first-child
+  + .rcds-images {
   order: 0;
+}
+.rcds-press .rcds-text:first-child + .rcds-images {
+  max-width: 20rem;
 }
 @media (width > 54rem) {
   .rcds-split:not(.rcds-home) {

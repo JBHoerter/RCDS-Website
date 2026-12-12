@@ -223,12 +223,74 @@ if (siteId === "bayern") {
   test("directory opens with the association introduction and group photo", async () => {
     const directory = await read("hochschulgruppen/index.html");
     const intro = directory.split('class="rcds-link-cards"')[0];
-    assert.match(intro, /<main class="rcds-main rcds-split rcds-directory"/);
+    assert.match(
+      intro,
+      /<main class="rcds-main rcds-split rcds-editorial-intro"/,
+    );
     assert.match(
       intro,
       /<h1>Die Hochschulgruppen<\/h1>[\s\S]*<p>Der RCDS in Bayern e\.V\.[^<]*<\/p><p>Unten findet Ihr unsere zwölf bayerischen Hochschulgruppen[^<]*<a [^>]*href="\/kontakt"[^>]*>direkt bei uns<\/a>!<\/p>[\s\S]*<img[^>]+src="\/bayern\/hochschulgruppen-1\.webp"/,
     );
     assert.ok(existsSync(new URL("bayern/hochschulgruppen-1.webp", root)));
+  });
+  test("history opens with all four paragraphs and the archival photo", async () => {
+    const history = await read("geschichte-des-rcds/index.html");
+    const intro = history.split("</section>")[0].split("<main")[1];
+    assert.match(intro, /class="rcds-main rcds-split rcds-editorial-intro"/);
+    assert.match(intro, /<h1>RCDS in Bayern e\.V\. – Die Anfänge<\/h1>/);
+    assert.deepEqual(
+      [...intro.matchAll(/<p>([^<]+)<\/p>/g)].map(([, paragraph]) =>
+        paragraph.split(" ").slice(0, 4).join(" "),
+      ),
+      [
+        "Die Anfänge des RCDS",
+        "Die Tatsache- verbunden mit",
+        "Eine landesweite Koordination der",
+        "Der wirklich feste Zusammenschluss",
+      ],
+    );
+    assert.match(
+      history,
+      /<img[^>]+src="\/bayern\/geschichte-des-rcds-1\.webp"[\s\S]*<h2>Ein gemeinsamer Verband<\/h2>/,
+    );
+  });
+  test("search finds the history page by Geschichte", async () => {
+    const search = await read("suche/index.html");
+    assert.match(
+      search,
+      /<li[^>]*data-index="[^"]*geschichte des rcds[^"]*"[^>]*><a href="\/geschichte-des-rcds"[^>]*>RCDS in Bayern e\.V\. – Die Anfänge<\/a>/i,
+    );
+  });
+  test("press opens with the signed introduction and Lea's portrait", async () => {
+    const press = await read("presse/index.html");
+    const intro = press
+      .split('<section class="rcds-block rcds-list')[0]
+      .split("<main")[1];
+    assert.match(
+      intro,
+      /class="rcds-main rcds-split rcds-editorial-intro rcds-press"/,
+    );
+    assert.match(
+      intro,
+      /<h1>Wir erheben unsere Stimme für Bayerns Studenten!<\/h1>/,
+    );
+    assert.match(
+      intro,
+      /<a [^>]*href="mailto:presse@rcds-bayern\.de"[^>]*>Mail<\/a>/,
+    );
+    assert.match(
+      intro,
+      /<p><em>Lea<\/em><\/p><p><em>Pressesprecherin des RCDS in Bayern e\.V\.<\/em><\/p>/,
+    );
+    assert.match(
+      intro,
+      /<img[^>]+src="\/bayern\/lea-borawski\.webp" alt="Lea Borawski, Pressesprecherin"/,
+    );
+    assert.match(press, /<h2>Pressemitteilungen<\/h2>/);
+    assert.match(
+      press,
+      /rcds-list--cards"><h2>Pressemitteilungen<\/h2><div class="rcds-list__grid"><article>/,
+    );
   });
   test("the Bayern contact page pairs its introduction and photo above the form preview", async () => {
     const contact = await read("kontakt/index.html");

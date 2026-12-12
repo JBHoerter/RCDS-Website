@@ -179,10 +179,12 @@ export const bayern = [
       },
     ]),
   ]),
-  page("/geschichte-des-rcds", "Geschichte des RCDS in Bayern", [
+  page("/geschichte-des-rcds", "RCDS in Bayern e.V. – Die Anfänge", [
     text(
-      "<p>1946 bildeten sich in München, Erlangen, Würzburg und Eichstätt christlich-demokratische Studentengruppen. Die amerikanische Besatzungsmacht setzte der politischen Arbeit an den Universitäten damals enge Grenzen.</p>",
-      "Die ersten Hochschulgruppen",
+      "<p>Die Anfänge des RCDS in Bayern sind vielgestaltig. Je nach Quelle ergeben sich unterschiedliche Gründungsdaten. Dies mag auch damit zusammenhängen, dass es zuerst einzelne Studentengruppen an den Hochschulen gab, diese sich erst nach und nach zu übergeordneten Ebenen zusammenschlossen. Sicher ist, dass sich bereits ab 1946 in der amerikanischen Besatzungszone erste christlich-demokratische Studentengruppierungen bildeten, welche sich an der CSU orientierten. Dies galt insbesondere für die Universitäten München, Würzburg, Erlangen und Eichstätt. Die bürgerlichen Studentengruppen waren allerdings in ihrem Wirken durch die amerikanischen Vorbehaltsrechte stark eingeschränkt, die „jede parteiliche Tätigkeit“ an den Hochschulen verboten. Lediglich die linksgerichteten Gruppierungen (KPD-Hochschulgruppe, Kampfgruppe Marx, etc.) durften ohne Tarnnamen operieren.</p>" +
+        "<p>Die Tatsache- verbunden mit der Lockerung der amerikanischen Vorbehalte- führte spätestens ab 1949/50 zu einer vergleichsweisen raschen Strukturierung des bürgerlichen Lagers.</p>" +
+        "<p>Eine landesweite Koordination der Arbeit der einzelnen Studentengruppen muss es zahlreich und auch recht frühzeitig gegeben haben. So finden sich Quellen für eine erste noch sehr lockere Zusammenarbeit der Gruppen aus München, Erlangen und Würzburg. Das erste Datum für einen festen Zusammenschluss liefert die Festschrift „10 Jahre Christlich-Soziale Studentengruppen in Bayern“, welche im Februar 1959 erschien. Dieser erste Landesverband dürfte 1949 jedoch noch ohne feste Struktur oder Satzung gewesen sein.</p>" +
+        "<p>Der wirklich feste Zusammenschluss der bayerischen christlich-sozialen bzw. – demokratischen Gruppen entstand im Wintersemester 1950/51 und führte erstmals den Namen „Ring Christlich-Demokratischer Studenten in Bayern“.</p>",
     ),
     photos(
       "50. Landesdelegiertenversammlung",
@@ -227,11 +229,19 @@ export const bayern = [
       ],
     ]),
   ]),
-  page("/presse", "Presse", [
+  page("/presse", "Wir erheben unsere Stimme für Bayerns Studenten!", [
     text(
-      '<p>Anfragen und Interviewwünsche nimmt das Presseteam unter <a href="mailto:presse@rcds-bayern.de">presse@rcds-bayern.de</a> entgegen.</p>',
+      "<p>Liebe Freunde des RCDS in Bayern und solche, die es noch werden wollen!</p>" +
+        "<p>Das politische Wirken eines Verbandes lebt nicht zuletzt auch von seiner Pressearbeit. Um studentische Interessen öffentlichkeitswirksam vertreten zu können und ambitionierte Ideen in hochschulpolitische Diskussionen einzubringen, bedarf es einer starken Stimme in den Medien.</p>" +
+        "<p>Es ist uns ein Anliegen, unseren Mitgliedern und all jenen, die sich für unsere Arbeit interessieren, unsere Standpunkte transparent und greifbar zu machen. Nur wer sich in den öffentlichen Diskurs mit Engagement und konstruktiven Konzepten einbringt, kann zum Fortschritt unseres Bildungssystems beitragen. Wir wollen auch weiterhin viel bewegen und machen uns daher für Eure Interessen in der Öffentlichkeit stark.</p>" +
+        '<p>Gerne könnt Ihr uns auch per <a href="mailto:presse@rcds-bayern.de">Mail</a> erreichen.</p>' +
+        "<p>Ich hoffe, Interesse für unsere Arbeit geweckt zu haben und wünschen viel Freude beim Lesen!</p>" +
+        "<p>Liebe Grüße</p>" +
+        "<p><em>Lea</em></p>" +
+        "<p><em>Pressesprecherin des RCDS in Bayern e.V.</em></p>",
     ),
-    list("press", "Pressemitteilungen"),
+    photos("Lea Borawski, Pressesprecherin", "/bayern/lea-borawski.webp"),
+    list("press", "Pressemitteilungen", 0, "cards"),
   ]),
   page("/themen", "Unsere Themen", [
     {
