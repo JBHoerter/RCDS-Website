@@ -58,6 +58,33 @@
   height: 100%;
 }
 
+/*
+ * The logo box overlaps the first tabs, so only the logo itself takes clicks:
+ * the part above the bar and, inside the bar, the mark left of the wordmark.
+ */
+a.rcds-header__logo {
+  pointer-events: none;
+}
+
+a.rcds-header__logo::before,
+a.rcds-header__logo::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: auto;
+}
+
+a.rcds-header__logo::before {
+  width: 100%;
+  height: calc(var(--rcds-logo-h) * var(--rcds-logo-bar-start));
+}
+
+a.rcds-header__logo::after {
+  width: calc(var(--rcds-logo-h) * var(--rcds-logo-wordmark-x));
+  height: 100%;
+}
+
 .rcds-header__bar {
   position: relative;
   height: var(--rcds-nav-h);
