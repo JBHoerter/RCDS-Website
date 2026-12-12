@@ -192,7 +192,7 @@ if (siteId === "bayern") {
     assert.match(intro, /<main class="rcds-main rcds-split rcds-directory"/);
     assert.match(
       intro,
-      /<h1>Die Hochschulgruppen<\/h1>[\s\S]*<p>Der RCDS in Bayern e\.V\.[^<]*<\/p><p>Unten findet Ihr unsere zwölf bayerischen Hochschulgruppen[^<]*<\/p>[\s\S]*<img[^>]+src="\/bayern\/hochschulgruppen-1\.webp"/,
+      /<h1>Die Hochschulgruppen<\/h1>[\s\S]*<p>Der RCDS in Bayern e\.V\.[^<]*<\/p><p>Unten findet Ihr unsere zwölf bayerischen Hochschulgruppen[^<]*<a [^>]*href="\/kontakt"[^>]*>direkt bei uns<\/a>!<\/p>[\s\S]*<img[^>]+src="\/bayern\/hochschulgruppen-1\.webp"/,
     );
     assert.ok(existsSync(new URL("bayern/hochschulgruppen-1.webp", root)));
   });

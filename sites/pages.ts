@@ -22,7 +22,7 @@ const chapterIds = (Object.keys(domains) as SiteId[]).filter(
 );
 const directory = page("/hochschulgruppen", "Die Hochschulgruppen", [
   text(
-    "<p>Der RCDS in Bayern e.V. ist durch seine Hochschulgruppen, die als eigenständige Vereine organisiert sind, an allen großen bayerischen Universitäten vertreten. Die Gruppen engagieren sich in den universitären Gremien und bieten ein breites Angebot an Veranstaltungen und Unterstützung für ihre Mitglieder.</p><p>Unten findet Ihr unsere zwölf bayerischen Hochschulgruppen und deren Kontaktmöglichkeiten. Wenn es an Eurer Hochschule noch keinen RCDS gibt, meldet Euch einfach direkt bei uns!</p>",
+    "<p>Der RCDS in Bayern e.V. ist durch seine Hochschulgruppen, die als eigenständige Vereine organisiert sind, an allen großen bayerischen Universitäten vertreten. Die Gruppen engagieren sich in den universitären Gremien und bieten ein breites Angebot an Veranstaltungen und Unterstützung für ihre Mitglieder.</p><p>Unten findet Ihr unsere zwölf bayerischen Hochschulgruppen und deren Kontaktmöglichkeiten. Wenn es an Eurer Hochschule noch keinen RCDS gibt, meldet Euch einfach <a href='/kontakt'>direkt bei uns</a>!</p>",
   ),
   photos("Hochschulgruppen in Bayern", "/bayern/hochschulgruppen-1.webp"),
   cards(
