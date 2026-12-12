@@ -71,8 +71,7 @@ export const augsburg = [
         body:
           '<p>Wir sind der "Ring Christlich-Demokratischer-Studenten Augsburg e.V.", auch als RCDS Augsburg abgekürzt. Wir sind eine der politischen Hochschulgruppen an der Universität Augsburg.</p>' +
           "<p>Wir vertreten Euch aktiv im Konvent und ermöglichen den studienübergreifenden Austausch unter den Studenten und veranstalten zum Beispiel Vorträge und Diskussionen zu unterschiedlichen politischen und aktuellen Themen.</p>" +
-          "<p>Wir treffen uns jeden zweiten Dienstag im Monat um 19:00 Uhr zum Stammtisch.</p>" +
-          "<p>Aufgrund der momentanen Situation treffen wir uns über Zoom.</p>" +
+          '<p>Unser Stammtisch findet dienstags um 19:00 Uhr statt. Den nächsten Termin und den Treffpunkt erfahrt ihr auf unseren <a href="/kontakt">Social-Media-Kanälen</a>.</p>' +
           "<p>Für weitere Informationen könnt ihr uns gerne anschreiben.</p>",
         imageLeft: true,
         illustration: {

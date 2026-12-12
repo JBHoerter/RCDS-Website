@@ -28,7 +28,7 @@ export function chapterContact(id: Exclude<SiteId, "bayern">) {
     case "augsburg":
       return contact(
         "Kontakt",
-        "<p>Du interessierst Dich für den RCDS? Dann komm am besten auf einer unserer Veranstaltungen oder an unserem zweiwöchentlichen Treffen, Dienstags um 19 Uhr vorbei. Austragungsort wird auf unseren Social Media Seiten veröffentlicht.</p>" +
+        "<p>Du interessierst Dich für den RCDS? Dann komm am besten zu einer unserer Veranstaltungen oder zu unserem Stammtisch. Wir treffen uns dienstags um 19:00 Uhr. Den nächsten Termin und den Treffpunkt veröffentlichen wir auf unseren Social-Media-Kanälen.</p>" +
           "<p>Falls du Fragen hast, kannst Du Dich auch einfach über Facebook, Instagram oder per Mail melden.</p>" +
           `<p>E-Mail: ${mail()}</p><p>Facebook: ${network("Facebook", "@RCDS Augsburg")}</p><p>Instagram: ${network("Instagram", "@rcds_augsburg")}</p>`,
       );
