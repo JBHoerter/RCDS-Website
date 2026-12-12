@@ -202,11 +202,17 @@ export const bayern = [
       "Ein gemeinsamer Verband",
     ),
   ]),
-  page("/werde-mitglied", "Werde Mitglied", [
-    text(
-      '<p>Welche Gruppe ist an deiner Hochschule aktiv? In der <a href="/hochschulgruppen">Übersicht der Hochschulgruppen</a> findest du die Ansprechpartner für deinen Studienort.</p>',
-    ),
-    form("membership"),
+  page("/werde-mitglied", "Werde Mitglied!", [
+    form("membership", {
+      introduction:
+        "Dein Online-Aufnahmeantrag wird automatisch an den Verband vor Ort weitergeleitet, in dessen Zuständigkeitsbereich sich Deine Hochschule befindet. Die örtlichen Verbände sind für die Aufnahme neuer Mitglieder verantwortlich und werden sich mit Dir in Verbindung setzen. Es kann erforderlich sein, dass der Antrag anschließend noch einmal auf einem Formular mit Originalunterschrift eingereicht werden muss.",
+      showPreviewNote: false,
+      noticeHeading: "Datenschutzerklärung",
+      notice:
+        "Ich bin mit der Erhebung, Speicherung und Nutzung der vorstehenden personenbezogenen Daten sowie der besonderen Daten (§ 3 Abs. 9 BDSG z. B. politische Meinungen) einverstanden. Meine Daten werden nur für die Zwecke der Arbeit erhoben, gespeichert und genutzt. Die E-Mail-Adresse kann für den Versand von Einladungen zu satzungsgemäßen Versammlungen genutzt werden. Der Versand der Einladungen auf elektronischem Wege steht in diesem Fall dem Postweg gleich.\n\n" +
+        "Bei den oben genannten Pflichtangaben, die zum Nachweis und der Anerkennung einer Mitgliedschaft erforderlich sind, handelt es sich um besondere Kategorien personenbezogener Daten gemäß Art. 9 Abs. 1 Datenschutz-Grundverordnung (politische Meinung). Diese Pflichtangaben werden gemäß Art. 9 Abs. 2 lit. d) Datenschutz-Grundverordnung auf der Grundlage geeigneter Garantien im Rahmen ihrer rechtmäßigen Tätigkeiten verarbeitet.",
+      submitLabel: "Mitgliedsantrag absenden",
+    }),
   ]),
   page("/freunde-und-f", "Freunde und Förderer", [
     text(

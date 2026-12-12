@@ -175,6 +175,40 @@ test("every local link, navigation target and asset resolves inside the selected
 });
 
 if (siteId === "bayern") {
+  test("the membership page shows the complete application copy without enabling submission", async () => {
+    const html = await read("werde-mitglied/index.html");
+    const main =
+      html.match(/<main\b[\s\S]*?<\/main>/)?.[0].replaceAll("<!-- -->", "") ??
+      "";
+    assert.match(main, /<h1>Werde Mitglied!<\/h1>/);
+    assert.match(
+      main,
+      /<p>Dein Online-Aufnahmeantrag wird automatisch[^<]*Originalunterschrift eingereicht werden muss\.<\/p>/,
+    );
+    assert.doesNotMatch(main, /Welche Gruppe ist|Vorschau mit Beispieldaten/);
+    assert.match(main, /<fieldset disabled/);
+    const consent =
+      main.match(
+        /<label\b[^>]*><input[^>]*name="privacy"[^>]*>[\s\S]*?<\/label>/,
+      )?.[0] ?? "";
+    assert.match(
+      consent,
+      /<input\b(?=[^>]*type="checkbox")(?=[^>]*required="")[^>]*>/,
+    );
+    assert.match(
+      consent,
+      /<strong>Pflichtfeld Datenschutzerklärung\*<\/strong>/,
+    );
+    assert.match(
+      consent,
+      /Ich bin mit der Erhebung,[^<]*dem Postweg gleich\.\n\nBei den oben genannten Pflichtangaben[^<]*Tätigkeiten verarbeitet\./,
+    );
+    assert.match(
+      main,
+      /<button type="submit">Mitgliedsantrag absenden<\/button>/,
+    );
+  });
+
   test("the association menu and board use the published order and portraits", async () => {
     if (!process.env.RCDS_API_URL)
       assert.match(home, />Landesvorstand<\/a>[\s\S]*?>Landesausschuss<\/a>/);
