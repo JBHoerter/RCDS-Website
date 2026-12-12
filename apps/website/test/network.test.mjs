@@ -288,6 +288,8 @@ if (siteId === "bayern") {
       trip,
       /src="\/bayern\/termine-2\.webp"[^>]*><h2>Voranmeldung Delegationsreise USA<\/h2>/,
     );
+    assert.match(trip, /Delegationsreise in die USA<\/p>/);
+    assert.match(meeting, /Mitgliederversammlung des Fördervereins<\/p>/);
     assert.match(
       trip,
       /2027-04-04[\s\S]*?2027-04-11[\s\S]*?Hinweise zur Anmeldung[\s\S]*?<fieldset disabled[\s\S]*?Staatsangehörigkeit/,

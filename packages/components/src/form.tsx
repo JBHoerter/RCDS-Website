@@ -265,10 +265,12 @@ export function FormPreview({
         <img src={config.banner.src} alt={config.banner.alt} loading="lazy" />
       )}
       <h2>{heading}</h2>
-      {eventDetails ? (
-        <EntryDetails entry={eventDetails} overview />
-      ) : (
-        eventTitle && !heading?.includes(eventTitle) && <p>{eventTitle}</p>
+      {eventDetails && <EntryDetails entry={eventDetails} overview />}
+      {eventTitle && !heading?.includes(eventTitle) && (
+        <p>
+          {eventDetails && <strong>Veranstaltung: </strong>}
+          {eventTitle}
+        </p>
       )}
       {eventDetails && config.introduction ? (
         <>
