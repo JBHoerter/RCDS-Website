@@ -82,10 +82,17 @@
 
 /*
  * The logo box overlaps the first tabs, so only the logo itself takes clicks:
- * the part above the bar and, inside the bar, the mark left of the wordmark.
+ * the part above the bar, a chapter name wider than the logo and, inside the bar,
+ * the mark left of the wordmark.
  */
 a.rcds-header__logo {
   pointer-events: none;
+}
+
+a.rcds-header__logo span,
+a.rcds-header__logo::before,
+a.rcds-header__logo::after {
+  pointer-events: auto;
 }
 
 a.rcds-header__logo::before,
@@ -94,7 +101,6 @@ a.rcds-header__logo::after {
   position: absolute;
   top: 0;
   left: 0;
-  pointer-events: auto;
 }
 
 a.rcds-header__logo::before {
