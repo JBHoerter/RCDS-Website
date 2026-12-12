@@ -25,6 +25,7 @@ export interface ExternalLink {
 }
 
 export interface SiteFooter {
+  showContactForm?: boolean;
   wordmark: { name: string; chapter: string };
   addressLines: readonly string[];
   phone?: { label: string; number: string };
@@ -42,6 +43,13 @@ export interface Person {
 
 export interface Site {
   id: string;
+  utilityLinks?: readonly ExternalLink[];
+  social?: readonly ExternalLink[];
+  hero?: {
+    image: string;
+    secondImage?: string;
+    panel?: { title: string; description: string; href?: string };
+  };
   domain?: string;
   name: string;
   language: string;

@@ -1,4 +1,5 @@
 export { pageEditorData, pageMetadataForSite, puckConfig } from "./puck-config";
+export { FormPreview } from "./form";
 export type { DemoPageData } from "./puck-config";
 export {
   MAX_NAV_TABS,

@@ -1,39 +1,84 @@
-import { page, text, cards, downloads, profiles } from "./content";
+import { photos, page, text, cards, downloads, profiles } from "./content";
 
 export const lmu = [
   page("/unser-vorstand", "Vorstand", [
     profiles([
-      { personId: "", name: "Maja Bergemann", role: "Vorsitzender" },
+      {
+        personId: "",
+        name: "Maja Bergemann",
+        image: "/lmu/maja-bergemann.webp",
+        role: "Vorsitzender",
+      },
       {
         personId: "",
         name: "Paul Schondelmaier",
+        image: "/lmu/paul-schondelmaier.webp",
         role: "stellvertretender Vorsitzender",
       },
       {
         personId: "",
         name: "Lily Schäuble",
+        image: "/lmu/lily-schaeuble.webp",
         role: "Stellvertretender Vorsitzender",
       },
-      { personId: "", name: "Emma Harrs", role: "Schatzmeister" },
-      { personId: "", name: "Laurenz Hirsch", role: "Schriftführer" },
-      { personId: "", name: "Noah Lustermann", role: "Geschäftsführer" },
-      { personId: "", name: "Luca Kreger", role: "Beisitzer" },
-      { personId: "", name: "Charlotte Söhnchen", role: "Beisitzer" },
-      { personId: "", name: "Alexander Löher", role: "Beisitzer" },
+      {
+        personId: "",
+        name: "Emma Harrs",
+        image: "/lmu/emma-harrs.webp",
+        role: "Schatzmeister",
+      },
+      {
+        personId: "",
+        name: "Laurenz Hirsch",
+        image: "/lmu/laurenz-hirsch.webp",
+        role: "Schriftführer",
+      },
+      {
+        personId: "",
+        name: "Noah Lustermann",
+        image: "/lmu/noah-lustermann.webp",
+        role: "Geschäftsführer",
+      },
+      {
+        personId: "",
+        name: "Luca Kreger",
+        image: "/lmu/luca-kreger.webp",
+        role: "Beisitzer",
+      },
+      {
+        personId: "",
+        name: "Charlotte Söhnchen",
+        image: "/lmu/charlotte-soehnchen.webp",
+        role: "Beisitzer",
+      },
+      {
+        personId: "",
+        name: "Alexander Löher",
+        image: "/lmu/alexander-loeher.webp",
+        role: "Beisitzer",
+      },
       {
         personId: "",
         name: "Joseph Brömel",
+        image: "/lmu/joseph-broemel.webp",
         role: "stellvertretender Geschäftsführer",
       },
-      { personId: "", name: "Jonas Simon", role: "Beisitzer" },
+      {
+        personId: "",
+        name: "Jonas Simon",
+        image: "/lmu/jonas-simon.webp",
+        role: "Beisitzer",
+      },
       {
         personId: "",
         name: "Vitus Schauer",
+        image: "/lmu/vitus-schauer.webp",
         role: "kooptiertes Vorstandsmitglied",
       },
       {
         personId: "",
         name: "Ilayda Aba",
+        image: "/lmu/ilayda-aba.webp",
         role: "kooptiertes Vorstandsmitglied",
       },
     ]),
@@ -68,37 +113,109 @@ export const lmu = [
     "Liste Betriebswirtschaft",
     [
       profiles([
-        { personId: "", name: "Patrick Kerr", role: "Betriebswirtschaft" },
-        { personId: "", name: "Tim Geiselmann", role: "Betriebswirtschaft" },
+        {
+          personId: "",
+          name: "Patrick Kerr",
+          image: "/lmu/wahl-patrick-kerr.webp",
+          role: "Betriebswirtschaft",
+        },
+        {
+          personId: "",
+          name: "Tim Geiselmann",
+          image: "/lmu/wahl-tim-geiselmann.webp",
+          role: "Betriebswirtschaft",
+        },
       ]),
     ],
   ),
   page("/hochschulwahl/liste-jura/liste-geschichte", "Liste Geschichte", [
     profiles([
-      { personId: "", name: "Oliver Kohorst", role: "Geschichte" },
-      { personId: "", name: "Patrick Niebuhr", role: "Geschichte" },
-      { personId: "", name: "Emma Harrs", role: "Geschichte" },
-      { personId: "", name: "Joseph Brömel", role: "Geschichte" },
+      {
+        personId: "",
+        name: "Oliver Kohorst",
+        image: "/lmu/wahl-oliver-kohorst.webp",
+        role: "Geschichte",
+      },
+      {
+        personId: "",
+        name: "Patrick Niebuhr",
+        image: "/lmu/wahl-patrick-niebuhr.webp",
+        role: "Geschichte",
+      },
+      {
+        personId: "",
+        name: "Emma Harrs",
+        image: "/lmu/wahl-emma-harrs.webp",
+        role: "Geschichte",
+      },
+      {
+        personId: "",
+        name: "Joseph Brömel",
+        image: "/lmu/wahl-joseph-broemel.webp",
+        role: "Geschichte",
+      },
     ]),
   ]),
   page("/hochschulwahl/liste-jura/liste-jura", "Liste Jura", [
+    photos("Weitere Kandidaten für Jura", "/lmu/liste-jura-4.webp"),
     profiles([
-      { personId: "", name: "Charlotte Söhnchen", role: "Jura" },
-      { personId: "", name: "Lily Schäuble", role: "Jura" },
-      { personId: "", name: "Ilayda Aba", role: "Jura" },
+      {
+        personId: "",
+        name: "Charlotte Söhnchen",
+        image: "/lmu/wahl-charlotte-soehnchen.webp",
+        role: "Jura",
+      },
+      {
+        personId: "",
+        name: "Lily Schäuble",
+        image: "/lmu/wahl-lily-schaeuble.webp",
+        role: "Jura",
+      },
+      {
+        personId: "",
+        name: "Ilayda Aba",
+        image: "/lmu/wahl-ilayda-aba.webp",
+        role: "Jura",
+      },
     ]),
   ]),
   page("/hochschulwahl/liste-jura/liste-medizin", "Liste Medizin", [
-    profiles([{ personId: "", name: "Lionel Schindler", role: "Medizin" }]),
+    profiles([
+      {
+        personId: "",
+        name: "Lionel Schindler",
+        image: "/lmu/wahl-lionel-schindler.webp",
+        role: "Medizin",
+      },
+    ]),
   ]),
   page(
     "/hochschulwahl/liste-jura/liste-politikwissenschaft",
     "Liste Politikwissenschaft",
     [
+      photos(
+        "Weitere Kandidaten für Politikwissenschaft",
+        "/lmu/liste-politikwissenschaft-4.webp",
+      ),
       profiles([
-        { personId: "", name: "Vitus Schauer", role: "Politikwissenschaft" },
-        { personId: "", name: "Anna Bentele", role: "Politikwissenschaft" },
-        { personId: "", name: "Marinus Mundloch", role: "Politikwissenschaft" },
+        {
+          personId: "",
+          name: "Vitus Schauer",
+          image: "/lmu/wahl-vitus-schauer.webp",
+          role: "Politikwissenschaft",
+        },
+        {
+          personId: "",
+          name: "Anna Bentele",
+          image: "/lmu/wahl-anna-bentele.webp",
+          role: "Politikwissenschaft",
+        },
+        {
+          personId: "",
+          name: "Marinus Mundloch",
+          image: "/lmu/wahl-marinus-mundloch.webp",
+          role: "Politikwissenschaft",
+        },
       ]),
     ],
   ),
@@ -107,8 +224,18 @@ export const lmu = [
     "Liste Volkswirtschaft",
     [
       profiles([
-        { personId: "", name: "Noah Lustermann", role: "Volkswirtschaft" },
-        { personId: "", name: "Felix Mühlhuber", role: "Volkswirtschaft" },
+        {
+          personId: "",
+          name: "Noah Lustermann",
+          image: "/lmu/wahl-noah-lustermann.webp",
+          role: "Volkswirtschaft",
+        },
+        {
+          personId: "",
+          name: "Felix Mühlhuber",
+          image: "/lmu/wahl-felix-muehlhuber.webp",
+          role: "Volkswirtschaft",
+        },
       ]),
     ],
   ),

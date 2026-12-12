@@ -1,5 +1,5 @@
 import type { DemoPageData, NavigationData } from "@rcds/components";
-import type { PageSnapshot, SiteBranding } from "@rcds/contracts";
+import type { ExternalLink, PageSnapshot, SiteBranding } from "@rcds/contracts";
 
 export function contentPage(
   pathname: PageSnapshot["pathname"],
@@ -35,8 +35,13 @@ export function findMissingPageLink(
   for (const { props } of data.root.props?.tabs ?? []) {
     if (missing(props.href)) return props;
     if ("items" in props) {
-      const item = props.items?.find(({ props }) => missing(props.href));
-      if (item) return item.props;
+      for (const item of props.items ?? []) {
+        if (missing(item.props.href)) return item.props;
+        if (item.type === "NavDropdownItem") {
+          const link = item.props.links?.find(({ href }) => missing(href));
+          if (link) return link;
+        }
+      }
     }
   }
 }
@@ -44,6 +49,7 @@ export function findMissingPageLink(
 export function navigation(
   siteId: string,
   tabs: readonly (readonly [...NavLink, items?: readonly NavLink[]])[],
+  submenus: Record<string, ExternalLink[]> = {},
 ): NavigationData {
   return {
     root: {
@@ -58,7 +64,16 @@ export function navigation(
               href,
               items: items.map(([label, href], item) => ({
                 type: "NavDropdownItem",
-                props: { id: `${id}-item-${item + 1}`, label, href },
+                props: {
+                  id: `${id}-item-${item + 1}`,
+                  label,
+                  href,
+                  links:
+                    submenus[href]?.map(({ label, url }) => ({
+                      label,
+                      href: url,
+                    })) ?? [],
+                },
               })),
             },
           };

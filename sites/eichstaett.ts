@@ -1,4 +1,4 @@
-import { page, text, list } from "./content";
+import { photos, page, text, list } from "./content";
 
 export const eichstaett = [
   page("/unser-vorstand", "Vorstand", [
@@ -17,6 +17,10 @@ export const eichstaett = [
   page("/aktuelles", "Treffen in Eichstätt", [
     text(
       "<p>Beim Stammtisch kannst du Mitglieder der Hochschulgruppe in kleiner Runde kennenlernen. Über unsere sozialen Kanäle teilen wir den nächsten Treffpunkt mit.</p>",
+    ),
+    photos(
+      "Veranstaltungen der Hochschulgruppe",
+      "/eichstaett/aktuelles-1.webp",
     ),
     list("events", "Rückblick"),
   ]),

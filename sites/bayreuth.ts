@@ -1,4 +1,12 @@
-import { page, text, cards, downloads, list, profiles } from "./content";
+import {
+  photos,
+  page,
+  text,
+  cards,
+  downloads,
+  list,
+  profiles,
+} from "./content";
 
 export const bayreuth = [
   page("/wir-ueber-uns/vorstand", "Vorstand", [
@@ -6,36 +14,62 @@ export const bayreuth = [
       {
         personId: "",
         name: "Daria Rauschelbach",
+        image: "/bayreuth/daria-rauschelbach.webp",
         role: "Vorsitzende",
         email: "info@rcds-bayreuth.de",
       },
       {
         personId: "",
         name: "Frederick Strösser",
+        image: "/bayreuth/frederick-stroesser.webp",
         role: "Erster stellvertretender Vorsitzender",
       },
       {
         personId: "",
         name: "Marisella Geißler",
+        image: "/bayreuth/marisella-geissler.webp",
         role: "Zweite stellvertretende Vorsitzende",
       },
-      { personId: "", name: "Felix Schreiber", role: "Schatzmeister" },
+      {
+        personId: "",
+        name: "Felix Schreiber",
+        image: "/bayreuth/felix-schreiber.webp",
+        role: "Schatzmeister",
+      },
       {
         personId: "",
         name: "Susanna Naumer",
+        image: "/bayreuth/susanna-naumer.webp",
         role: "Leiterin des politischen Beirats",
       },
-      { personId: "", name: "Luca Schleicher", role: "Schriftführer" },
-      { personId: "", name: "Frederick Tjaden", role: "Beisitzer" },
-      { personId: "", name: "Ulrike Niederkleine", role: "Beisitzerin" },
+      {
+        personId: "",
+        name: "Luca Schleicher",
+        image: "/bayreuth/luca-schleicher.webp",
+        role: "Schriftführer",
+      },
+      {
+        personId: "",
+        name: "Frederick Tjaden",
+        image: "/bayreuth/frederick-tjaden.webp",
+        role: "Beisitzer",
+      },
+      {
+        personId: "",
+        name: "Ulrike Niederkleine",
+        image: "/bayreuth/ulrike-niederkleine.webp",
+        role: "Beisitzerin",
+      },
       {
         personId: "",
         name: "Adrian Bär",
+        image: "/bayreuth/adrian-baer.webp",
         role: "Mitglied des RCDS Landesvorstandes",
       },
       {
         personId: "",
         name: "Julia Höhmann",
+        image: "/bayreuth/julia-hoehmann.webp",
         role: "Kreisvorsitzende JU Bayreuth-Stadt",
       },
     ]),
@@ -46,10 +80,30 @@ export const bayreuth = [
     ),
     cards([
       ["Über uns", "/wir-ueber-uns/ueber-den-rcds"],
-      ["Vorstand", "/wir-ueber-uns/vorstand"],
-      ["Politischer Beirat", "/politischer-beirat"],
-      ["Mandatsträger", "/wir-ueber-uns/mandatstraeger-404"],
-      ["Land und Bund", "/das-sind-wir/land-und-bund"],
+      [
+        "Vorstand",
+        "/wir-ueber-uns/vorstand",
+        "",
+        "/bayreuth/das-sind-wir-1.webp",
+      ],
+      [
+        "Politischer Beirat",
+        "/politischer-beirat",
+        "",
+        "/bayreuth/das-sind-wir-2.webp",
+      ],
+      [
+        "Mandatsträger",
+        "/wir-ueber-uns/mandatstraeger-404",
+        "",
+        "/bayreuth/das-sind-wir-3.webp",
+      ],
+      [
+        "Land und Bund",
+        "/das-sind-wir/land-und-bund",
+        "",
+        "/bayreuth/das-sind-wir-4.webp",
+      ],
     ]),
   ]),
   page("/wir-ueber-uns/ueber-den-rcds", "Über den RCDS Bayreuth", [
@@ -103,6 +157,13 @@ export const bayreuth = [
     text(
       "<p>Die Studenten der Universität Bayreuth wählen jedes Jahr ein Parlament mit 29 Mitgliedern. Wir setzen uns für mehr Lernplätze, einfachere Verwaltungsabläufe und den Austausch mit Politik und Gesellschaft ein.</p>",
     ),
+    photos(
+      "Hochschulwahl",
+      "/bayreuth/hochschulwahl-1.webp",
+      "/bayreuth/hochschulwahl-2.webp",
+      "/bayreuth/hochschulwahl-3.webp",
+      "/bayreuth/hochschulwahl-4.webp",
+    ),
     text(
       "<p>Das Wahlprogramm zur Wahl 2026 steht auf Deutsch und Englisch zur Verfügung.</p>",
       "Wahlprogramm 2026",
@@ -148,7 +209,7 @@ export const bayreuth = [
   page("/veroeffentlichungen/tiefergehen", "#tiefergehen", [list("reports")]),
   page(
     "/veroeffentlichungen/tiefergehen/1-advent-2023",
-    "Erster Advent 2023",
+    "1. Advent 2023",
     [
       text(
         "<p>Was bedeutet die Ankunft Jesu heute? Der Beitrag zum ersten Advent fragt, wie Menschen sich auf Weihnachten vorbereiten.</p>",
@@ -218,7 +279,7 @@ export const bayreuth = [
   ),
   page(
     "/veroeffentlichungen/1-advent",
-    "Erster Advent 2022",
+    "1. Advent",
     [
       text(
         "<p>Johannes der Täufer steht am Beginn der Bayreuther Betrachtung zur Adventszeit.</p>",
@@ -234,6 +295,7 @@ export const bayreuth = [
     text(
       "<p>Studierende in Bayreuth können sich als aktive Mitglieder an Veranstaltungen und der Arbeit in den Gremien beteiligen. Auch eine Fördermitgliedschaft ist möglich.</p>",
     ),
+    photos("Mitglied werden", "/bayreuth/mitmachen-1.webp"),
     cards([
       ["Mitgliedsantrag", "/mitmachen/mitgliedsformular"],
       ["Kontakt", "/kontakt"],

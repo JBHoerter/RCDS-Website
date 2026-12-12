@@ -1,11 +1,28 @@
-import { page, text, cards, downloads, list, profiles, form } from "./content";
+import {
+  photos,
+  page,
+  text,
+  cards,
+  downloads,
+  list,
+  profiles,
+  form,
+} from "./content";
 
 export const bayern = [
-  page("/landesvorstand", "Landesvorstand", [
+  page("/landesvorstand", "Der Landesvorstand", [
+    text(
+      "<p>Liebe Freunde des RCDS in Bayern,</p> <p>der RCDS in Bayern ist ein ganz besonderer Landesverband. Nicht zuletzt aufgrund der hohen Dichte der bayerischen Hochschullandschaft ist er einer der größten, der älteste und auch einflussreichste innerhalb des Bundesverbandes. Wir treten für den Erhalt konservativer, liberaler und christlich-sozialer Werte ein und engagieren uns ehrenamtlich für hochschulpolitische Ziele und Verbesserungen des Studiums und der Lehre an Bayerns Hochschulen.</p> <p>Um die Arbeit der RCDS Gruppen auf Landesebene zu koordinieren und die Geschicke des RCDS in Bayern e.V. zu lenken wird einmal im Jahr von der Landesdelegiertenversammlung der Landesvorstand gewählt.</p> <p>Für Fragen und Anregungen steht Euch der gesamte Landesvorstand jederzeit zur Verfügung.</p> <p>Herzliche Grüße</p> <p>Euer Andi Weber<br><em>Landesvorsitzender</em></p>",
+    ),
+    photos(
+      "Der Landesvorstand des RCDS Bayern 2026/27",
+      "/bayern/landesvorstand-1.webp",
+    ),
     profiles([
       {
         personId: "",
         name: "Andreas Weber",
+        image: "/bayern/andreas-weber.webp",
         role: "Landesvorsitzender",
         chapter: "Nürnberg",
         email: "vorsitzender@rcds-bayern.de",
@@ -13,27 +30,34 @@ export const bayern = [
       {
         personId: "",
         name: "Luca Kreger",
+        image: "/bayern/luca-kreger.webp",
         role: "Stellvertretender Landesvorsitzender",
+        biography: "<p>Fachbereich: Inhalte</p>",
         chapter: "München LMU",
         email: "kreger@rcds-bayern.de",
       },
       {
         personId: "",
         name: "Finn Wirner",
+        image: "/bayern/finn-wirner.webp",
         role: "Stellvertretender Landesvorsitzender",
+        biography: "<p>Fachbereich: Veranstaltungen und Organisation</p>",
         chapter: "Nürnberg",
         email: "wirner@rcds-bayern.de",
       },
       {
         personId: "",
         name: "Maximilian Becker",
+        image: "/bayern/maximilian-becker.webp",
         role: "Stellvertretender Landesvorsitzender",
+        biography: "<p>Fachbereich: Vernetzung und Gruppen</p>",
         chapter: "Passau",
         email: "becker@rcds-bayern.de",
       },
       {
         personId: "",
         name: "Adrian Bär",
+        image: "/bayern/adrian-baer.webp",
         role: "Landesschatzmeister",
         chapter: "Bayreuth",
         email: "schatzmeister@rcds-bayern.de",
@@ -41,6 +65,7 @@ export const bayern = [
       {
         personId: "",
         name: "Maja Bergemann",
+        image: "/bayern/maja-bergemann.webp",
         role: "Landesschriftführerin, Referentin für Mitglieder- und Frauenförderung",
         chapter: "LMU München",
         email: "bergemann@rcds-bayern.de",
@@ -48,6 +73,7 @@ export const bayern = [
       {
         personId: "",
         name: "Lea Borawski",
+        image: "/bayern/lea-borawski.webp",
         role: "Leiterin des Politischen Beirats, Pressesprecherin",
         chapter: "Regensburg",
         email: "borawski@rcds-bayern.de",
@@ -55,6 +81,7 @@ export const bayern = [
       {
         personId: "",
         name: "Benedikt Mahler",
+        image: "/bayern/benedikt-mahler.webp",
         role: "Landesgeschäftsführer",
         chapter: "Augsburg",
         email: "lgf@rcds-bayern.de",
@@ -62,10 +89,50 @@ export const bayern = [
       {
         personId: "",
         name: "Antonia Deutinger",
+        image: "/bayern/antonia-deutinger.webp",
         role: "Referentin für Social Media",
         chapter: "Passau",
         email: "deutinger@rcds-bayern.de",
       },
+    ]),
+  ]),
+  page("/verband/landesausschuss", "Der Landesausschuss", [
+    text(
+      "<p>Im Gegensatz zur einmal pro Jahr tagenden Landesdelegiertenversammlung, dem höchsten Gremium des RCDS in Bayern e.V., befasst sich der Landesausschuss mit wichtigen aktuellen Angelegenheiten des RCDS zwischen den LDVs. Während seiner Amtszeit ist der Landesvorstand dem Landesausschuss Rechenschaft schuldig und setzt ihn über politische Leitentscheidungen, Veranstaltungen und Aktionen in Kenntnis.</p> <p>Der Landesausschuss besteht aus allen Mitgliedern des Landesvorstandes sowie aus den Vorsitzenden der Hochschulgruppen.</p> <p>Der Landesausschuss...</p> <ul> <li>sorgt für die Koordination zwischen den Hochschulgruppen und mit dem Landesvorstand,</li> <li>unterstützt den Landesvorstand und erledigt die übertragenen Aufgaben,</li> <li>wählt Mitglieder des Landesvorstandes nach, sofern sie während der Amtszeit ausscheiden und es sich nicht um den Landesvorsitzenden handelt.</li> <li>Der Finanz-Landesausschuss beschießt den Haushalt nach Maßgabe der Finanz- und Kassenordnung.</li> <li>Die Mitglieder des Landesausschusses vertreten auch den Landesvorstand, wenn dieser verhindert oder in Gänze zurückgetreten ist, und zwar in der Rangfolge ihres Dienstalters.</li> </ul> <p>Der Landesausschuss tritt mindestens viermal während der Amtszeit des Landesvorstandes zusammen. In der Regel sind Landesausschüsse (mit Ausnahme des Finanz-LA) verbandsöffentlich und das Antrags- und Stimmrecht wird auf alle anwesenden Mitglieder des RCDS in Bayern e.V. ausgeweitet. Landesausschüsse finden meist zusammen mit anderen RCDS-Veranstaltungen statt, so wird beispielsweise beim Wiesn-LA das Oktoberfest besucht und nach dem Winter-LA findet der legendäre Winterball statt.</p>",
+    ),
+    photos("Landesausschuss des RCDS Bayern", "/bayern/landesausschuss.webp"),
+    text(
+      "<p> Mitglieder des Landesausschusses im engeren Sinne sind auf der einen Seite alle Mitglieder des Landesvorstandes... </p>",
+      "Mitglieder des Landesausschusses",
+    ),
+    profiles([
+      { personId: "", name: "Andreas Weber", role: "Landesvorstand" },
+      { personId: "", name: "Finn Wirner", role: "Landesvorstand" },
+      { personId: "", name: "Luca Kreger", role: "Landesvorstand" },
+      { personId: "", name: "Maximilian Becker", role: "Landesvorstand" },
+      { personId: "", name: "Adrian Bär", role: "Landesvorstand" },
+      { personId: "", name: "Maja Bergemann", role: "Landesvorstand" },
+      { personId: "", name: "Lea Borawski", role: "Landesvorstand" },
+      { personId: "", name: "Benedikt Mahler", role: "Landesvorstand" },
+      { personId: "", name: "Antonia Deutinger", role: "Landesvorstand" },
+    ]),
+    text(
+      "<p> ...und außerdem die Vorsitzenden der Hochschulgruppen, in der hier dargestellten Reihenfolge ihres Dienstalters. Sie können sich auch von einem anderen Mitglied ihres Gruppenvorstandes vertreten lassen. </p>",
+    ),
+    profiles([
+      { personId: "", name: "Michael Stöcklein", role: "Augsburg" },
+      { personId: "", name: "Noel Boldin", role: "Bayreuth" },
+      { personId: "", name: "Ludwig Schröder", role: "Regensburg" },
+      { personId: "", name: "Lukas Jall", role: "Erlangen" },
+      { personId: "", name: "Niklas Klingel", role: "München HfP" },
+      { personId: "", name: "Noah Albert", role: "Eichstätt" },
+      { personId: "", name: "Maximilian Becker", role: "Passau" },
+      { personId: "", name: "Michael Schwarz", role: "Rosenheim" },
+      { personId: "", name: "Maja Bergemann", role: "München LMU" },
+      { personId: "", name: "Fabian Kotschenreuther", role: "Würzburg" },
+      { personId: "", name: "Alina Bartholme", role: "Nürnberg" },
+      { personId: "", name: "Jonas Hörter", role: "München TU" },
+      { personId: "", name: "Lea Pralle", role: "Bamberg" },
     ]),
   ]),
   page("/politischer-beirat", "Politischer Beirat", [
@@ -121,23 +188,14 @@ export const bayern = [
       },
     ]),
   ]),
-  page("/verband/landesausschuss", "Landesausschuss", [
-    text(
-      "<p>Zwischen den jährlichen Landesdelegiertenversammlungen kommen die Vorsitzenden der Hochschulgruppen mit dem Landesvorstand im Landesausschuss zusammen. Dort berichtet der Vorstand über Beschlüsse, Aktionen und anstehende Veranstaltungen.</p>",
-    ),
-    text(
-      "<p>Der Ausschuss tagt mindestens viermal pro Amtszeit. In der Regel können alle anwesenden Mitglieder Anträge stellen und abstimmen. Für den Finanz-Landesausschuss gelten gesonderte Regeln.</p><ul><li>Die Gruppen stimmen gemeinsame Vorhaben ab.</li><li>Scheidet jemand vorzeitig aus dem Landesvorstand aus, wählt der Ausschuss die Nachfolge. Davon ausgenommen ist der Landesvorsitz.</li><li>Der Finanz-Landesausschuss beschließt den Haushalt.</li></ul>",
-      "Aufgaben",
-    ),
-    cards([
-      ["Landesvorstand", "/landesvorstand"],
-      ["Hochschulgruppen", "/hochschulgruppen"],
-    ]),
-  ]),
   page("/geschichte-des-rcds", "Geschichte des RCDS in Bayern", [
     text(
       "<p>1946 bildeten sich in München, Erlangen, Würzburg und Eichstätt christlich-demokratische Studentengruppen. Die amerikanische Besatzungsmacht setzte der politischen Arbeit an den Universitäten damals enge Grenzen.</p>",
       "Die ersten Hochschulgruppen",
+    ),
+    photos(
+      "50. Landesdelegiertenversammlung",
+      "/bayern/geschichte-des-rcds-1.webp",
     ),
     text(
       '<p>Die Gruppen in München, Erlangen und Würzburg arbeiteten zunächst lose zusammen. Eine Festschrift von 1959 datiert den ersten Zusammenschluss auf 1949. Im Wintersemester 1950/51 gaben sich die bayerischen Gruppen eine feste gemeinsame Struktur. Heute koordinieren sich die eigenständigen Gruppen im <a href="/verband/landesausschuss">Landesausschuss</a>.</p>',
@@ -153,6 +211,10 @@ export const bayern = [
   page("/freunde-und-f", "Freunde und Förderer", [
     text(
       "<p>Im Förderverein bleiben ehemalige Mitglieder mit den aktiven Hochschulgruppen in Kontakt. Mit deinem Beitrag unterstützt du die Arbeit des Landesverbands auch nach dem Studium. Der Jahresbeitrag beträgt 25 Euro.</p>",
+    ),
+    photos(
+      "Freunde und Förderer des RCDS Bayern",
+      "/bayern/freunde-und-f-1.webp",
     ),
     form("supporter", { heading: "Fördermitgliedschaft" }),
   ]),
@@ -178,6 +240,7 @@ export const bayern = [
     text(
       "<p>Auf den Landesdelegiertenversammlungen beschließen die Hochschulgruppen gemeinsame Positionen zur bayerischen Hochschulpolitik.</p>",
     ),
+    photos("Hochschulpolitik", "/bayern/themen-1.webp"),
     downloads([
       [
         "Banzer Grundsatzerklärung für ideologiefreie Hochschulen",
@@ -220,6 +283,11 @@ export const bayern = [
     },
   ),
   page("/termine", "Termine", [
+    photos(
+      "Veranstaltungen",
+      "/bayern/termine-1.webp",
+      "/bayern/termine-2.webp",
+    ),
     list("events"),
     form("event", {
       event: "/termine/delegationsreise-usa",
