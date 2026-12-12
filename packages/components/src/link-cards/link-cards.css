@@ -1,0 +1,79 @@
+.rcds-link-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  max-width: 1240px;
+  gap: 24px;
+  margin: 32px auto;
+  font:
+    400 16px/1.55 "Open Sans",
+    sans-serif;
+}
+
+.rcds-link-card {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  box-shadow: 0 4px 20px rgb(15 43 80 / 12%);
+  color: #222;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  border-bottom: 4px solid var(--rcds-primary);
+  transition: box-shadow 180ms ease;
+}
+
+.rcds-link-card:is(:hover, :focus-visible) {
+  box-shadow: 0 6px 24px rgb(15 43 80 / 20%);
+}
+
+.rcds-link-card:focus-visible {
+  outline: 3px solid var(--rcds-primary);
+  outline-offset: 4px;
+}
+
+.rcds-link-card:is(:hover, :focus-visible) span {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.rcds-link-card img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.rcds-link-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 12px;
+  padding: 24px;
+}
+
+.rcds-link-card__body h2 {
+  margin: 0;
+  font:
+    400 24px/1.25 "Roboto",
+    sans-serif;
+}
+
+.rcds-link-card__body p {
+  margin: 0;
+  white-space: pre-line;
+}
+
+.rcds-link-card__body span {
+  margin-top: auto;
+  padding-top: 8px;
+  color: var(--rcds-primary);
+  font-weight: 700;
+}
+
+.rcds-link-card__body span:not(:empty)::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin: 0 10px 2px 2px;
+  background: currentColor;
+  transform: rotate(45deg);
+}
