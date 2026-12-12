@@ -175,6 +175,85 @@ test("every local link, navigation target and asset resolves inside the selected
 });
 
 if (siteId === "bayern") {
+  test("Freunde und Förderer places the complete letter next to the portrait above the contact and form", async () => {
+    const html = await read("freunde-und-f/index.html");
+    assert.match(
+      html,
+      /<h1>Freunde und Förderer<\/h1>[\s\S]*?Der Jahresbeitrag beträgt 25 Euro\./,
+    );
+    const letter = html.match(
+      /<section class="rcds-block rcds-text rcds-text--justify rcds-text--illustrated">([\s\S]*?)<\/section>/,
+    );
+    assert.ok(letter);
+    assert.match(
+      letter[1],
+      /class="rcds-text__copy"><h2>Vorstand des Fördervereins<\/h2>[\s\S]*?<p>Liebe Freunde,<\/p><p>der RCDS war für mich der Einstieg[\s\S]*?Dafür will sich der Ehemaligenverein einsetzen!<\/p><p>Herzlich Euer<\/p><p>Marcel<\/p><p><em>Vorsitzender des Fördervereins<\/em><\/p>/,
+    );
+    assert.match(
+      letter[1],
+      /class="rcds-text__illustration">[\s\S]*?<img src="\/bayern\/freunde-und-f-1\.webp" alt="Marcel, Vorsitzender des Fördervereins"/,
+    );
+    const belowLetter = html.slice(letter.index + letter[0].length);
+    assert.match(
+      belowLetter,
+      /Bei Anfragen an den Förderverein könnt Ihr uns gerne eine <a [^>]*href="mailto:forderverein@rcds-bayern\.de"[^>]*>Mail<\/a> schicken\.[\s\S]*?<h2>Werde Mitglied im Freunde- und FördererVerein!<\/h2>/,
+    );
+  });
+
+  test("the Förderverein application and Kuratorium include the published content", async () => {
+    const html = (await read("freunde-und-f/index.html")).replaceAll(
+      "<!-- -->",
+      "",
+    );
+    const formStart = html.indexOf('<section class="rcds-block rcds-form">');
+    const boardStart = html.indexOf("<h2>Kuratorium</h2>");
+    assert.ok(formStart >= 0 && boardStart > formStart);
+    const application = html.slice(formStart, boardStart);
+    const snippets = [
+      "Die Satzung des FFK erkenne ich an.",
+      "<fieldset disabled",
+      "PLZ und Ort",
+      "<h3>Mitgliedsbeitrag</h3>",
+      "Der Mitgliedsbeitrag beläuft sich auf 25 Euro im Jahr.",
+      "Ihre Mitgliedschaft wird erst nach Erteilung dieses Mandats vollwertig.",
+      "<h3>Lastschriftmandat</h3>",
+      "Zugleich weise ich mein Kreditinstitut an",
+      "innerhalb von acht Wochen",
+      "Gläubiger-ID: DE50ZZZ00000222557",
+      'name="iban"',
+      "<h3>Freiwillige Angaben</h3>",
+      "Deine (ehemalige) RCDS Gruppe",
+      "Anmerkung zum Antrag",
+      "Datenschutzerklärung*",
+      "Ich stimme hiermit auch der Weitergabe an den RCDS in Bayern e.V. zu.",
+      "gemäß Art. 9 Abs. 2 lit. d) Datenschutz-Grundverordnung",
+      '<button type="submit">Mitgliedsantrag absenden</button>',
+    ];
+    let start = 0;
+    for (const snippet of snippets) {
+      const position = application.indexOf(snippet, start);
+      assert.notEqual(position, -1, snippet);
+      start = position + snippet.length;
+    }
+    assert.doesNotMatch(application, /name="mandate"/);
+    const board = html.slice(boardStart, html.indexOf("</main>", boardStart));
+    assert.match(board, /auf sechs Jahre gewählt\./);
+    assert.deepEqual(
+      Array.from(board.matchAll(/<h3>([^<]+)<\/h3>/g), ([, name]) => name),
+      [
+        "Joachim Herrmann, MdL",
+        "Markus Blume, MdL",
+        "Dorothee Bär, MdB",
+        "Prof. Ursula Männle",
+        "Oliver Jörg",
+      ],
+    );
+    assert.match(
+      board,
+      /Ehemaliges Mitglied des Bayerischen Landtags \(2008-2018\)/,
+    );
+  });
+
   test("the membership page shows the complete application copy without enabling submission", async () => {
     const html = await read("werde-mitglied/index.html");
     const main =
