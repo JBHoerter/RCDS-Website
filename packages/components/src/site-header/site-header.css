@@ -316,6 +316,11 @@
   .rcds-header:not(.rcds-header--editing) .rcds-header__bar {
     height: auto;
   }
+  /* Both controls can overlap the transparent corner of the home link. */
+  .rcds-menu-toggle,
+  .rcds-menu-toggle ~ .rcds-header__search-wrap {
+    z-index: 4;
+  }
   .rcds-menu-toggle {
     display: flex;
     align-items: center;
