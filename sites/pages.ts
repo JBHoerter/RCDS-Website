@@ -72,35 +72,51 @@ export function sitePages(id: SiteId) {
     mail +
     "</p>";
   const chapterLink =
-    id === "bayern"
-      ? ""
-      : '<p><a href="https://' +
-        domains.bayern +
-        '/">RCDS Bayern</a> · <a href="https://' +
-        domains.bayern +
-        '/hochschulgruppen/">Alle Hochschulgruppen</a></p>';
+    '<p><a href="https://' +
+    domains.bayern +
+    '/">RCDS Bayern</a> · <a href="https://' +
+    domains.bayern +
+    '/hochschulgruppen/">Alle Hochschulgruppen</a></p>';
   return [
     home[id],
     ...pagesBySite[id],
-    page("/kontakt", "Kontakt", [
-      text(
-        contact +
-          (social.length
-            ? "<p>" +
+    id === "bayern"
+      ? page("/kontakt", "Wir hören Euch zu!", [
+          text(
+            '<p>Der RCDS in Bayern e.V. engagiert sich für die Belange der bayerischen Studenten. Durch unsere Strukturierung, mit einzelnen <a href="/hochschulgruppen">Hochschulgruppen</a> vor Ort, uns als Landesverband und einem <a href="https://www.rcds.de/">Bundesverband</a> können wir mit maximaler Stärke für Eure Interessen eintreten, um unsere Hochschulen zukunftsfähig und so studentenfreundlich wie nur möglich zu machen.</p>' +
+              `<p>Ihr möchtet mit uns in Kontakt treten, diskutieren oder mitmachen? Dann meldet Euch einfach per <a href="mailto:${email}">Mail</a>, ` +
               social
-                .map(
-                  ({ label, url }) => '<a href="' + url + '">' + label + "</a>",
+                .filter(
+                  ({ label }) => label === "Facebook" || label === "Instagram",
                 )
-                .join(" · ") +
-              "</p>"
-            : "") +
-          chapterLink,
-      ),
-      ...(id === "bayern" || id === "erlangen"
-        ? [photos("Kontakt · RCDS " + label, "/" + id + "/kontakt-1.webp")]
-        : []),
-      form("contact", { heading: "Nachricht an den RCDS " + label }),
-    ]),
+                .map(({ label, url }) => `<a href="${url}">${label}</a>`)
+                .join(", ") +
+              " oder direkt über unser Kontaktformular unten.</p>" +
+              "<p>Wir freuen uns auf den Austausch mit Euch!</p>",
+          ),
+          photos("Kontakt · RCDS Bayern", "/bayern/kontakt-1.webp"),
+          form("contact", { heading: "Kontaktformular" }),
+        ])
+      : page("/kontakt", "Kontakt", [
+          text(
+            contact +
+              (social.length
+                ? "<p>" +
+                  social
+                    .map(
+                      ({ label, url }) =>
+                        '<a href="' + url + '">' + label + "</a>",
+                    )
+                    .join(" · ") +
+                  "</p>"
+                : "") +
+              chapterLink,
+          ),
+          ...(id === "erlangen"
+            ? [photos("Kontakt · RCDS " + label, "/" + id + "/kontakt-1.webp")]
+            : []),
+          form("contact", { heading: "Nachricht an den RCDS " + label }),
+        ]),
     page("/impressum", "Impressum", [
       text(contact, "Anbieter und Kontakt"),
       ...(representative

@@ -196,6 +196,34 @@ if (siteId === "bayern") {
     );
     assert.ok(existsSync(new URL("bayern/hochschulgruppen-1.webp", root)));
   });
+  test("the Bayern contact page pairs its introduction and photo above the form preview", async () => {
+    const contact = await read("kontakt/index.html");
+    const main = contact.match(/<main\b[^>]*>[\s\S]*?<\/main>/)?.[0];
+    assert.ok(main);
+    assert.match(main, /<main class="rcds-main rcds-split rcds-contact"/);
+    const [intro, form] = main.split('<section class="rcds-block rcds-form">');
+    assert.match(
+      intro,
+      /<h1>Wir hören Euch zu!<\/h1>[\s\S]*<p>Der RCDS in Bayern e\.V\.[\s\S]*href="\/hochschulgruppen"[^>]*>Hochschulgruppen<\/a>[\s\S]*href="https:\/\/www\.rcds\.de\/"[^>]*>Bundesverband<\/a>/,
+    );
+    for (const link of [
+      "mailto:info@rcds-bayern.de",
+      "https://www.facebook.com/rcdsbayern/",
+      "https://www.instagram.com/rcdsbayern/",
+    ]) {
+      assert.ok(intro.includes(`href="${link}"`), link);
+    }
+    assert.match(
+      intro,
+      /<p>Wir freuen uns auf den Austausch mit Euch!<\/p>[\s\S]*<img[^>]+src="\/bayern\/kontakt-1\.webp"/,
+    );
+    assert.ok(existsSync(new URL("bayern/kontakt-1.webp", root)));
+    assert.ok(form);
+    assert.match(
+      form,
+      /<h2>Kontaktformular<\/h2>[\s\S]*<form aria-label="Kontaktformular"[^>]*>[\s\S]*<fieldset disabled/,
+    );
+  });
   test("directory links directly to every chapter domain", async () => {
     const directory = await read("hochschulgruppen/index.html");
     const cards = [
