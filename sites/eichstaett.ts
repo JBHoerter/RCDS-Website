@@ -1,35 +1,35 @@
 import { photos, page, text, list } from "./content";
 
 export const eichstaett = [
-  page("/unser-vorstand", "Vorstand", [
+  page("/unser-vorstand", "A bissl dauert's noch...", [
     text(
-      '<p>Die Vorstellung unseres Vorstands ist in Arbeit. Bis dahin erreichst du die Gruppe über die <a href="/kontakt">Kontaktseite</a>.</p>',
+      "<p>Die Seite wird gerade aktualisiert.</p>" +
+        "<p>In Kürze können wir euch hier unsere Vorstandsmitglieder präsentieren!</p>",
     ),
   ]),
-  page("/wir-ueber-uns", "Unsere Werte", [
+  page("/wir-ueber-uns", "Wir über uns", [
     text(
-      "<p>Die KU ist Deutschlands einzige katholische Universität. Wir setzen uns dort für freie Forschung und Lehre ein. Unsere Hochschulpolitik ist konservativ und liberal geprägt.</p>",
-    ),
-    text(
-      '<p>Bei unseren Treffen besprechen wir konkrete Anliegen aus den Studiengängen der KU. <a href="/kontakt">Sprich uns an.</a></p>',
+      "<p>Als konservativ-liberale Hochschulgruppe setzen wir uns für eine ideologiefreie, effiziente Hochschulpolitik an der KU ein. Unser Ziel ist es, den RCDS an der KU noch weiter zu etablieren und uns mit Themen wie einer besseren Digitalisierung an der KU, weiteren Möglichkeiten für alle Studenten, nachhaltigen Projekten und einer inhaltlich klaren Linie als einzige realitätsnahe Option zu positionieren.</p>" +
+        "<p>Neben regelmäßigen Stammtischen veranstalten wir außerdem Vorträge, Spieleabende und Partys. Wichtig ist für uns der Einsatz für unsere Universität, aber auch für die Gemeinschaft vor Ort und den gegenseitigen Austausch.</p>" +
+        "<p>Wenn auch du Lust hast, dich aktiv für deine Interessen einzusetzen und gleichzeitig bayernweit/bundesweit Gleichgesinnte kennenzulernen, melde dich!</p>",
     ),
   ]),
-  page("/aktuelles", "Treffen in Eichstätt", [
+  page("/aktuelles", "Treffen", [
+    photos("Stammtisch des RCDS Eichstätt", "/eichstaett/aktuelles-1.webp"),
     text(
-      "<p>Beim Stammtisch kannst du Mitglieder der Hochschulgruppe in kleiner Runde kennenlernen. Über unsere sozialen Kanäle teilen wir den nächsten Treffpunkt mit.</p>",
-    ),
-    photos(
-      "Veranstaltungen der Hochschulgruppe",
-      "/eichstaett/aktuelles-1.webp",
+      "<p>Damit dir schon einmal ein paar Gesichter bekannt sind, gibt es hier einen Einblick von einem unserer Stammtische.</p>" +
+        "<p><em>Wir treffen uns regelmäßig, auch um uns spontan auszutauschen.</em></p>",
     ),
     list("events", "Rückblick"),
   ]),
   page(
     "/aktuelles/events-details/bierwanderung",
-    "Wanderung zur Willibaldsburg",
+    "Bierwanderung",
     [
       text(
-        "<p>Auf dem Weg zur Burg lernte sich die Gruppe bei einer gemeinsamen Wanderung kennen.</p>",
+        "<p><strong>zur Willibaldsburg mit Flunkyball-Turnier</strong></p>" +
+          "<p><strong>um 16 Uhr</strong><br>Treffpunkt: Springbrunnen vor dem KGA</p>" +
+          "<p>Die ideale Gelegenheit, um Eichstätt, neue Freunde und gutes Bier kennenzulernen! Wir freuen uns auf euch!</p>",
       ),
     ],
     {
@@ -42,10 +42,12 @@ export const eichstaett = [
   ),
   page(
     "/aktuelles/events-details/stammtisch-133",
-    "Stammtisch zum Semesterbeginn",
+    "Stammtisch",
     [
       text(
-        "<p>Die Gruppe eröffnete das Semester bei einem gemeinsamen Abend im Bogartz.</p>",
+        "<p><strong>um 20 Uhr</strong></p>" +
+          "<p><strong>im Bogartz</strong></p>" +
+          "<p>Lasst uns gemeinsam auf das neue Semester anstoßen! Wir freuen uns auf jeden, der kommt!</p>",
       ),
     ],
     {
@@ -57,10 +59,12 @@ export const eichstaett = [
   ),
   page(
     "/aktuelles/events-details/stammtisch-134",
-    "Offener Stammtisch",
+    "Stammtisch",
     [
       text(
-        "<p>Eine Woche nach Semesterbeginn konnten neue Interessenten die Mitglieder der Gruppe kennenlernen.</p>",
+        "<p><strong>um 20 Uhr</strong></p>" +
+          "<p><strong>im Bogatz</strong></p>" +
+          "<p>Neue und alte Gesichter sind herzlich willkommen! Wir freuen uns auf euch!</p>",
       ),
     ],
     {
