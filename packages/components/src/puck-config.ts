@@ -14,8 +14,10 @@ export type DemoPageData = Data<DemoComponents>;
 export function pageMetadataForSite(
   site: Site,
   pages: readonly PageSnapshot[],
+  context: "admin" | "website",
 ) {
   return {
+    context,
     primary: site.branding.colors.primary,
     linkTargets: linkTargetsForSite(site, pages),
     images: site.images ?? [],

@@ -58,7 +58,8 @@ export const linkCardsConfig: ComponentConfig<LinkCardsProps> = {
   fields: fields(),
   resolveFields: (_, { metadata }) => fields(metadata as PageMetadata),
   render: ({ cards, puck }) => {
-    const { primary, linkTargets, images } = puck.metadata as PageMetadata;
+    const { primary, linkTargets, images, context } =
+      puck.metadata as PageMetadata;
     return (
       <div
         className="rcds-link-cards"
@@ -73,7 +74,7 @@ export const linkCardsConfig: ComponentConfig<LinkCardsProps> = {
             <a
               key={index}
               className="rcds-link-card"
-              href={puck.isEditing ? undefined : target?.value}
+              href={context === "website" ? target?.value : undefined}
             >
               {image && <img src={image.src} alt={card.alt} loading="lazy" />}
               <div className="rcds-link-card__body">

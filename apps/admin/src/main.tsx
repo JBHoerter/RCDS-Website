@@ -20,7 +20,7 @@ function PageEditor({ snapshot }: { snapshot: (typeof fixtureSites)[number] }) {
   const [drafts, setDrafts] = useState<Record<string, DemoPageData>>({});
   const [output, setOutput] = useState<DemoPageData>();
   const metadata = useMemo(
-    () => pageMetadataForSite(site, pages),
+    () => pageMetadataForSite(site, pages, "admin"),
     [site, pages],
   );
 

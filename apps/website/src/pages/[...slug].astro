@@ -22,7 +22,11 @@ export const getStaticPaths = (async () => {
   }
 
   const navigation = await loadPublishedNavigation(snapshot);
-  const pageMetadata = pageMetadataForSite(snapshot.site, snapshot.pages);
+  const pageMetadata = pageMetadataForSite(
+    snapshot.site,
+    snapshot.pages,
+    "website",
+  );
 
   return snapshot.pages.map((page) => ({
     params: { slug: page.pathname.slice(1) || undefined },
