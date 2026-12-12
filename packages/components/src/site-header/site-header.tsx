@@ -242,9 +242,9 @@ export function NavDropdownLink({
     <div className="rcds-submenu">
       {link}
       <div className="rcds-submenu__links">
-        {links.map(({ label, url, current }) => (
+        {links.map(({ label, url, current }, index) => (
           <a
-            key={url}
+            key={index}
             className="rcds-nav-dropdown__link"
             href={url}
             aria-current={current ? "page" : undefined}

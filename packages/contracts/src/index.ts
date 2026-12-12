@@ -45,7 +45,6 @@ export interface Site {
   id: string;
   utilityLinks?: readonly ExternalLink[];
   social?: readonly ExternalLink[];
-  submenus?: Readonly<Record<string, readonly ExternalLink[]>>;
   hero?: {
     image: string;
     secondImage?: string;

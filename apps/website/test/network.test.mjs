@@ -135,6 +135,23 @@ if (siteId === "bayern") {
     assert.equal((press.match(/<article>/g) ?? []).length, 65);
   });
 }
+if (siteId === "lmu") {
+  test("candidate links belong to the menu revision and participate in target validation", () => {
+    const pages = [{ pathname: "/" }, { pathname: "/kandidaten" }];
+    const menu = navigation(
+      "lmu",
+      [["Wahl", "/", [["Kandidaten", "/kandidaten"]]]],
+      { "/kandidaten": [{ label: "Jura", url: "/veraltet" }] },
+    );
+    const item = menu.root.props.tabs[0].props.items[0].props;
+    assert.equal(findMissingPageLink(menu, pages)?.label, "Jura");
+    item.links[0].href = "/kandidaten";
+    assert.equal(findMissingPageLink(menu, pages), undefined);
+    delete item.links;
+    assert.equal(findMissingPageLink(menu, pages), undefined);
+  });
+}
+
 if (siteId === "tum") {
   test("obsolete targets can be repaired without replacing custom tabs or dropdowns", () => {
     const pages = [{ pathname: "/" }, { pathname: "/vorstand" }];

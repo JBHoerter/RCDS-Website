@@ -1,5 +1,11 @@
 import { createUsePuck } from "@puckeditor/core";
-import type { Config, Data, Slot, SlotComponent } from "@puckeditor/core";
+import type {
+  Config,
+  Data,
+  Fields,
+  Slot,
+  SlotComponent,
+} from "@puckeditor/core";
 import type { PageSnapshot, Site, SiteBranding } from "@rcds/contracts";
 import {
   NavDropdownLink,
@@ -18,7 +24,6 @@ export interface LinkTarget {
 export interface NavigationMetadata {
   branding: SiteBranding;
   hero?: Site["hero"];
-  submenus?: Site["submenus"];
   utilityLinks?: Site["utilityLinks"];
   /** Pathname of the rendered page; omitted in the editor. */
   currentPath?: string;
@@ -36,9 +41,13 @@ interface NavTabFields extends NavLinkFields {
   items: Slot;
 }
 
+interface DropdownFields extends NavLinkFields {
+  links?: NavLinkFields[];
+}
+
 type NavigationComponents = {
   NavTab: NavTabFields;
-  NavDropdownItem: NavLinkFields;
+  NavDropdownItem: DropdownFields;
 };
 
 type NavigationRoot = {
@@ -132,24 +141,19 @@ export const navigationConfig: Config<{
     },
     NavDropdownItem: {
       label: "Dropdown-Eintrag",
-      fields: {
-        label: { type: "text", label: "Beschriftung" },
-        href: linkField(),
-      },
-      resolveFields: (_data, { fields, metadata }) => ({
-        ...fields,
-        href: linkField(metadata),
-      }),
-      defaultProps: { label: "Neuer Eintrag", href: "/" },
-      render: ({ label, href, puck }) => {
-        const { currentPath, submenus } = asMetadata(puck.metadata);
+      fields: dropdownFields(),
+      resolveFields: (_data, { metadata }) => dropdownFields(metadata),
+      defaultProps: { label: "Neuer Eintrag", href: "/", links: [] },
+      render: ({ label, href, links, puck }) => {
+        const { currentPath } = asMetadata(puck.metadata);
         return (
           <NavDropdownLink
             label={label}
             href={href}
-            links={submenus?.[href]?.map((link) => ({
-              ...link,
-              current: isCurrentHref(link.url, currentPath),
+            links={links?.map((link) => ({
+              label: link.label,
+              url: link.href,
+              current: isCurrentHref(link.href, currentPath),
             }))}
             active={isActiveHref(href, currentPath)}
             current={isCurrentHref(href, currentPath)}
@@ -159,6 +163,23 @@ export const navigationConfig: Config<{
     },
   },
 };
+
+function dropdownFields(metadata?: object): Fields<DropdownFields> {
+  const fields: Fields<NavLinkFields> = {
+    label: { type: "text", label: "Beschriftung" },
+    href: linkField(metadata),
+  };
+  return {
+    ...fields,
+    links: {
+      type: "array",
+      label: "Untermenü",
+      defaultItemProps: { label: "Neuer Eintrag", href: "/" },
+      getItemSummary: (link) => link.label || "Eintrag",
+      arrayFields: fields,
+    },
+  };
+}
 
 function linkField(metadata?: object) {
   return {

@@ -116,7 +116,6 @@ function buildSite(id: SiteId): Snapshot {
       language: "de",
       footer,
       hero,
-      submenus,
       utilityLinks,
       social: chapter.social,
       branding: {
@@ -133,7 +132,7 @@ function buildSite(id: SiteId): Snapshot {
       externalLinks,
     },
     pages: [...pages, contentPage("/suche", "Suche", [])],
-    navigation: navigation(id, chapter.tabs),
+    navigation: navigation(id, chapter.tabs, submenus),
   };
 }
 
