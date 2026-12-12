@@ -8,6 +8,7 @@ import {
   profiles,
   form,
 } from "./content";
+import { chapters } from "./chapters";
 
 export const bayern = [
   page("/landesvorstand", "Der Landesvorstand", [
@@ -218,9 +219,21 @@ export const bayern = [
     text(
       "<p>Im Förderverein bleiben ehemalige Mitglieder mit den aktiven Hochschulgruppen in Kontakt. Mit deinem Beitrag unterstützt du die Arbeit des Landesverbands auch nach dem Studium. Der Jahresbeitrag beträgt 25 Euro.</p>",
     ),
-    photos(
-      "Freunde und Förderer des RCDS Bayern",
-      "/bayern/freunde-und-f-1.webp",
+    {
+      type: "TextBlock",
+      props: {
+        id: "",
+        heading: "Vorstand des Fördervereins",
+        body: "<p>Liebe Freunde,</p><p>der RCDS war für mich der Einstieg in mein politisches Engagement und wird für mich immer etwas ganz besonderes sein: Mehr als eine reine politische Interessengemeinschaft, sondern ein Verband, der für tief verwurzelte Werte und eine sehr hohe Debattenkultur verfügt. Es ist für mich aus der heutigen Perspektive faszinierend zu beobachten, dass diese DNA des RCDS über die Jahrzehnte unverändert bleibt. Umso mehr wünsche ich mir, dass der Kontakt zwischen Ehemaligen und Aktiven noch weiter gefördert wird. Da der RCDS kein klassischer politischer Karriereverband ist, gehen die Wege seiner Mitglieder nach dem Studium oft auseinander. Dennoch wünschen sich viele, ihre Erlebnisse und die Gemeinschaft im RCDS auch nach der aktiven Zeit weiter leben zu lassen. Dafür will sich der Ehemaligenverein einsetzen!</p><p>Herzlich Euer</p><p>Marcel</p><p><em>Vorsitzender des Fördervereins</em></p>",
+        illustration: {
+          src: "/bayern/freunde-und-f-1.webp",
+          alt: "Marcel, Vorsitzender des Fördervereins",
+        },
+        justify: true,
+      },
+    },
+    text(
+      `<p>Bei Anfragen an den Förderverein könnt Ihr uns gerne eine <a href="mailto:${chapters.bayern.email}">Mail</a> schicken.</p>`,
     ),
     form("supporter", { heading: "Fördermitgliedschaft" }),
   ]),

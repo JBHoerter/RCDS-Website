@@ -175,6 +175,31 @@ test("every local link, navigation target and asset resolves inside the selected
 });
 
 if (siteId === "bayern") {
+  test("Freunde und Förderer places the complete letter next to the portrait above the contact and form", async () => {
+    const html = await read("freunde-und-f/index.html");
+    assert.match(
+      html,
+      /<h1>Freunde und Förderer<\/h1>[\s\S]*?Der Jahresbeitrag beträgt 25 Euro\./,
+    );
+    const letter = html.match(
+      /<section class="rcds-block rcds-text rcds-text--justify rcds-text--illustrated">([\s\S]*?)<\/section>/,
+    );
+    assert.ok(letter);
+    assert.match(
+      letter[1],
+      /class="rcds-text__copy"><h2>Vorstand des Fördervereins<\/h2>[\s\S]*?<p>Liebe Freunde,<\/p><p>der RCDS war für mich der Einstieg[\s\S]*?Dafür will sich der Ehemaligenverein einsetzen!<\/p><p>Herzlich Euer<\/p><p>Marcel<\/p><p><em>Vorsitzender des Fördervereins<\/em><\/p>/,
+    );
+    assert.match(
+      letter[1],
+      /class="rcds-text__illustration">[\s\S]*?<img src="\/bayern\/freunde-und-f-1\.webp" alt="Marcel, Vorsitzender des Fördervereins"/,
+    );
+    const belowLetter = html.slice(letter.index + letter[0].length);
+    assert.match(
+      belowLetter,
+      /Bei Anfragen an den Förderverein könnt Ihr uns gerne eine <a [^>]*href="mailto:info@rcds-bayern\.de"[^>]*>Mail<\/a> schicken\.[\s\S]*?<h2>Fördermitgliedschaft<\/h2>/,
+    );
+  });
+
   test("the membership page shows the complete application copy without enabling submission", async () => {
     const html = await read("werde-mitglied/index.html");
     const main =

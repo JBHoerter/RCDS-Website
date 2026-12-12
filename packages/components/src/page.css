@@ -19,9 +19,10 @@
   width: min(25%, 120px);
   margin: 0 24px 12px 0;
 }
-.rcds-text.rcds-text--illustrated {
+.rcds-text--illustrated {
   display: grid;
   gap: 24px;
+  align-items: start;
 }
 .rcds-text__illustration img {
   display: block;
@@ -61,6 +62,12 @@
 
 .rcds-content :is(h3, h4) {
   font-size: 20px;
+}
+
+.rcds-content .rcds-text__copy > h2 {
+  color: var(--rcds-primary);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
 }
 
 .rcds-content :is(.rcds-block, .rcds-entry-details) a,
@@ -248,6 +255,10 @@
 }
 
 @media (width > 54rem) {
+  .rcds-text--justify p {
+    text-align: justify;
+    hyphens: auto;
+  }
   .rcds-text--illustrated,
   .rcds-downloads--columns:has(> h2) {
     grid-template-columns: repeat(2, minmax(0, 1fr));

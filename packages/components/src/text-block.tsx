@@ -15,6 +15,7 @@ export type TextBlockProps = {
   body?: RichText;
   icon?: string;
   illustration?: { src: string; alt: string };
+  justify?: boolean;
   attribution?: string;
   columns?: Column[];
   references?: { source: string }[];
@@ -78,6 +79,14 @@ export const textConfig: ComponentConfig<TextBlockProps> = {
     body: { ...richTextField, label: "Text" },
     icon: { ...imageField(), label: "Symbol links (optional)" },
     illustration: illustrationField(),
+    justify: {
+      type: "radio",
+      label: "Textausrichtung auf breiten Bildschirmen",
+      options: [
+        { label: "Linksbündig", value: false },
+        { label: "Blocksatz", value: true },
+      ],
+    },
     attribution: { type: "text", label: "Quelle des Zitats (optional)" },
     columns: {
       type: "array",
@@ -108,6 +117,7 @@ export const textConfig: ComponentConfig<TextBlockProps> = {
   defaultProps: {
     heading: "Überschrift",
     body: "<p>Ein kurzer Beispieltext.</p>",
+    justify: false,
     attribution: "",
     columns: [],
     references: [],
@@ -118,6 +128,7 @@ export const textConfig: ComponentConfig<TextBlockProps> = {
     body,
     icon,
     illustration,
+    justify,
     attribution,
     columns,
     references,
@@ -147,8 +158,9 @@ export const textConfig: ComponentConfig<TextBlockProps> = {
         )}
       </>
     );
+    const textClass = `rcds-block rcds-text${justify ? " rcds-text--justify" : ""}`;
     return photo ? (
-      <section className="rcds-block rcds-text rcds-text--illustrated">
+      <section className={`${textClass} rcds-text--illustrated`}>
         <div className="rcds-text__copy">{copy}</div>
         <div className="rcds-text__illustration">
           {context === "website" ? (
@@ -166,7 +178,7 @@ export const textConfig: ComponentConfig<TextBlockProps> = {
         </div>
       </section>
     ) : (
-      <section className="rcds-block rcds-text">{copy}</section>
+      <section className={textClass}>{copy}</section>
     );
   },
 };
