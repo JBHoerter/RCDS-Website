@@ -174,6 +174,60 @@ test("every local link, navigation target and asset resolves inside the selected
   );
 });
 
+if (siteId !== "bayern") {
+  test("the chapter invitation and contact links precede a single contact form preview", async () => {
+    const contact = await read("kontakt/index.html");
+    const main = contact.match(/<main\b[^>]*>[\s\S]*?<\/main>/)?.[0];
+    assert.ok(main);
+    const [intro, form] = main.split('<section class="rcds-block rcds-form">');
+    assert.match(intro, /<p>[\s\S]*?<a [^>]*href="(?:mailto:|https:\/\/)/);
+    assert.ok(form);
+    assert.match(form, /<h2>Kontaktformular<\/h2>[\s\S]*?<fieldset disabled/);
+    assert.equal(
+      contact.match(/<form aria-label="Kontaktformular"/g)?.length,
+      1,
+    );
+  });
+}
+
+if (siteId === "bayreuth") {
+  test("the homepage links to the chapter's own press releases", () => {
+    assert.match(
+      home,
+      /<main\b[\s\S]*?href="\/presse"[^>]*>Pressemitteilungen<\/a>/,
+    );
+  });
+
+  test("the election posters keep their proportions and the membership banner opens the application", async () => {
+    const election = await read("hochschulwahl/index.html");
+    assert.match(election, /rcds-images--posters/);
+    assert.equal(
+      election.match(/<img src="\/bayreuth\/hochschulwahl-/g)?.length,
+      4,
+    );
+    assert.match(
+      await read("mitmachen/index.html"),
+      /<a href="\/mitmachen\/mitgliedsformular"[^>]*><img src="\/bayreuth\/mitmachen-1.webp"/,
+    );
+  });
+}
+
+if (siteId === "passau") {
+  test("Winterball pairs the schedule with its history and the FAQ with the photo gallery", async () => {
+    const html = await read("winterball/index.html");
+    const [, program, gallery] = html.split('class="rcds-block rcds-columns"');
+    assert.match(
+      program,
+      /<h2>Ablaufplan<\/h2>[\s\S]*<h2>Die Geschichte des Winterballs<\/h2>/,
+    );
+    assert.match(
+      gallery,
+      /<h2>FAQ<\/h2>[\s\S]*<h2>Bildergalerie<\/h2>[\s\S]*<img src="\/passau\/winterball-2.webp"/,
+    );
+    assert.match(await read("suche/index.html"), /Anlegestelle A12/);
+  });
+}
+
 if (siteId === "bayern") {
   test("Freunde und Förderer places the complete letter next to the portrait above the contact and form", async () => {
     const html = await read("freunde-und-f/index.html");
@@ -502,7 +556,10 @@ if (siteId === "tum") {
     assert.match(home, /src="\/tum\/start-2.webp"/);
     if (!process.env.RCDS_API_URL) assert.match(home, /href="\/vorstand"/);
     const board = await read("vorstand/index.html");
-    assert.match(board, /Konstantin Berghausen/);
+    assert.match(
+      board,
+      /rcds-people--board"><article><h2>Konstantin Berghausen<\/h2><img src="\/tum\/konstantin-berghausen.webp"[\s\S]*?M.Sc. Wirtschaftsinformatik[\s\S]*?href="mailto:vorsitzender@rcds-tum.de"/,
+    );
     assert.match(board, /<table>/);
     assert.ok(!files.includes("landesvorstand/index.html"));
   });

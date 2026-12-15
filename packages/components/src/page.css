@@ -19,10 +19,18 @@
   width: min(25%, 120px);
   margin: 0 24px 12px 0;
 }
+.rcds-columns,
 .rcds-text--illustrated {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 24px;
   align-items: start;
+}
+.rcds-columns > div > .rcds-block:first-child {
+  margin-top: 0;
+}
+.rcds-columns > div > .rcds-block:last-child {
+  margin-bottom: 0;
 }
 .rcds-text__illustration img {
   display: block;
@@ -140,13 +148,17 @@
   display: block;
 }
 
-.rcds-images figure:not(:only-child) img {
+.rcds-images:not(.rcds-images--posters) figure:not(:only-child) img {
   aspect-ratio: 3 / 2;
   object-fit: cover;
 }
 
-.rcds-images a {
+.rcds-images a[target="_blank"] {
   cursor: zoom-in;
+}
+
+.rcds-images--posters {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
 }
 
 .rcds-images--strip {
@@ -255,10 +267,14 @@
 }
 
 @media (width > 54rem) {
+  .rcds-text--image-left > .rcds-text__illustration {
+    order: -1;
+  }
   .rcds-text--justify p {
     text-align: justify;
     hyphens: auto;
   }
+  .rcds-columns,
   .rcds-text--illustrated,
   .rcds-downloads--columns:has(> h2) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -305,6 +321,38 @@
 
 .rcds-people--profile article > div {
   flex: 1 1 320px;
+}
+
+.rcds-people--board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 470px), 1fr));
+  gap: clamp(24px, 4vw, 60px);
+}
+
+.rcds-people--board article {
+  flex-wrap: wrap;
+  align-content: start;
+  gap: 12px 24px;
+  padding: clamp(18px, 2.25vw, 32px);
+  box-shadow: 0 4px 20px rgb(15 43 80 / 12%);
+}
+
+.rcds-people--board article > :is(h2, h3) {
+  flex-basis: 100%;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.rcds-people--board img {
+  width: min(100%, 200px);
+  aspect-ratio: auto;
+  border-radius: 0;
+}
+
+.rcds-people--board article > div {
+  flex: 1 1 14rem;
+  min-width: 0;
 }
 
 .rcds-form {

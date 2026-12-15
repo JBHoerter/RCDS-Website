@@ -1,6 +1,14 @@
 import type { DemoPageData, NavigationData } from "@rcds/components";
 import type { ExternalLink, PageSnapshot, SiteBranding } from "@rcds/contracts";
 
+export function pageBlocks(data: DemoPageData) {
+  return data.content.flatMap((block) =>
+    block.type === "Columns"
+      ? [...block.props.left, ...block.props.right]
+      : [block],
+  );
+}
+
 export function contentPage(
   pathname: PageSnapshot["pathname"],
   title: string,

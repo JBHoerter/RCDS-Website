@@ -31,9 +31,9 @@ export function illustrationField(label: string, metadata?: PageMetadata) {
 
 const newImage = { src: "", alt: "", caption: "" };
 export type ImagesProps = {
-  layout: "grid" | "strip";
+  layout: "grid" | "strip" | "posters";
   enlarge: boolean;
-  images: (typeof newImage)[];
+  images: (typeof newImage & { href?: string })[];
 };
 
 function imageFields(metadata?: PageMetadata): Fields<ImagesProps> {
@@ -51,6 +51,14 @@ function imageFields(metadata?: PageMetadata): Fields<ImagesProps> {
         src: imageField(metadata, "Bild auswählen"),
         alt: { type: "text", label: "Alternativtext" },
         caption: { type: "textarea", label: "Bildunterschrift" },
+        href: {
+          type: "select",
+          label: "Link statt Vergrößerung (optional)",
+          options: [
+            { label: "Kein Link", value: "" },
+            ...(metadata?.linkTargets ?? []),
+          ],
+        },
       },
     },
     layout: {
@@ -59,6 +67,7 @@ function imageFields(metadata?: PageMetadata): Fields<ImagesProps> {
       options: [
         { label: "Raster", value: "grid" },
         { label: "Fotostreifen", value: "strip" },
+        { label: "Plakate in Originalproportionen", value: "posters" },
       ],
     },
     enlarge: {
@@ -84,16 +93,23 @@ export const imagesConfig: ComponentConfig<ImagesProps> = {
         className={`rcds-block rcds-images rcds-images--${layout}`}
         tabIndex={layout === "strip" && images.length > 1 ? 0 : undefined}
       >
-        {images.map(({ src, alt, caption }, index) => {
+        {images.map(({ src, alt, caption, href }, index) => {
           const image = metadata.images.find((item) => item.src === src);
           if (!image)
             return puck.isEditing ? (
               <p key={index}>Bitte Bild auswählen</p>
             ) : null;
           const photo = <img src={image.src} alt={alt} loading="lazy" />;
+          const target = metadata.linkTargets.find(
+            (link) => link.value === href,
+          );
           return (
             <figure key={index}>
-              {enlarge && metadata.context === "website" ? (
+              {target && metadata.context === "website" ? (
+                <a href={target.value} aria-label={alt || target.label}>
+                  {photo}
+                </a>
+              ) : enlarge && metadata.context === "website" ? (
                 <a
                   href={image.src}
                   target="_blank"
